@@ -470,6 +470,19 @@ function adminAnalytics(state) {
 }
 
 const loginExports = new Map();
+const clinicalSections = new Map([
+  ['live-queue-dashboard', 'admin'],
+  ['triage-intake', 'intake'],
+  ['consultation-rooms', 'rooms'],
+  ['patient-directory', 'registry'],
+  ['pharmacy-dispensary', 'pharmacy'],
+  ['analytics-reports', 'analytics']
+]);
+
+function adminPharmacy() {
+  return heading('Pharmacy Flow', 'Prescription dispensing is not available in this demo.') +
+    button('Back to Live Queue', 'nav', 'admin', {secondary:true});
+}
 
 async function mountStitchLogin(frame) {
   const mobile = mobilePreview || bookingViewport.matches;
@@ -498,7 +511,16 @@ async function mountStitchLogin(frame) {
     const label = element.textContent.trim();
     const name = element.getAttribute('aria-label') || '';
     const persona = actions.find(([caption]) => label.toLowerCase().includes(caption));
-    if (persona) bind(element,'login',persona[1]);
+    if (persona) {
+      bind(element,'login',persona[1]);
+      if (persona[1] === 'patient1') {
+        element.classList.remove('bg-surface-container-lowest', 'text-primary', 'hover:bg-primary-container');
+        element.classList.add('bg-primary-container', 'text-on-primary', 'hover:bg-primary');
+      }
+    }
+    else if (clinicalSections.has(element.dataset.path)) {
+      bind(element,'clinical-demo',clinicalSections.get(element.dataset.path));
+    }
     else if (label === 'اردو') bind(element,'preference','language');
     else if (/toggle theme/i.test(name) || element.id === 'btn-dark') bind(element,'preference','theme');
     else if (/^notifications$/i.test(name)) bind(element,'notifications');
@@ -545,7 +567,7 @@ function render(fallbackLogin = false) {
   if (hospital.expire(state)) save(state);
   const user = currentUser();
   document.documentElement.dataset.view = user ? view : 'login';
-  const links = user?.role === 'Administrator' ? [['Live Queue','admin'],['Triage Intake','intake'],['Consultation Rooms','rooms'],['Patient Registry','registry'],['Queue Analytics','analytics'],['Hospital setup','setup']]
+  const links = user?.role === 'Administrator' ? [['Live Queue','admin'],['Triage Intake','intake'],['Consultation Rooms','rooms'],['Patient Registry','registry'],['Pharmacy Flow','pharmacy'],['Queue Analytics','analytics'],['Hospital setup','setup']]
     : [['Dashboard','home'],['Walk-in','walk'],['My activity','activity']];
   document.documentElement.dataset.preview = mobilePreview ? 'mobile' : 'desktop';
   const activeTokens = state.entries.filter(entry => ['Waiting','Called'].includes(entry.state) &&
@@ -691,7 +713,7 @@ function render(fallbackLogin = false) {
     translateContent(screen);
     return;
   }
-  const renderers = user.role === 'Administrator' ? {admin:adminScreen,setup:adminSetup,intake:adminIntake,rooms:adminRooms,registry:adminRegistry,analytics:adminAnalytics}
+  const renderers = user.role === 'Administrator' ? {admin:adminScreen,setup:adminSetup,intake:adminIntake,rooms:adminRooms,registry:adminRegistry,pharmacy:adminPharmacy,analytics:adminAnalytics}
     : {home:patientHome,book:bookingScreen,walk:walkScreen,activity:activityScreen,payment:simulatorScreen,track:trackingScreen};
   const markup = view === 'book' && user.role === 'Patient' ? bookingScreen(state) :
     (renderers[view] || renderers[links[0][1]])(state,user);
@@ -754,12 +776,12 @@ function runAction(action, value) {
   }
   menuOpen = false;
   if (action === 'auth-page' && !user) authView = value;
-  else if (action === 'login') {
-    const signedIn = signIn(value);
+  else if (action === 'login' || action === 'clinical-demo') {
+    const signedIn = signIn(action === 'clinical-demo' ? 'admin1' : value);
     selectedDoctor = selectedSlot = selectedDepartment = selectedQueue = specialty = '';
     trackedEntry = paymentReference = consultationDate = '';
     editor = {};
-    view = signedIn?.role === 'Administrator' ? 'admin' : 'home';
+    view = signedIn?.role === 'Administrator' ? (action === 'clinical-demo' ? value : 'admin') : 'home';
   } else if (action === 'logout') {
     signOut();
     authView = 'login';
