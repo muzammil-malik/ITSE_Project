@@ -1,0 +1,501 @@
+import { currentUser, identities, signIn, signOut, createPatient, patientProfiles } from './auth.js';
+import { load, save, reset, subscribe } from './storage.js';
+import { simulate } from './gateway.js';
+import { hospitalDate } from './seed.js';
+import { language, theme, togglePreference, translate, translateContent } from './preferences.js';
+import * as hospital from './hospital.js';
+
+const screen = document.querySelector('#screen');
+const top = document.querySelector('#top');
+const sidebar = document.querySelector('#sidebar');
+const notice = document.querySelector('#notice');
+let view = currentUser()?.role === 'Administrator' ? 'admin' : 'home';
+let selectedDoctor = '';
+let selectedSlot = '';
+let selectedDepartment = '';
+let selectedQueue = '';
+let editor = {};
+let authView = 'login';
+let specialty = '';
+let consultationDate = '';
+let trackedEntry = '';
+let paymentReference = '';
+let menuOpen = false;
+const help = document.querySelector('#help');
+const persona = {
+  patient1: ['AK','New Patient','Book a future appointment with Dr Amina Rahman.'],
+  patient2: ['BA','Active In-Queue','Track your existing walk-in token and estimated wait.'],
+  admin1: ['CA','Clinic Administrator','Call tokens and manage clinic schedules, fees and queues.']
+};
+const faq = [
+  ['How do I book an appointment?', 'Choose a doctor, select a future slot, and confirm. Paid services use the payment simulator.'],
+  ['How do I track a walk-in token?', 'Open My activity and select Track token on a confirmed entry.'],
+  ['What does payment pending mean?', 'The booking or entry is awaiting confirmation. Unpaid appointment holds expire.']
+];
+
+
+const esc = value => String(value ?? '').replace(/[&<>"']/g, char =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const format = time => new Intl.DateTimeFormat('en-PK',{
+  timeZone:'Asia/Karachi', dateStyle:'medium', timeStyle:'short'
+}).format(time);
+const localInput = time => {
+  const local = new Date(time + 5 * 3600000);
+  return local.toISOString().slice(0,16);
+};
+const fee = amount => amount ? 'PKR ' + Number(amount).toLocaleString('en-PK') : 'Free';
+const card = html => '<section class="card">' + html + '</section>';
+const heading = (title, subtitle) => `<section class="hero"><h1>${title}</h1><p>${subtitle}</p></section>`;
+const badge = label => {
+  const color = ['Open','Confirmed','Waiting','Successful','Completed'].includes(label) ? 'good'
+    : ['Pending','Called'].includes(label) ? 'pending'
+    : ['Failed','Expired','Closed','Rejected'].includes(label) ? 'bad' : '';
+  return `<span class="badge ${color}">${esc(label)}</span>`;
+};
+function button(label, action, value = '', {disabled = false, secondary = false, current = false} = {}) {
+  return `<button type="button" data-action="${esc(action)}" data-value="${esc(value)}"
+    ${disabled ? 'disabled' : ''} ${secondary ? 'class="secondary"' : ''}
+    ${current ? 'aria-current="page"' : ''}>${esc(label)}</button>`;
+}
+function report(result) {
+  notice.className = result ? 'notice' + (result.ok ? '' : ' bad') : '';
+  notice.textContent = result ? translate(result.message) : '';
+}
+function choices(items, id, label, selected = '') {
+  return items.map(item => `<option value="${esc(item[id])}" ${item[id] === selected ? 'selected' : ''}>${esc(label(item))}</option>`).join('');
+}
+function patientHome(state, user) {
+  const departments = [{id:'',name:'All departments'}, ...state.department];
+  const specialties = [...new Set(state.doctors.map(doctor => doctor.specialty))];
+  const doctors = state.doctors.filter(doctor =>
+    (!selectedDepartment || selectedDepartment === doctor.departmentId) && (!specialty || specialty === doctor.specialty));
+  return heading('Find care', 'Hello, ' + esc(user.name) + '. Find a doctor, book ahead or join today’s queue.') +
+    `<div class="filters"><label>Department<select data-change="department">${choices(departments,'id',item => item.name,selectedDepartment)}</select></label>
+    <label>Specialty<select data-change="specialty"><option value="">All specialties</option>
+    ${specialties.map(item => `<option value="${esc(item)}" ${item === specialty ? 'selected' : ''}>${esc(item)}</option>`).join('')}
+    </select></label></div>` +
+    '<div class="grid">' + (doctors.map(doctor => {
+      const department = state.department.find(item => item.id === doctor.departmentId);
+      const count = state.slots.filter(slot => slot.doctorId === doctor.id && hospital.available(state,slot)).length;
+      return card(`<h2>${esc(doctor.name)}</h2><p>${esc(department.name)} · ${esc(doctor.specialty)}</p>
+        <p>${esc(department.description)}</p><p><strong>${fee(doctor.feePKR)}</strong> · ${count} future slots</p>
+        <div class="actions">${button('View appointment slots','book',doctor.id)}
+        ${button('Today’s queue','doctor-queue',doctor.id,{secondary:true})}</div>`);
+    }).join('') || card('No doctors listed for this department.')) + '</div>' +
+    button('View today’s walk-in queues','nav','walk',{secondary:true});
+}
+function bookingScreen(state) {
+  const doctor = state.doctors.find(item => item.id === selectedDoctor);
+  if (!doctor) return heading('Book appointment','Choose a doctor on the dashboard.');
+  const slots = state.slots.filter(item => item.doctorId === doctor.id && item.startsAt > Date.now()).sort((a,b) => a.startsAt-b.startsAt);
+  const dates = [...new Set(slots.map(slot => hospitalDate(slot.startsAt)))];
+  const date = dates.includes(consultationDate) ? consultationDate : dates[0];
+  const shown = slots.filter(slot => hospitalDate(slot.startsAt) === date);
+  const chosen = shown.find(slot => slot.id === selectedSlot && hospital.available(state,slot));
+  return heading('Book appointment', esc(doctor.name) + ' · ' + fee(doctor.feePKR)) + '<div class="booking-layout">' +
+    card((dates.length ? `<label>Consultation date<select data-change="date">${dates.map(day =>
+      `<option ${date === day ? 'selected' : ''}>${day}</option>`).join('')}</select></label>` : '') +
+    '<h2>Future slots</h2><p>All times are in Pakistan time. Choose a slot, then reserve it.</p><div class="actions">' +
+    (shown.map(slot => {
+      const ready = hospital.available(state,slot);
+      return button(format(slot.startsAt) + (ready ? '' : ' · ' + translate('Taken')),'choose-slot',slot.id,{disabled:!ready,secondary:slot.id !== selectedSlot});
+    }).join('') || '<p>No future slots are configured.</p>') + '</div>') +
+    card('<h2>Appointment summary</h2><p>' + (chosen ? format(chosen.startsAt) + ' · ' + fee(doctor.feePKR) : 'Choose an available slot.') + '</p>' +
+      button('Reserve selected slot','reserve',chosen?.id,{disabled:!chosen})) + '</div>';
+}
+function walkScreen(state) {
+  const queues = state.queues.filter(queue => queue.date === hospitalDate())
+    .sort((a,b) => Number(b.doctorId === selectedDoctor) - Number(a.doctorId === selectedDoctor));
+  return heading('Join a walk-in queue','Choose a doctor’s queue for today in Pakistan time.') +
+    '<div class="grid">' + (queues.map(queue => {
+      const doctor = state.doctors.find(item => item.id === queue.doctorId);
+      const ahead = hospital.queueRows(state,queue.id).filter(row => ['Waiting','Called'].includes(row.entry.state)).length;
+      return card(`<h2>${esc(doctor.name)}</h2><p>${badge(queue.isOpen ? 'Open' : 'Closed')} · ${fee(doctor.feePKR)}</p>
+        ${queue.isOpen ? `<p>${ahead} patients ahead · Approximately ${ahead * doctor.averageMinutes} min</p>` : ''}
+        ${button(queue.isOpen ? 'Join queue' : 'Queue closed','join',queue.id,{disabled:!queue.isOpen})}`);
+    }).join('') || card('There are no queues configured for today.')) + '</div>';
+}
+function paymentPanel(payment, state, allowControls) {
+  if (!payment) return '<p>Payment · Free service</p>';
+  const options = [
+    ['Pending','Simulate pending'],['Failed','Simulate failure'],
+    ['Successful','Simulate success'],['Mismatch','Simulate wrong reference']
+  ];
+  const controls = allowControls && state === 'Pending' && payment.status === 'Pending'
+    ? '<div class="actions">' + options.map(([outcome,label]) => button(label,'payment',payment.reference + '|' + outcome,{secondary:true})).join('') + '</div>'
+    : '';
+  return `<p>Payment · ${badge(payment.status)} · ${fee(payment.amountPKR)}</p>
+    <p class="ref">Reference · ${esc(payment.reference)}</p>${controls}`;
+}
+function simulatorScreen(state,user) {
+  const targets = [...state.appointments,...state.entries].filter(item => item.patientId === user.id);
+  const payment = state.payments.find(item => item.reference === paymentReference &&
+    targets.some(record => record.id === (item.appointmentId || item.entryId)));
+  const target = targets.find(item => item.id === (payment?.appointmentId || payment?.entryId));
+  return heading('Simulated payment','Demo outcomes use fictional transaction references.') +
+    card(payment ? '<p>' + badge(target.state) + '</p>' +
+      (target.state === 'Pending' && target.expiresAt ? '<p>Slot held until ' + format(target.expiresAt) + '</p>' : '') +
+      (payment.entryId && target.state === 'Pending' ? '<p>No token issued.</p>' : '') +
+      paymentPanel(payment,target.state,true) : '<p>No eligible payments to simulate.</p>') +
+    button('Back to My activity','nav','activity');
+}
+
+function trackingScreen(state,user) {
+  const entry = state.entries.find(item => item.id === trackedEntry && item.patientId === user.id);
+  const token = state.tokens.find(item => item.entryId === entry?.id);
+  const estimate = entry && hospital.estimate(state,entry);
+  const queue = state.queues.find(item => item.id === entry?.queueId);
+  const doctor = state.doctors.find(item => item.id === queue?.doctorId);
+  return heading('Track token','Follow the status of your walk-in entry.') +
+    card(token ? `<h2 class="token">Token ${token.number}</h2><p>${esc(doctor.name)}</p>
+      <p>${badge(entry.state)}</p>${estimate ?
+      `<p>${estimate.ahead} patients ahead · Approximately ${estimate.minutes} min</p>` : ''}` :
+      '<p>No token issued.</p>') + button('Back to My activity','nav','activity');
+}
+
+function activityScreen(state,user) {
+  const appointments = state.appointments.filter(item => item.patientId === user.id).slice().reverse();
+  const entries = state.entries.filter(item => item.patientId === user.id).slice().reverse();
+  return heading('My activity','Track your appointments, payments and walk-in tokens.') + '<div class="grid"><section><h2>Appointments</h2>' +
+    (appointments.map(booking => {
+      const slot = state.slots.find(item => item.id === booking.slotId);
+      const doctor = state.doctors.find(item => item.id === slot.doctorId);
+      const payment = state.payments.find(item => item.appointmentId === booking.id);
+      return card(`<h3>${esc(doctor.name)}</h3><p>${format(slot.startsAt)} · ${badge(booking.state)}</p>
+        ${booking.state === 'Pending' ? '<p>Slot held until ' + format(booking.expiresAt) + '</p>' : ''}
+        ${paymentPanel(payment,booking.state,false)}
+        ${booking.state === 'Pending' && payment ? button('Simulated payment','open-payment',payment.reference,{secondary:true}) : ''}`);
+    }).join('') || card('No appointments yet.')) + '</section><section><h2>Walk-in tokens</h2>' +
+    (entries.map(entry => {
+      const token = state.tokens.find(item => item.entryId === entry.id);
+      const queue = state.queues.find(item => item.id === entry.queueId);
+      const doctor = state.doctors.find(item => item.id === queue.doctorId);
+      const estimate = hospital.estimate(state,entry);
+      const payment = state.payments.find(item => item.entryId === entry.id);
+      return card(`<h3>${esc(doctor.name)}</h3><p>${esc(queue.date)} · ${badge(entry.state)}</p>
+        ${token ? '<p class="token">Token ' + token.number + '</p>' : '<p>No token issued.</p>'}
+        ${estimate ? '<p>' + estimate.ahead + ' patients ahead · Approximately ' + estimate.minutes + ' min</p>' : ''}
+        ${paymentPanel(payment,entry.state,false)}
+        ${token ? button('Track token','track',entry.id,{secondary:true}) : ''}
+        ${entry.state === 'Pending' && payment ? button('Simulated payment','open-payment',payment.reference,{secondary:true}) : ''}`);
+    }).join('') || card('No walk-in entries yet.')) + '</section></div>';
+}
+function adminScreen(state) {
+  const queues = state.queues.filter(item => item.date === hospitalDate());
+  const doctorName = id => state.doctors.find(item => item.id === id)?.name;
+  const queue = queues.find(item => item.id === selectedQueue) || queues[0];
+  const intro = heading('Queue management','Call, complete or skip tokens for today’s walk-in queues.');
+  if (!queue) return intro + card('No queues configured for today. Open Hospital setup to configure a queue.');
+  selectedQueue = queue.id;
+  const rows = hospital.queueRows(state,queue.id);
+  const called = rows.some(token => token.entry.state === 'Called');
+  const waiting = rows.filter(token => token.entry.state === 'Waiting').length;
+  const pending = state.entries.filter(entry => entry.queueId === queue.id && !state.tokens.some(token => token.entryId === entry.id));
+  const record = token => {
+    const payment = state.payments.find(item => item.entryId === token.entry.id);
+    return card(`<h3>${token.number ? 'Token ' + token.number : 'Entry without token'}</h3>
+      <p>${esc(state.patientNames?.[token.entry.patientId] || [...identities,...patientProfiles()].find(item => item.id === token.entry.patientId)?.name || 'Patient')}</p>
+      <p>${badge(token.entry.state)}</p>${paymentPanel(payment,token.entry.state,false)}`);
+  };
+  return intro + card(`<label>Today’s queue<select data-change="queue">${choices(queues,'id',item => doctorName(item.doctorId),queue.id)}</select></label>
+    <p>${badge(queue.isOpen ? 'Open' : 'Closed')} · ${waiting} waiting</p><div class="actions">
+    ${button('Call next','progress','Call',{disabled:called || !waiting})}
+    ${button('Complete called token','progress','Complete',{disabled:!called,secondary:true})}
+    ${button('Skip called token','progress','Skip',{disabled:!called,secondary:true})}</div>`) +
+    '<div class="grid admin-lineup">' + [
+      ['Current token', rows.filter(row => row.entry.state === 'Called').map(record)],
+      ['Waiting list', rows.filter(row => row.entry.state === 'Waiting').map(record)],
+      ['Recent outcomes', rows.filter(row => ['Completed','Skipped'].includes(row.entry.state)).map(record)],
+      ['Payment and inactive entries', pending.map(entry => record({entry}))]
+    ].map(([label,cards]) => '<section><h2>' + label + '</h2>' +
+      (cards.join('') || card('No tokens issued yet.')) + '</section>').join('') + '</div>';
+}
+function input(label,name,value='',type='text',attrs='required') {
+  return `<label>${label}<input type="${type}" name="${name}" value="${esc(value)}" ${attrs}></label>`;
+}
+const hidden = (name,value) => `<input type="hidden" name="${name}" value="${esc(value)}">`;
+const form = (kind,title,content) => card(`<h2>${title}</h2><form data-kind="${kind}">${content}<button>Save ${title.toLowerCase()}</button></form>`);
+function adminSetup(state) {
+  const selectable = (label,name,items,selected,getName) => `<label>${label}<select name="${name}">
+    ${choices(items,'id',getName,selected)}</select></label>`;
+  const editSelect = (kind,items,getName) => `<label>Edit existing record<select data-change="${kind}">
+    ${choices([{id:''},...items],'id',item => item.id ? getName(item) : 'Add new',editor[kind])}</select></label>`;
+  const dep = state.department.find(item => item.id === editor.department);
+  const dr = state.doctors.find(item => item.id === editor.doctor);
+  const slot = state.slots.find(item => item.id === editor.slot);
+  const name = item => item.name;
+  return heading('Hospital setup','Maintain service information, schedules and availability.') + '<div class="grid">' +
+    form('department','Department', editSelect('department',state.department,name).replace('data-change="department"','data-change="edit-department"') +
+      hidden('id',dep?.id) + input('Name','name',dep?.name) + input('Description','description',dep?.description,'text','')) +
+    form('doctor','Doctor',editSelect('doctor',state.doctors,name) + hidden('doctorId',dr?.id) +
+      input('Name','name',dr?.name) + input('Consultation information','specialty',dr?.specialty) +
+      selectable('Department','departmentId',state.department,dr?.departmentId,name) +
+      input('Fee in PKR','feePKR',dr?.feePKR ?? 0,'number','required min="0" step="0.01"') +
+      input('Average consultation minutes','averageMinutes',dr?.averageMinutes ?? 10,'number','required min="1"')) +
+    form('slot','Schedule slot',editSelect('slot',state.slots,item => state.doctors.find(d => d.id === item.doctorId).name + ' · ' + format(item.startsAt)) +
+      hidden('id',slot?.id) + selectable('Doctor','doctorId',state.doctors,slot?.doctorId,name) +
+      input('Start in Pakistan time','startsAt',slot ? localInput(slot.startsAt) : '', 'datetime-local')) +
+    form('queue','Queue availability',selectable('Doctor','doctorId',state.doctors,'',name) +
+      '<label>Status for today<select name="isOpen"><option value="open">Open</option><option value="closed">Closed</option></select></label>') +
+    form('settings','Reservation window',input('Minutes','reservationMinutes',state.settings.reservationMinutes,'number','required min="1"')) + '</div>';
+}
+function adminIntake(state) {
+  const today = hospitalDate();
+  return heading('Triage Intake','Review today’s doctor queues and pending walk-in entries.') +
+    '<div class="grid">' + state.queues.filter(queue => queue.date === today).map(queue => {
+      const doctor = state.doctors.find(item => item.id === queue.doctorId);
+      const pending = state.entries.filter(entry => entry.queueId === queue.id && entry.state === 'Pending').length;
+      return card(`<h2>${esc(doctor.name)}</h2><p>${badge(queue.isOpen ? 'Open' : 'Closed')}</p>
+        <p>Pending walk-in entries · ${pending}</p>${button('View queue','admin-queue',queue.id)}`);
+    }).join('') + '</div>';
+}
+function adminRooms(state) {
+  return heading('Consultation Rooms','See which token has been called at each doctor’s desk.') +
+    '<div class="grid">' + state.queues.filter(queue => queue.date === hospitalDate()).map(queue => {
+      const doctor = state.doctors.find(item => item.id === queue.doctorId);
+      const called = hospital.queueRows(state,queue.id).find(row => row.entry.state === 'Called');
+      return card(`<h2>${esc(doctor.name)}</h2><p>${called ? 'Token ' + called.number : 'No token called'}</p>
+        ${button('View queue','admin-queue',queue.id,{secondary:true})}`);
+    }).join('') + '</div>';
+}
+function adminRegistry(state) {
+  const profiles = new Map([...identities,...patientProfiles()].filter(item => item.role === 'Patient')
+    .map(item => [item.id,item.name]));
+  for (const [id,name] of Object.entries(state.patientNames || {})) profiles.set(id,name);
+  return heading('Patient Registry','Fictional profiles and their saved activity counts.') +
+    '<div class="grid">' + [...profiles].map(([id,name]) => card(`<h2>${esc(name)}</h2>
+      <p>Appointments · ${state.appointments.filter(item => item.patientId === id).length}</p>
+      <p>Walk-in entries · ${state.entries.filter(item => item.patientId === id).length}</p>`)).join('') + '</div>';
+}
+function adminAnalytics(state) {
+  const today = new Set(state.queues.filter(queue => queue.date === hospitalDate()).map(queue => queue.id));
+  return heading('Queue Analytics','Today’s walk-in totals across all doctors.') +
+    '<div class="grid">' + ['Pending','Waiting','Called','Completed','Skipped','Failed','Rejected'].map(status =>
+      card(`<h2>${badge(status)}</h2><strong>${state.entries.filter(entry =>
+        today.has(entry.queueId) && entry.state === status).length}</strong>`)).join('') + '</div>';
+}
+
+function render() {
+  document.documentElement.lang = language();
+  document.documentElement.dir = language() === 'ur' ? 'rtl' : 'ltr';
+  document.documentElement.dataset.theme = theme();
+  document.querySelector('.skip').textContent = translate('Skip to content');
+  const state = load();
+  if (hospital.expire(state)) save(state);
+  const user = currentUser();
+  document.documentElement.dataset.view = user ? view : 'login';
+  const links = user?.role === 'Administrator' ? [['Live Queue','admin'],['Triage Intake','intake'],['Consultation Rooms','rooms'],['Patient Registry','registry'],['Queue Analytics','analytics'],['Hospital setup','setup']]
+    : [['Dashboard','home'],['Walk-in','walk'],['My activity','activity']];
+  top.innerHTML = '<div class="brand"><span aria-hidden="true">✚</span> QueueLess Hospital</div><div class="tools">' +
+    button(language() === 'en' ? 'اردو' : 'English','preference','language',{secondary:true}) +
+    button(theme() === 'light' ? 'Dark' : 'Light','preference','theme',{secondary:true}) +
+    button('Help','help','',{secondary:true}) +
+    (user?.role === 'Patient' ? button('Notifications','notifications','',{secondary:true}) : '') +
+    (user ? button('Menu','menu','',{secondary:true}) : '') +
+    '</div>';
+  sidebar.innerHTML = '<div class="sidebar-brand"><span aria-hidden="true">✚</span><div>QueueLess<small>Hospital System</small></div></div>' +
+    (user ? `<nav id="role-nav" class="${menuOpen ? 'is-open' : ''}" aria-label="${language() === 'ur' ? 'مرکزی مینو' : 'Main navigation'}">` +
+    links.map(([label,target]) => button(label,'nav',target,{current:view === target})).join('') +
+    button('Sign out','logout') + '</nav>' :
+    '<div class="sidebar-current">Demo Login</div>');
+  sidebar.classList.toggle('is-open',menuOpen);
+  translateContent(sidebar);
+  top.querySelector('[data-action=menu]')?.setAttribute('aria-expanded',String(menuOpen));
+  top.querySelector('[data-action=menu]')?.setAttribute('aria-controls','role-nav');
+  translateContent(top);
+  if (!user) {
+    screen.innerHTML = '<section class="hero login-hero"><div class="hero-content">' +
+      '<h1>Welcome to QueueLess Pakistan</h1>' +
+      '<p>Choose a fictional identity to explore the course demo.</p>' +
+      '<div class="hero-meta"><span>Pakistan time</span><span>PKR</span><span>Simulated payments</span></div></div></section>' +
+      '<h2 class="profiles-heading">Select your demo profile</h2><div class="grid login-cards">' +
+      identities.map(identity => {
+        const [initials,status,goal] = persona[identity.id];
+        return card(`<div class="profile-top"><span class="avatar">${initials}</span>${badge(status)}</div>
+          <h2>${esc(identity.name)}</h2><p>${esc(identity.role)}</p><div class="profile-goal">${goal}</div>
+          ${button('Sign in as ' + identity.name,'login',identity.id,
+            {secondary:identity.role === 'Administrator'})}`);
+      }).join('') + '</div>' +
+      button('Reset sample data','reset','',{secondary:true});
+    const profiles = patientProfiles();
+    const signup = card('<h2>Create demo patient profile</h2><form data-kind="signup">' +
+      input('Display name','name','','text','required minlength="2" maxlength="60" autocomplete="off"') +
+      '<button type="submit">Create profile</button></form>');
+    if (authView === 'signup') {
+      screen.innerHTML = heading('Sign up','Use a fictional name for this local demo.') + signup;
+    } else if (profiles.length) {
+      screen.innerHTML += card('<h2>Saved patient profiles</h2><div class="actions">' +
+        profiles.map(profile => button('Sign in as ' + profile.name,'login',profile.id)).join('') + '</div>');
+    }
+    screen.innerHTML += '<div class="actions">' +
+      button(authView === 'signup' ? 'Back to Login' : 'Sign up','auth-page',authView === 'signup' ? 'login' : 'signup',{secondary:true}) + '</div>';
+    translateContent(screen);
+    return;
+  }
+  const renderers = user.role === 'Administrator' ? {admin:adminScreen,setup:adminSetup,intake:adminIntake,rooms:adminRooms,registry:adminRegistry,analytics:adminAnalytics}
+    : {home:patientHome,book:bookingScreen,walk:walkScreen,activity:activityScreen,payment:simulatorScreen,track:trackingScreen};
+  screen.innerHTML = (renderers[view] || renderers[links[0][1]])(state,user);
+  translateContent(screen);
+}
+
+document.addEventListener('click',event => {
+  const target = event.target.closest('button[data-action]');
+  if (!target) return;
+  const {action,value} = target.dataset;
+  let result;
+  const user = currentUser();
+  if (action === 'notifications') {
+    const state = load();
+    const latest = user?.role === 'Patient' ? [
+      ...state.appointments.filter(item => item.patientId === user.id).slice(-3)
+        .map(item => ['Appointments', item.state]),
+      ...state.entries.filter(item => item.patientId === user.id).slice(-3)
+        .map(item => ['Walk-in tokens', item.state])
+    ] : [];
+    help.innerHTML = '<h2 id="help-title">Notifications</h2>' +
+      (latest.length ? latest.map(([label,status]) => `<p>${label} · ${badge(status)}</p>`).join('') :
+        '<p>No new notifications.</p>') + '<form method="dialog"><button>Close</button></form>';
+    translateContent(help);
+    help.showModal();
+    return;
+  }
+  if (action === 'help') {
+    help.innerHTML = '<h2 id="help-title">Help</h2>' + faq.map(([question,answer]) =>
+      `<details><summary>${question}</summary><p>${answer}</p></details>`).join('') +
+      '<form method="dialog"><button>Close</button></form>';
+    translateContent(help);
+    help.showModal();
+    return;
+  }
+  if (action === 'preference' || action === 'menu') {
+    if (action === 'preference') togglePreference(value);
+    else menuOpen = !menuOpen;
+    render();
+    top.querySelector(`[data-action="${action}"][data-value="${value}"]`)?.focus();
+    return;
+  }
+  menuOpen = false;
+  if (action === 'auth-page' && !user) authView = value;
+  else if (action === 'login') {
+    const signedIn = signIn(value);
+    selectedDoctor = selectedSlot = selectedDepartment = selectedQueue = specialty = '';
+    trackedEntry = paymentReference = consultationDate = '';
+    editor = {};
+    view = signedIn?.role === 'Administrator' ? 'admin' : 'home';
+  } else if (action === 'logout') {
+    signOut();
+    authView = 'login';
+  }
+  else if (action === 'reset') {
+    if (confirm(translate('Restore the original fictional sample data and remove demo changes?'))) {
+      reset();
+      result = {ok:true,message:'Sample data restored.'};
+    }
+  } else if (action === 'nav') view = value;
+  else if (action === 'admin-queue' && user?.role === 'Administrator') {
+    selectedQueue = value;
+    view = 'admin';
+  }
+  else if (action === 'track') {
+    trackedEntry = value;
+    view = 'track';
+  } else if (action === 'open-payment') {
+    paymentReference = value;
+    view = 'payment';
+  } else if (action === 'doctor-queue') {
+    selectedDoctor = value;
+    view = 'walk';
+  }
+  else if (action === 'book') {
+    selectedDoctor = value;
+    selectedSlot = '';
+    consultationDate = '';
+    view = 'book';
+  } else if (action === 'choose-slot') {
+    selectedSlot = value;
+  } else {
+    const state = load();
+    if (action === 'reserve') result = hospital.reserve(state,user,value);
+    if (action === 'join') result = hospital.join(state,user,value);
+    if (action === 'progress') result = hospital.progress(state,user,selectedQueue,value);
+    if (action === 'payment') {
+      const [reference,outcome] = value.split('|');
+      const payment = state.payments.find(item => item.reference === reference);
+      const entry = state.entries.find(item => item.id === payment?.entryId);
+      const booking = state.appointments.find(item => item.id === payment?.appointmentId);
+      if (user?.role === 'Patient' && (entry || booking)?.patientId === user.id) {
+        result = hospital.reconcile(state,reference,simulate(reference,outcome));
+      }
+    }
+    if (result) {
+      save(state);
+      if (result.ok && ['reserve','join'].includes(action)) {
+        const record = result.record;
+        const payment = state.payments.find(item => (item.appointmentId || item.entryId) === record.id);
+        paymentReference = payment?.reference || '';
+        view = payment ? 'payment' : 'activity';
+      }
+      if (action === 'payment' && result.ok) {
+        const payment = state.payments.find(item => item.reference === paymentReference);
+        if (payment && payment.status !== 'Pending') view = 'activity';
+      }
+    }
+  }
+  report(result);
+  render();
+  document.querySelector('#main').focus();
+});
+document.addEventListener('change',event => {
+  const change = event.target.dataset.change;
+  const value = event.target.value;
+  if (!change) return;
+  if (change === 'department') selectedDepartment = value;
+  else if (change === 'specialty') specialty = value;
+  else if (change === 'date') {
+    consultationDate = value;
+    selectedSlot = '';
+  }
+  else if (change === 'queue') selectedQueue = value;
+  else editor[change === 'edit-department' ? 'department' : change] = value;
+  render();
+  document.querySelector(`[data-change="${change}"]`)?.focus();
+});
+document.addEventListener('submit',event => {
+  const {kind} = event.target.dataset;
+  if (!kind) return;
+  event.preventDefault();
+  if (kind === 'signup') {
+    if (currentUser()) return;
+    const patient = createPatient(String(new FormData(event.target).get('name') || ''));
+    if (!patient) {
+      report({ok:false,message:'Enter a fictional display name between 2 and 60 characters.'});
+      return;
+    }
+    view = 'home';
+    authView = 'login';
+    selectedDoctor = selectedSlot = selectedDepartment = specialty = '';
+    report(null);
+    render();
+    document.querySelector('#main').focus();
+    return;
+  }
+  const state = load();
+  hospital.expire(state);
+  const result = hospital.setup(state,currentUser(),{kind,...Object.fromEntries(new FormData(event.target))});
+  if (result.ok) {
+    save(state);
+    render();
+  }
+  report(result);
+});
+subscribe(() => {
+  if (view !== 'setup' && !help.open) render();
+});
+setInterval(() => {
+  const state = load();
+  if (hospital.expire(state)) {
+    save(state);
+    if (view !== 'setup') render();
+  }
+},1000);
+render();
