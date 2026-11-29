@@ -334,7 +334,82 @@ function render() {
   top.querySelector('[data-action=menu]')?.setAttribute('aria-controls','role-nav');
   translateContent(top);
   if (!user) {
-    screen.innerHTML = '<section class="hero login-hero"><div class="hero-content">' +
+    screen.innerHTML = language() === 'en' ? `<div class="stitch-login">
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-48 h-48 rounded-full bg-primary-fixed opacity-40 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 max-w-2xl">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold px-space-sm py-1 rounded bg-tertiary-fixed inline-block mb-space-sm">Pre-Seeded Sandbox Environment</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-space-xs">Welcome to QueueLess Pakistan</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+            Experience our patient-first hospital triage and queue routing engine. Select a persona below to explore appointment booking, queue tracking, and clinic operations.
+          </p>
+<div class="flex items-center gap-space-md text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1"><span aria-hidden="true">✓</span> St. Jude Lahore Campus</span>
+<span class="flex items-center gap-1"><span aria-hidden="true">↔</span> PKR Currencies</span>
+<span class="flex items-center gap-1"><span aria-hidden="true">↻</span> 1-Click Zero State</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Persona A: Aaliyah Khan -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center font-title-md text-title-md text-primary font-bold">AK</span>
+<span class="px-space-sm py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-primary font-semibold">New Patient</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Aaliyah Khan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Demo patient</p>
+<div class="bg-surface-container-low rounded-lg p-space-sm mb-space-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Simulated Goal:</span>
+<p class="font-body-sm text-body-sm text-on-surface">Book morning slot with Dr. Amina Rahman (General OPD, PKR 1,200) or review Cardiology.</p>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 group-hover:bg-primary transition-colors" type="button" data-action="login" data-value="patient1">
+<span>Continue as Aaliyah</span>
+<span aria-hidden="true">→</span>
+</button>
+</div>
+<!-- Persona B: Bilal Ahmed -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center font-title-md text-title-md text-secondary font-bold">BA</span>
+<span class="px-space-sm py-1 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold">Active In-Queue</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Bilal Ahmed</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Demo patient</p>
+<div class="bg-surface-container-low rounded-lg p-space-sm mb-space-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Simulated Goal:</span>
+<p class="font-body-sm text-body-sm text-on-surface">Track your walk-in token and estimated wait.</p>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-colors" type="button" data-action="login" data-value="patient2">
+<span>Continue as Bilal</span>
+<span aria-hidden="true">→</span>
+</button>
+</div>
+<!-- Persona C: Administrator -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="w-12 h-12 rounded-full bg-primary flex items-center justify-center font-title-md text-title-md text-on-primary font-bold">EV</span>
+<span class="px-space-sm py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant font-semibold">Chief Triage Lead</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Dr. Eleanor Vance</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Station 04 • Clinical Ops Manager</p>
+<div class="bg-surface-container-low rounded-lg p-space-sm mb-space-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Simulated Goal:</span>
+<p class="font-body-sm text-body-sm text-on-surface">Call Next, Skip/Complete tokens, manage department capacity, toggle live queues.</p>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-lg text-label-lg flex items-center justify-center gap-2 transition-colors" type="button" data-action="login" data-value="admin1">
+<span>Admin Operator Console</span>
+<span aria-hidden="true">⚙</span>
+</button>
+</div>
+</div>
+</div>` + button('Reset sample data','reset','',{secondary:true}) : '<section class="hero login-hero"><div class="hero-content">' +
       '<span class="badge good">PRE-SEEDED SANDBOX ENVIRONMENT</span><h1>Welcome to QueueLess Pakistan</h1>' +
       '<p>Choose a fictional identity to explore the course demo.</p>' +
       '<div class="hero-meta"><span>Pakistan time</span><span>PKR</span><span>Simulated payments</span></div></div></section>' +
