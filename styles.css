@@ -1,11 +1,12 @@
 :root {
-  font-family: Inter, system-ui, sans-serif;
-  color: #102a39;
-  background: #f5f8f9;
-  --teal: #066658;
-  --border: #c7d6db;
+font-family: Inter, system-ui, sans-serif;
+color: #102a39;
+background: #f5f8f9;
+--teal: #066658;
+--border: #c7d6db;
 }
-* { box-sizing: border-box; }
+
+{ box-sizing: border-box; }
 body { margin: 0; }
 .shell { width: min(1184px, calc(100% - 32px)); margin: auto; }
 header { background: #102a39; color: #fff; }
@@ -46,28 +47,28 @@ footer { color: #496474; padding: 12px 0 26px; font-size: 14px; }
 
 /* QueueLess Stitch Style Guide surfaces and clinical teal. */
 :root {
-  color: var(--ink);
-  background: var(--canvas);
-  --canvas: #f5faff;
-  --panel: #fff;
-  --ink: #001e2c;
-  --subtle: #496172;
-  --tint: #e9f5ff;
-  --teal: #066658;
-  --accent: #004c41;
-  --border: #c1def1;
+color: var(--ink);
+background: var(--canvas);
+--canvas: #f5faff;
+--panel: #fff;
+--ink: #001e2c;
+--subtle: #496172;
+--tint: #e9f5ff;
+--teal: #066658;
+--accent: #004c41;
+--border: #c1def1;
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --canvas: #0e1d28;
-  --panel: #152936;
-  --ink: #e3f3ff;
-  --subtle: #afc9da;
-  --tint: #1b3546;
-  --accent: #a3f1df;
-  --border: #305265;
+ {
+color-scheme: dark;
+--canvas: #0e1d28;
+--panel: #152936;
+--ink: #e3f3ff;
+--subtle: #afc9da;
+--tint: #1b3546;
+--accent: #a3f1df;
+--border: #305265;
 }
-:root[lang="ur"] { font-family: "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif; }
+ { font-family: "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif; }
 header { color: var(--ink); background: var(--panel); border-bottom: 1px solid var(--border); }
 .top { column-gap: 16px; row-gap: 10px; }
 .brand { display: flex; align-items: center; gap: 9px; color: var(--accent); }
@@ -96,31 +97,31 @@ dialog summary { cursor: pointer; font-weight: 650; }
 dialog form { margin-top: 18px; }
 [data-action="menu"] { display: none; }
 @media (max-width: 620px) {
-  .top { justify-content: flex-start; }
-  .brand { flex-basis: 100%; }
-  [data-action="menu"] { display: inline-block; }
-  nav:not(.is-open) { display: none; }
-  .filters { grid-template-columns: 1fr; }
-  .actions button { flex-grow: 1; }
+.top { justify-content: flex-start; }
+.brand { flex-basis: 100%; }
+[data-action="menu"] { display: inline-block; }
+nav:not(.is-open) { display: none; }
+.filters { grid-template-columns: 1fr; }
+.actions button { flex-grow: 1; }
 }
 
 /* QueueLess Stitch shell: clinical sidebar, compact toolbar and separate content. */
 body {
-  display: grid;
-  grid-template-columns: 222px minmax(0,1fr);
-  grid-template-rows: auto 1fr auto;
-  min-height: 100vh;
+display: grid;
+grid-template-columns: 222px minmax(0,1fr);
+grid-template-rows: auto 1fr auto;
+min-height: 100vh;
 }
 .site-header, main, footer { grid-column: 2; }
 .sidebar {
-  grid-column: 1;
-  grid-row: 1 / 4;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 22px 14px;
-  background: var(--panel);
-  border-inline-end: 1px solid var(--border);
+grid-column: 1;
+grid-row: 1 / 4;
+display: flex;
+flex-direction: column;
+gap: 24px;
+padding: 22px 14px;
+background: var(--panel);
+border-inline-end: 1px solid var(--border);
 }
 .sidebar-brand { display: flex; gap: 10px; align-items: center; color: var(--accent); font-weight: 780; }
 .sidebar-brand > span { border-radius: 8px; background: var(--teal); color: white; padding: 7px 9px; }
@@ -128,11 +129,11 @@ body {
 .sidebar nav { display: grid; flex-basis: auto; gap: 6px; }
 .sidebar nav button { text-align: start; padding-inline: 12px; }
 .sidebar-current, .sidebar-status {
-  background: var(--tint);
-  border-radius: 9px;
-  padding: 12px;
-  font-size: 13px;
-  color: var(--accent);
+background: var(--tint);
+border-radius: 9px;
+padding: 12px;
+font-size: 13px;
+color: var(--accent);
 }
 .sidebar-status { margin-block-start: auto; }
 .top { min-height: 64px; }
@@ -152,22 +153,22 @@ body {
 .booking-layout { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 16px; align-items: start; }
 .booking-layout label { margin-block-end: 16px; }
 @media (max-width: 960px) {
-  .login-cards { grid-template-columns: 1fr; }
+.login-cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  body { display: block; }
-  .shell { width: calc(100% - 32px); }
-  .sidebar { display: none; padding: 12px 16px; border-block-end: 1px solid var(--border); }
-  .sidebar.is-open { display: flex; gap: 10px; }
-  .sidebar-brand, .sidebar-status { display: none; }
-  .sidebar nav { display: grid; }
-  [data-action="menu"] { display: inline-block; }
-  .booking-layout { grid-template-columns: 1fr; gap: 0; }
+body { display: block; }
+.shell { width: calc(100% - 32px); }
+.sidebar { display: none; padding: 12px 16px; border-block-end: 1px solid var(--border); }
+.sidebar.is-open { display: flex; gap: 10px; }
+.sidebar-brand, .sidebar-status { display: none; }
+.sidebar nav { display: grid; }
+[data-action="menu"] { display: inline-block; }
+.booking-layout { grid-template-columns: 1fr; gap: 0; }
 }
 .admin-lineup { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .admin-lineup h2 { font-size: 19px; }
 @media (max-width: 760px) {
-  .admin-lineup { grid-template-columns: 1fr; }
+.admin-lineup { grid-template-columns: 1fr; }
 }
 #screen { position: relative; }
 #stitch-login { position: absolute; visibility: hidden; width: 100%; border: 0; }
@@ -176,27 +177,27 @@ body {
 
 /* Surface hierarchy shared by the Stitch patient and operations screens. */
 html[data-view="home"] .filters {
-  padding: 14px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+padding: 14px;
+background: var(--panel);
+border: 1px solid var(--border);
+border-radius: 12px;
 }
 html[data-view="home"] .grid .card,
 html[data-view="walk"] .grid .card {
-  display: flex;
-  flex-direction: column;
+display: flex;
+flex-direction: column;
 }
 html[data-view="home"] .grid .actions { margin-block-start: auto; }
 html[data-view="payment"] #screen, html[data-view="track"] #screen {
-  max-width: 870px;
-  margin-inline: auto;
+max-width: 870px;
+margin-inline: auto;
 }
 html[data-view="track"] .token {
-  padding: 16px;
-  border-radius: 12px;
-  background: var(--tint);
-  color: var(--accent);
-  font-size: clamp(28px, 6vw, 52px);
+padding: 16px;
+border-radius: 12px;
+background: var(--tint);
+color: var(--accent);
+font-size: clamp(28px, 6vw, 52px);
 }
 html[data-view="setup"] form { gap: 14px; }
 
@@ -211,18 +212,18 @@ html[data-view="setup"] form { gap: 14px; }
 .admin-lineup section section { background: var(--tint); }
 html[data-view="track"] .token { background: var(--teal); color: #fff; }
 @media (max-width: 760px) {
-  .queue-layout, .admin-lineup { grid-template-columns: 1fr; }
-  .overview { gap: 6px; }
-  .overview > div { padding: 9px; }
-  .overview span { font-size: 12px; }
+.queue-layout, .admin-lineup { grid-template-columns: 1fr; }
+.overview { gap: 6px; }
+.overview > div { padding: 9px; }
+.overview span { font-size: 12px; }
 }
 
 /* Shared Master Matrix layout, based on the original Stitch export. */
 body { grid-template-columns: clamp(175px,20vw,256px) minmax(0,1fr); }
 .top { display: grid; gap: 0; width: 100%; padding: 0; }
 .matrix-top, .matrix-context {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px 14px; padding: 10px 16px; border-block-end: 1px solid var(--border);
+display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+gap: 8px 14px; padding: 10px 16px; border-block-end: 1px solid var(--border);
 }
 .matrix-info { display: flex; flex-wrap: wrap; gap: 8px; }
 .matrix-info span { background: var(--tint); border-radius: 16px; padding: 7px 11px; font-size: 13px; }
@@ -242,11 +243,11 @@ html[data-preview="mobile"] .grid,
 html[data-preview="mobile"] .booking-layout,
 html[data-preview="mobile"] .queue-layout { grid-template-columns: 1fr; }
 @media (min-width: 761px) {
-  html[data-preview="desktop"] .login-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
+html[data-preview="desktop"] .login-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 760px) {
-  .matrix-top, .matrix-context, .matrix-tabs { padding-inline: 12px; }
-  .matrix-info span { font-size: 12px; }
+.matrix-top, .matrix-context, .matrix-tabs { padding-inline: 12px; }
+.matrix-info span { font-size: 12px; }
 }
 
 /* Original Master Matrix login panel rendered with native app actions. */
@@ -285,7 +286,31 @@ html[data-view="payment"] #screen, html[data-view="track"] #screen { max-width: 
 .activity-layout, .setup-layout { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .setup-layout .card { border-block-start: 3px solid var(--teal); }
 @media (max-width: 760px) {
-  .payment-layout, .tracking-layout, .activity-layout, .setup-layout { grid-template-columns: 1fr; }
+.payment-layout, .tracking-layout, .activity-layout, .setup-layout { grid-template-columns: 1fr; }
 }
 html[data-preview="mobile"] .payment-layout,
 html[data-preview="mobile"] .tracking-layout { grid-template-columns: 1fr; }
+
+.stitch-booking-frame {
+display: block;
+width: 100%;
+height: 100dvh;
+border: 0;
+}
+body:has(.stitch-booking-frame) {
+display: block;
+}
+html:has(.stitch-booking-frame) .site-header,
+html:has(.stitch-booking-frame) #sidebar {
+display: none;
+}
+html:has(.stitch-booking-frame) #main {
+width: 100%;
+max-width: none;
+padding: 0;
+margin: 0;
+}
+html[data-preview="mobile"] .stitch-booking-frame {
+max-width: 390px;
+margin-inline: auto;
+}
