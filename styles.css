@@ -200,15 +200,51 @@ html[data-view="track"] .token {
 }
 html[data-view="setup"] form { gap: 14px; }
 
-/* Master Matrix spacing and login cards */
-body { grid-template-columns: clamp(176px,20vw,256px) minmax(0,1fr); }
-.top { min-height: 56px; }
-.shell { width: min(1380px, calc(100% - 32px)); }
-.login-hero { padding: clamp(17px,2.5vw,30px); background: radial-gradient(ellipse at top right,#d8f7ef,transparent 48%),var(--panel); }
+/* Layout hierarchy from the approved PDF's desktop and mobile frames. */
+.overview { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-block: 0 16px; }
+.overview > div { display: grid; gap: 5px; background: var(--tint); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.overview strong { font-size: clamp(20px,3vw,31px); color: var(--accent); }
+.overview span { font-size: 13px; color: var(--subtle); }
+.queue-layout { display: grid; grid-template-columns: minmax(0,2fr) minmax(245px,1fr); gap: 16px; align-items: start; }
+.walk-list .card { border-inline-start: 4px solid var(--teal); }
+.admin-lineup { grid-template-columns: minmax(0,2fr) minmax(0,1fr); align-items: start; }
+.admin-lineup section section { background: var(--tint); }
+html[data-view="track"] .token { background: var(--teal); color: #fff; }
+@media (max-width: 760px) {
+  .queue-layout, .admin-lineup { grid-template-columns: 1fr; }
+  .overview { gap: 6px; }
+  .overview > div { padding: 9px; }
+  .overview span { font-size: 12px; }
+}
+
+/* Shared Master Matrix layout, based on the original Stitch export. */
+body { grid-template-columns: clamp(175px,20vw,256px) minmax(0,1fr); }
+.top { display: grid; gap: 0; width: 100%; padding: 0; }
+.matrix-top, .matrix-context {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px 14px; padding: 10px 16px; border-block-end: 1px solid var(--border);
+}
+.matrix-info { display: flex; flex-wrap: wrap; gap: 8px; }
+.matrix-info span { background: var(--tint); border-radius: 16px; padding: 7px 11px; font-size: 13px; }
+.matrix-context strong { color: var(--accent); }
+.matrix-context span { font-size: 13px; }
+.matrix-tabs { padding: 9px 16px; background: var(--canvas); }
+.matrix-tabs button[aria-current="page"], .matrix-context button[aria-current="page"] { background: var(--teal); color: white; }
+main.shell { width: min(1380px,calc(100% - 32px)); padding-block-start: 14px; }
+.login-hero { padding: clamp(18px,2.6vw,32px); border-color: transparent; background: radial-gradient(ellipse at top right,#d8f7ef,transparent 50%),var(--panel); }
 .login-hero h1 { font-size: clamp(24px,3vw,36px); }
 .login-cards .card { border-color: transparent; padding: 18px; }
-.profile-top .badge { background: #d0ecff; color: #004c41; font-size: 12px; }
 .login-cards .card:nth-child(2) button { background: #496172; border-color: #496172; }
 .login-cards .card:nth-child(3) button { background: #d0ecff; color: #001e2c; }
 html[data-theme="dark"] .login-hero { background: var(--panel); }
-@media (min-width: 761px) { .login-cards { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+html[data-preview="mobile"] main { max-width: 390px; }
+html[data-preview="mobile"] .grid,
+html[data-preview="mobile"] .booking-layout,
+html[data-preview="mobile"] .queue-layout { grid-template-columns: 1fr; }
+@media (min-width: 761px) {
+  html[data-preview="desktop"] .login-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .matrix-top, .matrix-context, .matrix-tabs { padding-inline: 12px; }
+  .matrix-info span { font-size: 12px; }
+}

@@ -16,6 +16,7 @@ let selectedDepartment = '';
 let selectedQueue = '';
 let editor = {};
 let authView = 'login';
+let mobilePreview = false;
 let specialty = '';
 let consultationDate = '';
 let trackedEntry = '';
@@ -69,7 +70,17 @@ function patientHome(state, user) {
   const specialties = [...new Set(state.doctors.map(doctor => doctor.specialty))];
   const doctors = state.doctors.filter(doctor =>
     (!selectedDepartment || selectedDepartment === doctor.departmentId) && (!specialty || specialty === doctor.specialty));
+  const today = hospitalDate();
+  const open = state.queues.filter(queue => queue.date === today && queue.isOpen).length;
+  const active = state.entries.find(entry => entry.patientId === user.id &&
+    ['Waiting','Called'].includes(entry.state) && state.queues.some(queue => queue.id === entry.queueId && queue.date === today));
   return heading('Find care', 'Hello, ' + esc(user.name) + '. Find a doctor, book ahead or join today’s queue.') +
+    `<div class="overview" aria-label="Hospital overview">
+      <div><strong>${state.doctors.length}</strong><span>Available specialists</span></div>
+      <div><strong>${state.department.length}</strong><span>Departments</span></div>
+      <div><strong>${open}</strong><span>Open queues today</span></div>
+    </div>` +
+    (active ? card('<h2>Your active walk-in</h2>' + button('Track token','track',active.id)) : '') +
     `<div class="filters"><label>Department<select data-change="department">${choices(departments,'id',item => item.name,selectedDepartment)}</select></label>
     <label>Specialty<select data-change="specialty"><option value="">All specialties</option>
     ${specialties.map(item => `<option value="${esc(item)}" ${item === specialty ? 'selected' : ''}>${esc(item)}</option>`).join('')}
@@ -107,13 +118,15 @@ function walkScreen(state) {
   const queues = state.queues.filter(queue => queue.date === hospitalDate())
     .sort((a,b) => Number(b.doctorId === selectedDoctor) - Number(a.doctorId === selectedDoctor));
   return heading('Join a walk-in queue','Choose a doctor’s queue for today in Pakistan time.') +
-    '<div class="grid">' + (queues.map(queue => {
+    '<div class="queue-layout"><div class="walk-list">' + (queues.map(queue => {
       const doctor = state.doctors.find(item => item.id === queue.doctorId);
       const ahead = hospital.queueRows(state,queue.id).filter(row => ['Waiting','Called'].includes(row.entry.state)).length;
       return card(`<h2>${esc(doctor.name)}</h2><p>${badge(queue.isOpen ? 'Open' : 'Closed')} · ${fee(doctor.feePKR)}</p>
         ${queue.isOpen ? `<p>${ahead} patients ahead · Approximately ${ahead * doctor.averageMinutes} min</p>` : ''}
         ${button(queue.isOpen ? 'Join queue' : 'Queue closed','join',queue.id,{disabled:!queue.isOpen})}`);
-    }).join('') || card('There are no queues configured for today.')) + '</div>';
+    }).join('') || card('There are no queues configured for today.')) + '</div>' +
+    card('<h2>Walk-in policy</h2><p>Choose an open queue for today. Free entries receive a token immediately. Paid entries receive a token after successful payment.</p>' +
+    button('My activity','nav','activity',{secondary:true})) + '</div>';
 }
 function paymentPanel(payment, state, allowControls) {
   if (!payment) return '<p>Payment · Free service</p>';
@@ -197,14 +210,18 @@ function adminScreen(state) {
       <p>${esc(state.patientNames?.[token.entry.patientId] || [...identities,...patientProfiles()].find(item => item.id === token.entry.patientId)?.name || 'Patient')}</p>
       <p>${badge(token.entry.state)}</p>${paymentPanel(payment,token.entry.state,false)}`);
   };
-  return intro + card(`<label>Today’s queue<select data-change="queue">${choices(queues,'id',item => doctorName(item.doctorId),queue.id)}</select></label>
+  return intro + `<div class="overview" aria-label="Queue summary">
+    <div><strong>${waiting}</strong><span>Waiting</span></div>
+    <div><strong>${called ? 1 : 0}</strong><span>Called</span></div>
+    <div><strong>${rows.filter(row => row.entry.state === 'Completed').length}</strong><span>Completed</span></div>
+  </div>` + card(`<label>Today’s queue<select data-change="queue">${choices(queues,'id',item => doctorName(item.doctorId),queue.id)}</select></label>
     <p>${badge(queue.isOpen ? 'Open' : 'Closed')} · ${waiting} waiting</p><div class="actions">
     ${button('Call next','progress','Call',{disabled:called || !waiting})}
     ${button('Complete called token','progress','Complete',{disabled:!called,secondary:true})}
     ${button('Skip called token','progress','Skip',{disabled:!called,secondary:true})}</div>`) +
     '<div class="grid admin-lineup">' + [
-      ['Current token', rows.filter(row => row.entry.state === 'Called').map(record)],
       ['Waiting list', rows.filter(row => row.entry.state === 'Waiting').map(record)],
+      ['Current token', rows.filter(row => row.entry.state === 'Called').map(record)],
       ['Recent outcomes', rows.filter(row => ['Completed','Skipped'].includes(row.entry.state)).map(record)],
       ['Payment and inactive entries', pending.map(entry => record({entry}))]
     ].map(([label,cards]) => '<section><h2>' + label + '</h2>' +
@@ -286,14 +303,27 @@ function render() {
   document.documentElement.dataset.view = user ? view : 'login';
   const links = user?.role === 'Administrator' ? [['Live Queue','admin'],['Triage Intake','intake'],['Consultation Rooms','rooms'],['Patient Registry','registry'],['Queue Analytics','analytics'],['Hospital setup','setup']]
     : [['Dashboard','home'],['Walk-in','walk'],['My activity','activity']];
-  top.innerHTML = '<div class="brand"><span aria-hidden="true">✚</span> QueueLess Hospital</div><div class="tools">' +
+  document.documentElement.dataset.preview = mobilePreview ? 'mobile' : 'desktop';
+  const activeTokens = state.entries.filter(entry => ['Waiting','Called'].includes(entry.state) &&
+    state.queues.some(queue => queue.id === entry.queueId && queue.date === hospitalDate())).length;
+  const workflow = user?.role === 'Administrator'
+    ? [['6. Admin Queue','admin'],['7. Hospital Setup','setup']]
+    : [['2. Patient Dashboard','home'],['3. Book Appointment','book'],['4. Walk-in Queue','walk'],['5. My Activity','activity']];
+  top.innerHTML = '<div class="matrix-top"><div class="matrix-info"><span>Demo Mode · ' +
+    esc(user?.name || 'Select a profile') + '</span><span>Live Queue: ' + activeTokens + '</span></div><div class="tools">' +
     button(language() === 'en' ? 'اردو' : 'English','preference','language',{secondary:true}) +
     button(theme() === 'light' ? 'Dark' : 'Light','preference','theme',{secondary:true}) +
     button('Help','help','',{secondary:true}) +
     (user?.role === 'Patient' ? button('Notifications','notifications','',{secondary:true}) : '') +
     (user ? button('Menu','menu','',{secondary:true}) : '') +
-    '</div>';
-  sidebar.innerHTML = '<div class="sidebar-brand"><span aria-hidden="true">✚</span><div>QueueLess<small>Hospital System</small></div></div>' +
+    '</div></div>' +
+    '<div class="matrix-context"><strong>QueueLess Master Matrix</strong><div class="tools"><span>Viewport Mode:</span>' +
+    button('1440px Desktop','viewport','desktop',{current:!mobilePreview,secondary:true}) +
+    button('390px Mobile','viewport','mobile',{current:mobilePreview,secondary:true}) + '</div></div>' +
+    '<nav class="matrix-tabs" aria-label="Workflow">' +
+    (user ? workflow.map(([label,target]) => button(label,'nav',target,{current:view === target,secondary:true})).join('') :
+      button('1. Demo Login','auth-page','login',{current:true,secondary:true})) + '</nav>';
+  sidebar.innerHTML = '<div class="sidebar-brand"><span aria-hidden="true">✚</span><div>QueueLess<small>HEALTH MATRIX</small></div></div>' +
     (user ? `<nav id="role-nav" class="${menuOpen ? 'is-open' : ''}" aria-label="${language() === 'ur' ? 'مرکزی مینو' : 'Main navigation'}">` +
     links.map(([label,target]) => button(label,'nav',target,{current:view === target})).join('') +
     button('Sign out','logout') + '</nav>' :
@@ -305,10 +335,10 @@ function render() {
   translateContent(top);
   if (!user) {
     screen.innerHTML = '<section class="hero login-hero"><div class="hero-content">' +
-      '<h1>Welcome to QueueLess Pakistan</h1>' +
+      '<span class="badge good">PRE-SEEDED SANDBOX ENVIRONMENT</span><h1>Welcome to QueueLess Pakistan</h1>' +
       '<p>Choose a fictional identity to explore the course demo.</p>' +
       '<div class="hero-meta"><span>Pakistan time</span><span>PKR</span><span>Simulated payments</span></div></div></section>' +
-      '<h2 class="profiles-heading">Select your demo profile</h2><div class="grid login-cards">' +
+      '<div class="grid login-cards">' +
       identities.map(identity => {
         const [initials,status,goal] = persona[identity.id];
         return card(`<div class="profile-top"><span class="avatar">${initials}</span>${badge(status)}</div>
@@ -372,6 +402,12 @@ document.addEventListener('click',event => {
     else menuOpen = !menuOpen;
     render();
     top.querySelector(`[data-action="${action}"][data-value="${value}"]`)?.focus();
+    return;
+  }
+  if (action === 'viewport') {
+    mobilePreview = value === 'mobile';
+    render();
+    top.querySelector(`[data-action="viewport"][data-value="${value}"]`)?.focus();
     return;
   }
   menuOpen = false;
