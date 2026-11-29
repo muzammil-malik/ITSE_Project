@@ -199,3 +199,16 @@ html[data-view="track"] .token {
   font-size: clamp(28px, 6vw, 52px);
 }
 html[data-view="setup"] form { gap: 14px; }
+
+/* Master Matrix spacing and login cards */
+body { grid-template-columns: clamp(176px,20vw,256px) minmax(0,1fr); }
+.top { min-height: 56px; }
+.shell { width: min(1380px, calc(100% - 32px)); }
+.login-hero { padding: clamp(17px,2.5vw,30px); background: radial-gradient(ellipse at top right,#d8f7ef,transparent 48%),var(--panel); }
+.login-hero h1 { font-size: clamp(24px,3vw,36px); }
+.login-cards .card { border-color: transparent; padding: 18px; }
+.profile-top .badge { background: #d0ecff; color: #004c41; font-size: 12px; }
+.login-cards .card:nth-child(2) button { background: #496172; border-color: #496172; }
+.login-cards .card:nth-child(3) button { background: #d0ecff; color: #001e2c; }
+html[data-theme="dark"] .login-hero { background: var(--panel); }
+@media (min-width: 761px) { .login-cards { grid-template-columns: repeat(3,minmax(0,1fr)); } }
