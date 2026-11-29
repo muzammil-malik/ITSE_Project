@@ -72,7 +72,7 @@ For the best development experience, you can also use the Live Server extension 
 
 ## Live Demo
 
-**Website:** Add your deployed GitHub Pages URL here.
+**Website:** https://muzammil-malik.github.io/ITSE_Project/
 
 ## Project Purpose
 
