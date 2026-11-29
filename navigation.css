@@ -1,0 +1,23 @@
+.view-panel.hidden, #payment-modal.hidden, #reservation-modal.hidden {
+  display: none !important;
+}
+a[data-view-link]:not(.selected-view) {
+  background-color: transparent;
+  color: #3f4946;
+}
+a[data-view-link].selected-view {
+  background-color: #066658;
+  color: #fff;
+}
+a[data-view-link]:focus-visible, button[data-preview-role]:focus-visible {
+  outline: 2px solid #106a5c;
+  outline-offset: 2px;
+}
+
+#queue-chat, #persona-menu { width: min(420px, calc(100% - 32px)); padding: 20px; border: 0; border-radius: 16px; background: #fff; color: #001e2c; }
+#queue-chat::backdrop, #persona-menu::backdrop { background: #001e2c66; }
+#chat-messages { max-height: 250px; overflow-y: auto; margin-block: 12px; display: grid; gap: 8px; }
+#chat-messages p { padding: 8px; border-radius: 8px; background: #e9f5ff; }
+#queue-chat button, #persona-menu button { padding: 6px 10px; border-radius: 8px; background: #066658; color: white; }
+#chat-input { min-width: 0; flex: 1; padding: 8px; border: 1px solid #bec9c5; border-radius: 8px; }
+#queue-chat a { display: inline-block; margin-top: 10px; color: #004c41; text-decoration: underline; }
