@@ -271,3 +271,21 @@ html[data-theme="dark"] .stitch-login > div:first-child { background: var(--pane
 .stitch-login .grid > div:nth-child(3) button { background: #d0ecff; color: #001e2c; border-color: #d0ecff; }
 @media (max-width: 760px) { .stitch-login > .grid { grid-template-columns: 1fr; } }
 html[data-preview="mobile"] .stitch-login > .grid { grid-template-columns: 1fr; }
+
+/* Responsive two-column workspaces based on the Stitch screen exports. */
+.clinical-detail { background: var(--tint); border-radius: 10px; padding: 9px 12px; margin-bottom: 14px; }
+.clinical-detail p { margin: 4px 0; }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,155px),1fr)); }
+.payment-layout, .tracking-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; align-items: start; }
+.payment-triggers { display: grid; gap: 8px; }
+.payment-triggers button { text-align: start; }
+html[data-view="payment"] #screen, html[data-view="track"] #screen { max-width: none; }
+.tracking-layout > .card:first-child .token { background: var(--teal); color: white; }
+.activity-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.activity-layout, .setup-layout { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.setup-layout .card { border-block-start: 3px solid var(--teal); }
+@media (max-width: 760px) {
+  .payment-layout, .tracking-layout, .activity-layout, .setup-layout { grid-template-columns: 1fr; }
+}
+html[data-preview="mobile"] .payment-layout,
+html[data-preview="mobile"] .tracking-layout { grid-template-columns: 1fr; }

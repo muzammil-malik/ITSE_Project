@@ -89,7 +89,7 @@ function patientHome(state, user) {
       const department = state.department.find(item => item.id === doctor.departmentId);
       const count = state.slots.filter(slot => slot.doctorId === doctor.id && hospital.available(state,slot)).length;
       return card(`<h2>${esc(doctor.name)}</h2><p>${esc(department.name)} · ${esc(doctor.specialty)}</p>
-        <p>${esc(department.description)}</p><p><strong>${fee(doctor.feePKR)}</strong> · ${count} future slots</p>
+        <div class="clinical-detail"><p>${esc(department.description)}</p><p><strong>${fee(doctor.feePKR)}</strong> · ${count} future slots</p></div>
         <div class="actions">${button('View appointment slots','book',doctor.id)}
         ${button('Today’s queue','doctor-queue',doctor.id,{secondary:true})}</div>`);
     }).join('') || card('No doctors listed for this department.')) + '</div>' +
@@ -106,12 +106,12 @@ function bookingScreen(state) {
   return heading('Book appointment', esc(doctor.name) + ' · ' + fee(doctor.feePKR)) + '<div class="booking-layout">' +
     card((dates.length ? `<label>Consultation date<select data-change="date">${dates.map(day =>
       `<option ${date === day ? 'selected' : ''}>${day}</option>`).join('')}</select></label>` : '') +
-    '<h2>Future slots</h2><p>All times are in Pakistan time. Choose a slot, then reserve it.</p><div class="actions">' +
+    '<h2>Available Consultation Windows</h2><p>All times are in Pakistan time. Choose a slot, then reserve it.</p><div class="actions slot-grid">' +
     (shown.map(slot => {
       const ready = hospital.available(state,slot);
       return button(format(slot.startsAt) + (ready ? '' : ' · ' + translate('Taken')),'choose-slot',slot.id,{disabled:!ready,secondary:slot.id !== selectedSlot});
     }).join('') || '<p>No future slots are configured.</p>') + '</div>') +
-    card('<h2>Appointment summary</h2><p>' + (chosen ? format(chosen.startsAt) + ' · ' + fee(doctor.feePKR) : 'Choose an available slot.') + '</p>' +
+    card('<h2>Booking Summary</h2><p>' + (chosen ? format(chosen.startsAt) + ' · ' + fee(doctor.feePKR) : 'Choose an available slot.') + '</p>' +
       button('Reserve selected slot','reserve',chosen?.id,{disabled:!chosen})) + '</div>';
 }
 function walkScreen(state) {
@@ -145,11 +145,18 @@ function simulatorScreen(state,user) {
   const payment = state.payments.find(item => item.reference === paymentReference &&
     targets.some(record => record.id === (item.appointmentId || item.entryId)));
   const target = targets.find(item => item.id === (payment?.appointmentId || payment?.entryId));
-  return heading('Simulated payment','Demo outcomes use fictional transaction references.') +
-    card(payment ? '<p>' + badge(target.state) + '</p>' +
+  return heading('Simulated Payment & Gateway Clearance','Demo outcomes use fictional transaction references.') +
+    '<div class="payment-layout">' +
+    card('<h2>Transaction summary</h2>' + (payment ? '<p>' + badge(target.state) + '</p>' +
       (target.state === 'Pending' && target.expiresAt ? '<p>Slot held until ' + format(target.expiresAt) + '</p>' : '') +
       (payment.entryId && target.state === 'Pending' ? '<p>No token issued.</p>' : '') +
-      paymentPanel(payment,target.state,true) : '<p>No eligible payments to simulate.</p>') +
+      paymentPanel(payment,target.state,false) : '<p>No eligible payments to simulate.</p>')) +
+    card('<h2>Gateway Clearance Simulator</h2>' + (payment && target.state === 'Pending' && payment.status === 'Pending'
+      ? '<div class="payment-triggers">' + [
+        ['Successful','Simulate success'], ['Pending','Simulate pending'], ['Failed','Simulate failure'],
+        ['Mismatch','Simulate wrong reference']
+      ].map(([outcome,label]) => button(label,'payment',payment.reference + '|' + outcome,{secondary:outcome !== 'Successful'})).join('') + '</div>'
+      : '<p>No payment actions available.</p>')) + '</div>' +
     button('Back to My activity','nav','activity');
 }
 
@@ -159,17 +166,20 @@ function trackingScreen(state,user) {
   const estimate = entry && hospital.estimate(state,entry);
   const queue = state.queues.find(item => item.id === entry?.queueId);
   const doctor = state.doctors.find(item => item.id === queue?.doctorId);
-  return heading('Track token','Follow the status of your walk-in entry.') +
+  return heading('Track token','Follow the status of your walk-in entry.') + '<div class="tracking-layout">' +
     card(token ? `<h2 class="token">Token ${token.number}</h2><p>${esc(doctor.name)}</p>
       <p>${badge(entry.state)}</p>${estimate ?
       `<p>${estimate.ahead} patients ahead · Approximately ${estimate.minutes} min</p>` : ''}` :
-      '<p>No token issued.</p>') + button('Back to My activity','nav','activity');
+      '<p>No token issued.</p>') + card('<h2>Queue status</h2><p>Your position updates as the administrator progresses the queue.</p>' + button('Back to My activity','nav','activity')) + '</div>';
 }
 
 function activityScreen(state,user) {
   const appointments = state.appointments.filter(item => item.patientId === user.id).slice().reverse();
   const entries = state.entries.filter(item => item.patientId === user.id).slice().reverse();
-  return heading('My activity','Track your appointments, payments and walk-in tokens.') + '<div class="grid"><section><h2>Appointments</h2>' +
+  return heading('My activity','Track your appointments, payments and walk-in tokens.') +
+    `<div class="overview activity-summary"><div><strong>${appointments.length}</strong><span>Appointments</span></div>
+    <div><strong>${entries.length}</strong><span>Walk-in tokens</span></div></div>` +
+    '<div class="grid activity-layout"><section><h2>Appointments</h2>' +
     (appointments.map(booking => {
       const slot = state.slots.find(item => item.id === booking.slotId);
       const doctor = state.doctors.find(item => item.id === slot.doctorId);
@@ -221,9 +231,9 @@ function adminScreen(state) {
     ${button('Skip called token','progress','Skip',{disabled:!called,secondary:true})}</div>`) +
     '<div class="grid admin-lineup">' + [
       ['Waiting list', rows.filter(row => row.entry.state === 'Waiting').map(record)],
-      ['Current token', rows.filter(row => row.entry.state === 'Called').map(record)],
+      ['Payment and inactive entries', pending.map(entry => record({entry}))],
       ['Recent outcomes', rows.filter(row => ['Completed','Skipped'].includes(row.entry.state)).map(record)],
-      ['Payment and inactive entries', pending.map(entry => record({entry}))]
+      ['Current token', rows.filter(row => row.entry.state === 'Called').map(record)]
     ].map(([label,cards]) => '<section><h2>' + label + '</h2>' +
       (cards.join('') || card('No tokens issued yet.')) + '</section>').join('') + '</div>';
 }
@@ -241,7 +251,7 @@ function adminSetup(state) {
   const dr = state.doctors.find(item => item.id === editor.doctor);
   const slot = state.slots.find(item => item.id === editor.slot);
   const name = item => item.name;
-  return heading('Hospital setup','Maintain service information, schedules and availability.') + '<div class="grid">' +
+  return heading('Hospital setup','Maintain service information, schedules and availability.') + '<div class="grid setup-layout">' +
     form('department','Department', editSelect('department',state.department,name).replace('data-change="department"','data-change="edit-department"') +
       hidden('id',dep?.id) + input('Name','name',dep?.name) + input('Description','description',dep?.description,'text','')) +
     form('doctor','Doctor',editSelect('doctor',state.doctors,name) + hidden('doctorId',dr?.id) +
