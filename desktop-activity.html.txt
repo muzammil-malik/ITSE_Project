@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "outline-variant": "#bec9c5", "on-background": "#001e2c", "background": "#f5faff", "surface-container-low": "#e9f5ff", "on-surface": "#001e2c", "on-error-container": "#93000a", "on-tertiary-container": "#bfd8cf", "primary-container": "#066658", "on-secondary-fixed": "#021e2d", "tertiary-fixed-dim": "#b3ccc3", "surface-container-lowest": "#ffffff", "surface-tint": "#106a5c", "inverse-primary": "#87d5c3", "surface-container-high": "#d0ecff", "on-secondary-container": "#4f6778", "on-primary-fixed-variant": "#005045", "surface-dim": "#c1def1", "secondary-fixed": "#cce6fa", "outline": "#6f7976", "secondary": "#496172", "on-error": "#ffffff", "error-container": "#ffdad6", "on-primary-container": "#93e1cf", "inverse-on-surface": "#e3f3ff", "tertiary": "#314741", "primary-fixed": "#a3f1df", "tertiary-fixed": "#cfe8df", "primary": "#004c41", "inverse-surface": "#173342", "on-primary": "#ffffff", "secondary-fixed-dim": "#b0cadd", "surface": "#f5faff", "secondary-container": "#cce6fa", "on-surface-variant": "#3f4946", "tertiary-container": "#495f58", "on-primary-fixed": "#00201b", "on-tertiary-fixed-variant": "#354b45", "on-secondary-fixed-variant": "#314a5a", "on-tertiary-fixed": "#091f1a", "primary-fixed-dim": "#87d5c3", "surface-variant": "#cae7fa", "on-tertiary": "#ffffff", "surface-container": "#dcf1ff", "on-secondary": "#ffffff", "error": "#ba1a1a", "surface-bright": "#f5faff", "surface-container-highest": "#cae7fa" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "gutter-mobile": "1rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-xl": "2rem", "margin-mobile": "1rem", "gutter": "1.5rem", "margin": "2.5rem", "space-md": "1rem" }, "fontFamily": { "headline-md": ["Inter"], "body-md": ["Inter"], "label-sm": ["Inter"], "body-lg": ["Inter"], "body-sm": ["Inter"], "title-md": ["Inter"], "display-mobile": ["Inter"], "display": ["Inter"], "label-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-sm": ["Inter"], "headline-lg": ["Inter"], "label-md": ["Inter"] }, "fontSize": { "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "display-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "display": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">local_hospital</span></div><div><span class="font-title-md text-title-md text-primary tracking-tight block leading-none">QueueLess</span><span class="font-label-sm text-label-sm text-secondary block tracking-wider uppercase mt-0.5">Health Matrix</span></div></div><div class="hidden xl:flex items-center gap-space-xs px-3 py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-md text-label-md text-on-surface-variant font-medium">St. Jude Medical</span><span class="text-outline text-label-sm">•</span><span class="font-label-md text-label-md text-primary font-semibold">Floor 2 OPD</span></div></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center bg-surface-container-low rounded-lg p-0.5"><button class="px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold bg-surface-container-lowest text-primary shadow-sm" type="button">EN</button><button class="px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button">اردو</button></div><button aria-label="Toggle theme" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">light_mode</span></button><button aria-label="Notifications" class="relative w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button><button aria-label="Help & Knowledge Base" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">help</span></button><div class="h-5 w-px bg-outline-variant/40 hidden sm:block"></div><a class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-md text-label-md text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Sign Out</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest z-40 flex flex-col justify-between py-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-space-sm px-space-md"><div class="px-space-sm py-1"><span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Clinical Matrix</span></div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-semibold"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg transition-colors bg-primary-container text-on-primary font-semibold" data-path="live-queue-dashboard" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Live Queue</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="triage-intake" href="#"><span class="material-symbols-outlined text-[20px]">assignment</span><span>Triage Intake</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="consultation-rooms" href="#"><span class="material-symbols-outlined text-[20px]">meeting_room</span><span>Consultation Rooms</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="patient-directory" href="#"><span class="material-symbols-outlined text-[20px]">personal_injury</span><span>Patient Registry</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="pharmacy-dispensary" href="#"><span class="material-symbols-outlined text-[20px]">medication</span><span>Pharmacy Flow</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="analytics-reports" href="#"><span class="material-symbols-outlined text-[20px]">monitoring</span><span>Queue Analytics</span></a></nav></div><div class="px-space-md flex flex-col gap-space-xs"><div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-secondary font-medium">OPD Load Status</span><span class="font-label-sm text-label-sm text-primary font-bold">Optimal</span></div><div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden"><div class="bg-primary-container h-full w-[42%]"></div></div><span class="font-label-sm text-label-sm text-on-surface-variant">42 / 100 Capacity</span></div></div></aside><div class="pl-64"><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full pb-16">
+<!-- Top Patient Profile Banner -->
+<section class="w-full px-gutter pt-space-lg pb-space-md">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-lg relative overflow-hidden">
+<!-- Ambient subtle decorative backdrop -->
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-primary-fixed/30 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex items-center gap-space-md min-w-0 relative z-10">
+<div class="relative">
+<div class="w-16 h-16 rounded-full overflow-hidden shadow-sm bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of Aaliyah Khan, a graceful Pakistani female patient in her early thirties, smiling gently, clinical daylight hospital aesthetic with soft teal and natural tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoe3AI0ki-YZ5_c-hfU2f9QocvSxX2Z5HvU9isjMDYQbOzKqH0m80nB5DHY8yivbuiGEiuCdaV6j3AgOTAj_BPPLkruyma8Wu98y4xk7p7WQJ616GPi5Cm3gj5VlngH7l9DOWtyiBOgnojbAtdyZJngQpI2rypix7RV3eHXiY3LsNhNugJ5mFWs8Myl4fZ0tPQh4H_9Vk928kxmg7uWW74jCmeGuowS351SI_pKFBw"/>
+</div>
+<span class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-primary-container ring-2 ring-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-primary">check</span>
+</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Aaliyah Khan</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-wide">Verified Patient</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">badge</span>
+              CNIC: <span class="font-semibold text-on-surface">Demo profile</span>
+</span>
+<span class="text-outline-variant">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">cake</span>
+              Age: 32 Yrs (Female)
+            </span>
+<span class="text-outline-variant">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">bloodtype</span>
+              Blood: B+
+            </span>
+</div>
+</div>
+</div>
+<!-- Quick Metrics Strip -->
+<div class="flex items-stretch gap-space-sm relative z-10">
+<div class="bg-surface-container-low rounded-lg px-space-md py-2 flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Active Token</span>
+<span class="font-headline-sm text-headline-sm text-primary">#03 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">Pediatrics</span></span>
+</div>
+<div class="bg-surface-container-low rounded-lg px-space-md py-2 flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Upcoming Visits</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">2 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">Appointments</span></span>
+</div>
+<button class="px-space-md rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center" title="Refresh records" type="button">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Interactive View Switcher Tabs -->
+<section class="w-full px-gutter mb-space-lg">
+<div class="flex items-center justify-between gap-space-md flex-wrap">
+<div class="inline-flex p-1 bg-surface-container-low rounded-xl shadow-inner gap-1" role="tablist">
+<button aria-selected="true" class="activity-tab-btn flex items-center gap-space-xs px-space-lg py-2.5 rounded-lg font-label-lg text-label-lg font-semibold bg-surface-container-lowest text-primary shadow-sm transition-all" id="tab-scheduled-btn" onclick="switchActivityTab('scheduled')" role="tab" type="button">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Future Appointments</span>
+<span class="w-5 h-5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm flex items-center justify-center ml-1">2</span>
+</button>
+<button aria-selected="false" class="activity-tab-btn flex items-center gap-space-xs px-space-lg py-2.5 rounded-lg font-label-lg text-label-lg font-semibold text-secondary hover:text-on-surface transition-all" id="tab-walkin-btn" onclick="switchActivityTab('walkin')" role="tab" type="button">
+<span class="material-symbols-outlined text-[18px]">directions_walk</span>
+<span>Today's Walk-in Entries</span>
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-secondary-container font-label-sm text-label-sm flex items-center justify-center ml-1">2</span>
+</button>
+</div>
+<!-- Action helper note / search -->
+<div class="flex items-center gap-space-sm text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-primary">verified</span>
+<span>St. Jude OPD Electronic Queue System • Realtime Sync Active</span>
+</div>
+</div>
+</section>
+<!-- Content Section Container -->
+<div class="w-full px-gutter flex flex-col gap-space-xl">
+<!-- ============================================== -->
+<!-- SECTION 1: FUTURE SCHEDULED APPOINTMENTS -->
+<!-- ============================================== -->
+<section class="flex flex-col gap-space-md transition-opacity duration-200" id="section-scheduled">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block">Phase 1 • Outpatient Appointments</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Scheduled Consultations (2)</h2>
+</div>
+<div class="hidden sm:flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="inline-block w-2 h-2 rounded-full bg-primary-container"></span>
+<span>All appointments synced with SMS alerts</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Card 1: Dr. Amina Rahman (Confirmed) -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow p-space-lg flex flex-col justify-between gap-space-lg relative overflow-hidden group">
+<!-- Top subtle accent bar -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary-container"></div>
+<div>
+<!-- Status & Meta Header -->
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DBF4EB] text-primary-container font-label-sm text-label-sm font-semibold tracking-wide">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Confirmed Appointment
+              </span>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-secondary block">Ref Code</span>
+<span class="font-label-md text-label-md font-bold text-on-surface tracking-wider">QL-8492</span>
+</div>
+</div>
+<!-- Doctor Information Strip -->
+<div class="flex items-start gap-space-md mb-space-md">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-container flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Female general physician Dr Amina Rahman with stethoscope and white coat in modern sterile hospital consultation room, calm professional demeanor, teal accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvAMwlXhBEife_jszwDK760uJcUzbQDyLGuCrBxe_y2ynSMv4zCEWhTYwi_aoI_RpjD1ZgsfXt8PVnPv1iBByIxXl88TV9B_YFauwUHUnsse7aBST_8zNkD3iGpagC6x0ZF3baOHUx-di_yIPYE3W768HUanhHQ0D593V-gG9YcVL1asXLNmvBaVW2Z1hwsJgE02fvfC5BfRcIl3paihvPEz2fywjJG32pwtj_1suC"/>
+</div>
+<div class="min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold truncate">Dr. Amina Rahman</h3>
+<p class="font-label-md text-label-md text-secondary">General Medicine & Family Practice</p>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1 text-primary font-medium">
+<span class="material-symbols-outlined text-[16px]">meeting_room</span>
+                    Room 02
+                  </span>
+<span>•</span>
+<span>Senior Consultant</span>
+</div>
+</div>
+</div>
+<!-- Time & Schedule Visual Block -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[22px]">calendar_today</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider block">Date & Time</span>
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Tomorrow, Oct 24, 2024</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">10:00 AM</span>
+<span class="font-label-sm text-label-sm text-secondary block">PKT (Standard Slot)</span>
+</div>
+</div>
+<!-- Payment Confirmation Ribbon -->
+<div class="flex items-center justify-between py-2 px-space-md bg-[#DBF4EB]/50 rounded-lg text-on-surface mb-space-md">
+<div class="flex items-center gap-2 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-primary-container">account_balance_wallet</span>
+<span>Paid via <strong class="font-semibold">JazzCash</strong></span>
+</div>
+<span class="font-label-md text-label-md font-bold text-primary-container">PKR 1,200</span>
+</div>
+<!-- Clear Protocol Note Box -->
+<div class="p-space-md rounded-lg bg-surface-container-low/70 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-primary flex-shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong class="font-semibold text-on-surface">No token needed for future scheduled visits.</strong> Please report directly to <span class="font-semibold text-primary">Room 02</span> 10 minutes prior to your time slot.
+              </p>
+</div>
+</div>
+<!-- Action Buttons Strip -->
+<div class="pt-space-md flex flex-wrap items-center gap-space-sm bg-surface-container-lowest">
+<button class="flex-1 min-w-[130px] h-11 px-3 rounded-lg bg-primary-container text-on-primary hover:bg-[#054F45] transition-colors font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 shadow-sm" onclick="addToCalendarModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span>Add to Calendar</span>
+</button>
+<button class="h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container hover:text-primary transition-colors font-label-md text-label-md font-semibold flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+<span>Reschedule</span>
+</button>
+<button class="h-11 px-space-md rounded-lg bg-surface-container-low text-error hover:bg-error-container hover:text-on-error-container transition-colors font-label-md text-label-md font-semibold flex items-center justify-center gap-1" title="Cancel this appointment" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+<span>Cancel</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Dr. Sara Aziz (Awaiting Payment / Pending) -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow p-space-lg flex flex-col justify-between gap-space-lg relative overflow-hidden group">
+<!-- Amber highlight bar on top -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-[#d97706]"></div>
+<div>
+<!-- Status & Meta Header -->
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0C7] text-[#674600] font-label-sm text-label-sm font-semibold tracking-wide">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                Payment Pending
+              </span>
+<!-- Hold Timer Container -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container/40 text-on-error-container font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[15px] animate-pulse">timer</span>
+<span>Hold expires: <span class="font-mono" id="payment-timer">03:45</span></span>
+</div>
+</div>
+<!-- Doctor Information Strip -->
+<div class="flex items-start gap-space-md mb-space-md">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-container flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Pakistani female cardiologist Dr Sara Aziz with medical clipboard in a contemporary hospital cardiac consultation wing, natural warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx1_HOB-ocQlrPJi_uw1T5v7wo4jZikrJxhD2ilR7yMqlVctNyKede0bSVJcPAPUk2eOj5uG71oRRThtBGSU38WriE-eG866av0Bf-CWyP-SJAwPDz1uWMn8I9Pgfe56E4FJmlJfVYLbGarPLTEe1nDruyb5PdP2beA2sHrzwxWJvj5ygLpVLTG8wgMg_wD7_gQgUPxqO_eJNtiS1y-cwzWILFAlADCc84RDT-IJnj"/>
+</div>
+<div class="min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold truncate">Dr. Sara Aziz</h3>
+<p class="font-label-md text-label-md text-secondary">Cardiology & Hypertension Clinic</p>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]">door_front</span>
+                    Room 07 (Pending lock)
+                  </span>
+<span>•</span>
+<span>Chief Cardiologist</span>
+</div>
+</div>
+</div>
+<!-- Time & Schedule Visual Block -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest text-secondary flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[22px]">event_upcoming</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider block">Reserved Date</span>
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Friday, Oct 25, 2024</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">02:00 PM</span>
+<span class="font-label-sm text-label-sm text-secondary block">Slot held temporarily</span>
+</div>
+</div>
+<!-- Pending fee details breakdown -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2 mb-space-md">
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Specialist Consultation Fee</span>
+<span class="text-on-surface font-medium">PKR 1,800</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Hospital Facility Surcharge</span>
+<span class="text-primary font-medium">Waived (Online Booking)</span>
+</div>
+<div class="w-full h-px bg-surface-variant"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Total Payable</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">PKR 1,800</span>
+</div>
+</div>
+<!-- Warning notice on auto-release -->
+<div class="p-space-md rounded-lg bg-[#FFE3E5]/40 text-[#891F2C] flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[18px] flex-shrink-0 mt-0.5">warning</span>
+<p class="font-body-sm text-body-sm leading-relaxed">
+                Slot will be automatically released back to public OPD availability if payment is not cleared before the hold window elapses.
+              </p>
+</div>
+</div>
+<!-- Checkout CTA -->
+<div class="pt-space-md flex flex-wrap items-center gap-space-sm bg-surface-container-lowest">
+<button class="flex-1 min-w-[200px] h-11 px-4 rounded-lg bg-[#066658] text-[#ffffff] hover:bg-[#054F45] transition-colors font-label-md text-label-md font-semibold flex items-center justify-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Complete Payment (PKR 1,800)</span>
+</button>
+<button class="h-11 px-4 rounded-lg bg-surface-container-low text-secondary hover:text-on-surface transition-colors font-label-md text-label-md font-semibold" type="button">
+              Cancel Hold
+            </button>
+</div>
+</article>
+</div>
+</section>
+<!-- ============================================== -->
+<!-- SECTION 2: TODAY'S WALK-IN ENTRIES -->
+<!-- ============================================== -->
+<section class="flex flex-col gap-space-md" id="section-walkin">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block">Phase 2 • Realtime Queue Intake</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Today's Walk-in Entries (2)</h2>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span>Live OPD Floor updates active</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Entry 1: Dr. Hamza Noor (Pediatrics) - Confirmed Token #03 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow p-space-lg flex flex-col justify-between gap-space-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 bottom-0 w-1.5 bg-primary-container"></div>
+<div>
+<!-- Header badges -->
+<div class="flex items-center justify-between gap-space-sm mb-space-md pl-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DBF4EB] text-primary-container font-label-sm text-label-sm font-semibold tracking-wide">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                Active In-Queue
+              </span>
+<span class="font-label-sm text-label-sm text-secondary">Walk-in Counter 04 Intake</span>
+</div>
+<!-- Token Hero Badge Split -->
+<div class="bg-surface-container-low rounded-xl p-space-md mb-space-md flex items-center justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block">Queue Position</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display text-display text-primary font-bold">#03</span>
+<span class="font-label-md text-label-md text-secondary">/ 14 ahead</span>
+</div>
+</div>
+<!-- Estimated Wait Visual Ring -->
+<div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-2.5 rounded-lg shadow-xs">
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="w-10 h-10 -rotate-90" viewbox="0 0 36 36">
+<circle class="text-surface-container-high" cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary-container" cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-dasharray="88" stroke-dashoffset="24" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="material-symbols-outlined text-[16px] text-primary absolute">hourglass_top</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary block uppercase">Est. Wait</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">~12 mins</span>
+</div>
+</div>
+</div>
+<!-- Doctor & Department Details -->
+<div class="flex items-start gap-space-md mb-space-md">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-container flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Male pediatrician Dr Hamza Noor wearing friendly medical scrub and stethoscope in bright children friendly hospital ward, bright warm daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9eL5F-7W3-0RuIvPhKlck7CwikDgrrdKZJBDaaIaD6oxmTXLAsZD55fxGDZrgiqh0oKgL4oQxXqhtT7nw2Im7UQbOCa1UgMYjkuEHNiP8ME2YTUgqNpZN2vt4qvqu8jXIdKUSj7CVYHs5-9a9Qsg9cjgkIiT21IbKNrTUwoOVRaZ_vwnaCpbEZ86Xg9A6sK0F_4WsjddgqWoopjCq1oXFZyxBG7Oyo7AjFoJ6OtXs"/>
+</div>
+<div class="min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold truncate">Dr. Hamza Noor</h3>
+<p class="font-label-md text-label-md text-secondary">Pediatrics & Neonatal Care</p>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1 text-primary font-semibold">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                    Desk 05 • Pediatric Wing Floor 2
+                  </span>
+</div>
+</div>
+</div>
+<!-- Stepper Component (Domain-Specific) -->
+<div class="p-space-md rounded-xl bg-surface-container-low mb-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider block mb-3">Live Walk-in Stepper</span>
+<div class="flex items-center justify-between relative">
+<!-- Connector Line -->
+<div class="absolute left-3 right-3 top-3.5 h-0.5 bg-surface-container-high -z-0"></div>
+<div class="absolute left-3 w-1/2 top-3.5 h-0.5 bg-primary-container -z-0"></div>
+<!-- Step 1: Check-in (Done) -->
+<div class="flex flex-col items-center gap-1 z-10">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Check-in</span>
+</div>
+<!-- Step 2: Triage (Done) -->
+<div class="flex flex-col items-center gap-1 z-10">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Triage</span>
+</div>
+<!-- Step 3: Waiting (Current) -->
+<div class="flex flex-col items-center gap-1 z-10">
+<div class="w-7 h-7 rounded-full bg-[#DBF4EB] text-primary-container ring-4 ring-primary-container/20 flex items-center justify-center font-bold font-label-sm text-label-sm">
+                    3
+                  </div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Waiting</span>
+</div>
+<!-- Step 4: Consult (Next) -->
+<div class="flex flex-col items-center gap-1 z-10">
+<div class="w-7 h-7 rounded-full bg-surface-container text-secondary flex items-center justify-center font-label-sm text-label-sm">
+                    4
+                  </div>
+<span class="font-label-sm text-label-sm text-secondary">Consult</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Direct CTA -->
+<div class="pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-lowest">
+<div class="text-secondary font-label-sm text-label-sm hidden sm:block">
+              Currently calling: <strong class="text-on-surface">Token #01</strong>
+</div>
+<a class="flex-1 sm:flex-initial h-11 px-space-lg rounded-lg bg-primary-container text-on-primary hover:bg-[#054F45] transition-colors font-label-md text-label-md font-semibold flex items-center justify-center gap-2 shadow-sm" data-path="live-queue-dashboard" href="#">
+<span>Track Token</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Entry 2: Dr. Amina Rahman - Awaiting Payment Clearance -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow p-space-lg flex flex-col justify-between gap-space-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 bottom-0 w-1.5 bg-outline-variant"></div>
+<div>
+<!-- Status Header -->
+<div class="flex items-center justify-between gap-space-sm mb-space-md pl-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0C7] text-[#674600] font-label-sm text-label-sm font-semibold tracking-wide">
+<span class="material-symbols-outlined text-[14px]">pending_actions</span>
+                Awaiting Payment Clearance
+              </span>
+<span class="font-label-sm text-label-sm text-secondary">Entry #WL-9041</span>
+</div>
+<!-- No Token Placeholder Banner -->
+<div class="bg-surface-container-low rounded-xl p-space-md mb-space-md flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-lg bg-surface-container text-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[28px]">confirmation_number</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block">Token Status</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">No Token Issued Yet</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Queue sequencing requires fee settlement</span>
+</div>
+</div>
+<!-- Doctor Target Details -->
+<div class="flex items-start gap-space-md mb-space-md">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-container flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Female doctor Dr Amina Rahman smiling courteously in outpatient clinic consulting cubicle, modern medical aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgRUFjbYkSJM6nSQzDIAB_DrAz18ML3puhyyFu0h3dbumKOVP2A99Mj9EvaPJkufaiojTKOpWw_KGBv0h01Xz9_WRMQ1MpfwRHIauFXqna_5HaTCvgZWJqooPZ9iIqf9cfw9WH3UcWAXigplindQEgO_bO19Z4bGCJmOf-amUrD7H2RtNeeulgDKD-YndUbkD24PMb24tkPx1YDMxBPHPEGFcyehc8f7iQos3EfMEc"/>
+</div>
+<div class="min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold truncate">Dr. Amina Rahman</h3>
+<p class="font-label-md text-label-md text-secondary">General Medicine Walk-in Roster</p>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span>Duty Room 02</span>
+<span>•</span>
+<span>Shift A (Morning - 08:00 to 14:00)</span>
+</div>
+</div>
+</div>
+<!-- Explicit Protocol Explanatory Note -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm mb-space-md">
+<span class="material-symbols-outlined text-[20px] text-secondary flex-shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+                Pending walk-ins have <strong class="text-on-surface font-semibold">no token issued yet</strong>. Token generates upon verified clearance. Once paid, the system automatically assigns your position in the active queue line.
+              </p>
+</div>
+<!-- Fee Clearance Summary -->
+<div class="flex items-center justify-between py-2 px-space-md bg-surface-container-low rounded-lg text-on-surface">
+<span class="font-label-md text-label-md text-on-surface-variant">General OPD Intake Slip</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">PKR 1,000</span>
+</div>
+</div>
+<!-- Checkout CTA -->
+<div class="pt-space-md flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm text-secondary">Payable via JazzCash, Easypaisa or Cash Desk</span>
+<button class="flex-1 sm:flex-initial h-11 px-space-xl rounded-lg bg-[#066658] text-[#ffffff] hover:bg-[#054F45] transition-colors font-label-md text-label-md font-semibold flex items-center justify-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+<span>Pay Now (PKR 1,000)</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- Additional Help and Assistance Banner -->
+<section class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">support_agent</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Need Assistance with your Appointments?</h4>
+<p class="font-body-sm text-body-sm text-secondary">Visit Reception Desk A on the ground floor or speak with our Floor Navigator staff.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm flex-shrink-0">
+<button class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container transition-colors" type="button">
+          Download OPD Guide PDF
+        </button>
+<button class="h-10 px-space-md rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold hover:bg-[#054F45] transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>Helpline 1121</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+<!-- Simple Vanilla JS for Tab Filtering and Timer Countdown -->
+<script>
+  function switchActivityTab(tab) {
+    const scheduledSection = document.getElementById('section-scheduled');
+    const walkinSection = document.getElementById('section-walkin');
+    const scheduledBtn = document.getElementById('tab-scheduled-btn');
+    const walkinBtn = document.getElementById('tab-walkin-btn');
+
+    if (tab === 'scheduled') {
+      scheduledSection.classList.remove('hidden');
+      walkinSection.classList.remove('hidden'); // On desktop we keep stacked or scrolled, or emphasize
+      scheduledSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      scheduledBtn.className = 'activity-tab-btn flex items-center gap-space-xs px-space-lg py-2.5 rounded-lg font-label-lg text-label-lg font-semibold bg-surface-container-lowest text-primary shadow-sm transition-all';
+      scheduledBtn.setAttribute('aria-selected', 'true');
+
+      walkinBtn.className = 'activity-tab-btn flex items-center gap-space-xs px-space-lg py-2.5 rounded-lg font-label-lg text-label-lg font-semibold text-secondary hover:text-on-surface transition-all';
+      walkinBtn.setAttribute('aria-selected', 'false');
+    } else {
+      walkinSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      walkinBtn.className = 'activity-tab-btn flex items-center gap-space-xs px-space-lg py-2.5 rounded-lg font-label-lg text-label-lg font-semibold bg-surface-container-lowest text-primary shadow-sm transition-all';
+      walkinBtn.setAttribute('aria-selected', 'true');
+
+      scheduledBtn.className = 'activity-tab-btn flex items-center gap-space-xs px-space-lg py-2.5 rounded-lg font-label-lg text-label-lg font-semibold text-secondary hover:text-on-surface transition-all';
+      scheduledBtn.setAttribute('aria-selected', 'false');
+    }
+  }
+
+  // Hold Timer Simulation (03:45 count down)
+  (function initTimer() {
+    let totalSeconds = 3 * 60 + 45;
+    const timerEl = document.getElementById('payment-timer');
+    if (!timerEl) return;
+
+    const interval = setInterval(() => {
+      if (totalSeconds <= 0) {
+        clearInterval(interval);
+        timerEl.textContent = '00:00 Expired';
+        return;
+      }
+      totalSeconds--;
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      timerEl.textContent = `${mins}:${secs}`;
+    }, 1000);
+  })();
+
+  function addToCalendarModal() {
+    alert("Event exported to Google Calendar & Apple iCal for Dr. Amina Rahman (Oct 24 at 10:00 AM).");
+  }
+</script></main></div></body></html>

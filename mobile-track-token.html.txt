@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-bright": "#f5faff", "on-tertiary": "#ffffff", "primary-fixed-dim": "#87d5c3", "outline-variant": "#bec9c5", "on-secondary-fixed": "#021e2d", "error": "#ba1a1a", "on-tertiary-container": "#bfd8cf", "surface": "#f5faff", "inverse-on-surface": "#e3f3ff", "secondary-fixed-dim": "#b0cadd", "primary-fixed": "#a3f1df", "primary-container": "#066658", "on-primary-fixed-variant": "#005045", "background": "#f5faff", "tertiary-container": "#495f58", "surface-variant": "#cae7fa", "on-surface": "#001e2c", "secondary-container": "#cce6fa", "inverse-surface": "#173342", "on-error-container": "#93000a", "surface-container-highest": "#cae7fa", "surface-container-low": "#e9f5ff", "primary": "#004c41", "error-container": "#ffdad6", "on-primary-fixed": "#00201b", "on-background": "#001e2c", "tertiary": "#314741", "surface-container": "#dcf1ff", "outline": "#6f7976", "surface-dim": "#c1def1", "tertiary-fixed-dim": "#b3ccc3", "on-secondary": "#ffffff", "tertiary-fixed": "#cfe8df", "secondary-fixed": "#cce6fa", "secondary": "#496172", "on-error": "#ffffff", "on-primary": "#ffffff", "on-surface-variant": "#3f4946", "on-primary-container": "#93e1cf", "on-tertiary-fixed": "#091f1a", "on-secondary-container": "#4f6778", "inverse-primary": "#87d5c3", "on-secondary-fixed-variant": "#314a5a", "surface-tint": "#106a5c", "surface-container-high": "#d0ecff", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#354b45" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "space-xs": "0.25rem", "gutter": "1.5rem", "margin": "2.5rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-xl": "2rem", "gutter-mobile": "1rem", "space-md": "1rem" }, "fontFamily": { "label-md": ["Inter"], "title-md": ["Inter"], "label-sm": ["Inter"], "headline-sm": ["Inter"], "body-sm": ["Inter"], "label-lg": ["Inter"], "display-mobile": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "headline-md": ["Inter"], "display": ["Inter"], "body-lg": ["Inter"], "headline-lg-mobile": ["Inter"] }, "fontSize": { "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }], "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "display-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs"><button aria-label="Back" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container-low transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[22px]">arrow_back_ios_new</span></button><h1 class="font-title-md text-title-md text-on-surface truncate">Queue Ticket Details</h1></div><div class="flex items-center gap-space-xs"><div class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[13px] mr-1">domain</span>Floor 2 OPD</div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin-mobile pt-16 pb-safe bg-surface"><div class="flex flex-col w-full pb-8 space-y-4">
+<!-- Telemetry Sub-bar & Context Link -->
+<div class="flex flex-col space-y-1 bg-surface-container-low px-space-md py-space-sm rounded-xl">
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center text-primary font-label-md text-label-md active:opacity-75 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[16px] mr-1">arrow_back</span>
+        Back to My Activity
+      </a>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5 animate-pulse"></span>
+        Live Telemetry #03
+      </span>
+</div>
+<div class="flex items-center justify-between text-secondary font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sensors</span>
+        Sub-second broadcast
+      </span>
+<span class="font-semibold text-on-surface-variant" id="telemetry-timestamp">Sync: 03:25:22 AM</span>
+</div>
+</div>
+<!-- Patient Info Strip -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col space-y-2">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-label-lg text-label-lg font-bold">
+          BA
+        </div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface leading-tight">Bilal Ahmed</div>
+<div class="font-label-sm text-label-sm text-primary font-semibold">Pediatric OPD</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+        Age: 4 Yrs 2 Mo
+      </span>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-1 font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-2.5 rounded-lg">
+<div class="truncate">
+<span class="font-label-sm text-label-sm text-secondary block">CNIC</span>
+<span class="font-medium text-on-surface">Demo profile</span>
+</div>
+<div class="truncate">
+<span class="font-label-sm text-label-sm text-secondary block">Guardian</span>
+<span class="font-medium text-on-surface">Zubair Ahmed</span>
+</div>
+</div>
+</div>
+<!-- State Simulation Selector Pills -->
+<div class="flex flex-col space-y-1.5">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Simulation Trigger</span>
+<span class="font-label-sm text-label-sm text-primary">Prototype Testbed</span>
+</div>
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+<button class="sim-btn px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap bg-primary text-on-primary shadow-sm transition-all" id="btn-state-waiting" onclick="setSimState('waiting')">
+        Waiting (Current)
+      </button>
+<button class="sim-btn px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap bg-surface-container-highest text-on-surface transition-all" id="btn-state-zero" onclick="setSimState('zero')">
+        Zero Ahead
+      </button>
+<button class="sim-btn px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap bg-surface-container-highest text-on-surface transition-all" id="btn-state-called" onclick="setSimState('called')">
+        Called (Chime)
+      </button>
+<button class="sim-btn px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap bg-surface-container-highest text-on-surface transition-all" id="btn-state-completed" onclick="setSimState('completed')">
+        Completed
+      </button>
+<button class="sim-btn px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap bg-surface-container-highest text-on-surface transition-all" id="btn-state-skipped" onclick="setSimState('skipped')">
+        Skipped
+      </button>
+</div>
+</div>
+<!-- Hero Token Display Card -->
+<div class="relative overflow-hidden bg-surface-container-lowest rounded-xl shadow-md p-space-md space-y-4">
+<div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-primary-fixed-dim/20 pointer-events-none blur-2xl"></div>
+<!-- Header Badge & Status Strip -->
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary tracking-wide uppercase">Official Queue Token</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1" id="hero-badge-pill">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+        In Queue
+      </span>
+</div>
+<!-- Huge Token Identifier Number -->
+<div class="flex items-baseline justify-between pt-1">
+<div>
+<div class="font-display-mobile text-display-mobile text-primary font-bold tracking-tight">Token #03</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pediatric Regular • Issued at 09:42 AM</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-headline-md text-headline-md shadow-sm">
+<span class="material-symbols-outlined text-[28px]">confirmation_number</span>
+</div>
+</div>
+<!-- Door Mirror Status Pill -->
+<div class="bg-surface-container-high text-on-surface rounded-xl p-3 flex items-center space-x-3" id="door-mirror-container">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0" id="door-mirror-icon">
+<span class="material-symbols-outlined text-[18px]">meeting_room</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Bay Door Mirror Display</div>
+<div class="font-label-md text-label-md text-on-surface truncate" id="door-mirror-text">Now Calling: Token #01 (Examination in Progress)</div>
+</div>
+</div>
+<!-- Dynamic Wait Formula Box -->
+<div class="bg-secondary-container/50 rounded-xl p-3.5 space-y-1.5" id="formula-box">
+<div class="flex items-center justify-between text-secondary">
+<span class="font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">timer</span>
+          Dynamic Pacing Calculation
+        </span>
+<span class="font-label-md text-label-md text-primary font-bold" id="est-time-stat">~30 mins left</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-relaxed" id="formula-calc-text">
+        2 Patients Ahead of You × ~15 mins avg consult = ~30 mins Estimated Wait
+      </p>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden mt-2">
+<div class="bg-primary h-full rounded-full transition-all duration-500" id="wait-progress-bar" style="width: 40%"></div>
+</div>
+</div>
+<!-- Consultant Doctor Meta -->
+<div class="flex items-center space-x-3 pt-2 bg-surface-container-low p-3 rounded-xl">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of Dr. Hamza Noor, friendly male South Asian clinical consultant pediatrician wearing white lab coat and stethoscope with clinical calm teal atmosphere soft ambient studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD76t_HPjM-zgH4XA_SbBvN58jCEfWLvdDMBSAAQ5Hv9xz8SFH7t5V8nfNnoUZo9onRLOjDb_U-OcJRWvQoa1dCqZyYGtgugDQ2BaryagGS8fQ51_vnv2cMVV34UfwjQ0WXAA_qX9IcxeWfwOgZW9OUdxAHg3TbxO8SYhWUAiAmaJECPSVqKF0Rbhm6aOhNbVpsLsgUmoZK_R9MMpG9Lbmc4i0S-QziKijn6I6pqFHg"/>
+<div class="min-w-0 flex-1">
+<div class="font-title-md text-title-md text-on-surface font-semibold truncate">Dr. Hamza Noor</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Consultant Pediatrician</p>
+<span class="inline-flex items-center text-primary font-label-sm text-label-sm font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[13px] mr-1">location_on</span>
+          Floor 1, Bay Room 104
+        </span>
+</div>
+</div>
+</div>
+<!-- Zero-Ahead Micro State Callout Box -->
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-3.5 rounded-xl flex items-start space-x-3 shadow-sm transition-all duration-300" id="zero-ahead-box">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">notifications_active</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-md text-label-md font-semibold text-on-tertiary-fixed">Upcoming Step Logic</h4>
+<p class="font-body-sm text-body-sm text-on-tertiary-fixed-variant mt-0.5" id="zero-ahead-copy">
+        When 0 patients are ahead, status changes to "Next to Enter Room 104 — Please stand by the green door beacon".
+      </p>
+</div>
+</div>
+<!-- Clinical Wayfinding Visual Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary text-[20px]">turn_sharp_right</span>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Indoor Wayfinding</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm">30 meters</span>
+</div>
+<!-- Direction Visual Illustration -->
+<div class="relative w-full h-32 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Modern clean hospital hallway wayfinding interior view with soft mint green signage directional indicators toward clinical consultation room 104 pediatric wing restorative warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuXQoUIMf8nkdqweChsz4siWIw0xhFh7GoKRHz5wpxxMkuJilY00F42fw-q2NwBsgH6QyvlIS50tlwfeTpvPnYT_mkCxgeEBThNukL-KhEkcuxd0fcmVL5ozISYWqJZh2GiFZ2iWB-cbvo_2Whcm040U20MJAl8J1NQ5ZnDr31nIrgH1e1u15IgFp70VxufmrGjJCfu4ZtFlcCotCiI8wekqRRK69OriY3J_x7Czzq"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/85 via-inverse-surface/30 to-transparent flex items-end p-3">
+<p class="font-label-md text-label-md text-inverse-on-surface">
+          Bay 104 is 30m away. Exit lounge right, past pediatric play zone.
+        </p>
+</div>
+</div>
+<div class="flex items-center justify-between text-secondary font-label-sm text-label-sm pt-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">directions_walk</span>
+        Avg walking time: ~1 min
+      </span>
+<span class="font-semibold text-primary">Map Beacon Synced</span>
+</div>
+</div>
+<!-- Clinical Journey Milestones (Vertical Stepper) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Clinical Journey</h3>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Step 3 of 5</span>
+</div>
+<div class="relative pl-6 space-y-5 before:absolute before:left-2.5 before:top-2.5 before:bottom-2.5 before:w-0.5 before:bg-surface-container-high">
+<!-- Step 1: Completed -->
+<div class="relative flex items-start space-x-3">
+<div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Intake Check-in</span>
+<span class="font-label-sm text-label-sm text-secondary">09:42 AM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Validated counter Kiosk 02</p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="relative flex items-start space-x-3">
+<div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Triage Vitals Station</span>
+<span class="font-label-sm text-label-sm text-secondary">09:58 AM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Completed (Temp 98.6°F, SpO2 99%)</p>
+</div>
+</div>
+<!-- Step 3: ACTIVE Lounge Area -->
+<div class="relative flex items-start space-x-3" id="step-lounge">
+<div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></span>
+</div>
+<div class="min-w-0 flex-1 bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-bold flex items-center gap-1">
+              Waiting Lounge Area
+              <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mt-0.5">Sector B, Lounge Seating near Desk 04</p>
+</div>
+</div>
+<!-- Step 4: Consultation Bay -->
+<div class="relative flex items-start space-x-3 opacity-60" id="step-bay">
+<div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[13px]">stethoscope</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">Consultation Bay</span>
+<span class="font-label-sm text-label-sm text-secondary">Upcoming</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Room 104 • Dr. Hamza Noor</p>
+</div>
+</div>
+<!-- Step 5: Pharmacy & Exit -->
+<div class="relative flex items-start space-x-3 opacity-60">
+<div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[13px]">medication</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">Pharmacy &amp; Exit</span>
+<span class="font-label-sm text-label-sm text-secondary">Upcoming</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Electronic Prescription &amp; Discharge</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Context Actions -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<button class="h-12 px-3 rounded-xl bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center justify-center space-x-1.5 active:bg-surface-container transition-colors shadow-sm" onclick="requestNurseHelp()">
+<span class="material-symbols-outlined text-primary text-[19px]">contact_support</span>
+<span class="truncate">Nurse Station Help</span>
+</button>
+<button class="h-12 px-3 rounded-xl bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center justify-center space-x-1.5 active:bg-surface-container transition-colors shadow-sm" id="btn-audio-toggle" onclick="toggleAudioChime()">
+<span class="material-symbols-outlined text-secondary text-[19px]" id="audio-icon">volume_up</span>
+<span class="truncate" id="audio-label">Mute Chime</span>
+</button>
+</div>
+<!-- Interactive Feedback Banner Notification (Hidden by default) -->
+<div class="hidden fixed bottom-6 left-4 right-4 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-xl flex items-center justify-between transition-all transform duration-300" id="toast-notify">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]" id="toast-icon">info</span>
+<span class="font-body-sm text-body-sm" id="toast-message">Action triggered</span>
+</div>
+<button class="text-inverse-on-surface/80 hover:text-inverse-on-surface" onclick="dismissToast()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<script>
+  let chimeMuted = false;
+
+  function setSimState(state) {
+    const buttons = document.querySelectorAll('.sim-btn');
+    buttons.forEach(b => {
+      b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+      b.classList.add('bg-surface-container-highest', 'text-on-surface');
+    });
+
+    const activeBtn = document.getElementById('btn-state-' + state);
+    if (activeBtn) {
+      activeBtn.classList.remove('bg-surface-container-highest', 'text-on-surface');
+      activeBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+    }
+
+    const mirrorText = document.getElementById('door-mirror-text');
+    const mirrorBox = document.getElementById('door-mirror-container');
+    const formulaText = document.getElementById('formula-calc-text');
+    const estStat = document.getElementById('est-time-stat');
+    const progressBar = document.getElementById('wait-progress-bar');
+    const badgePill = document.getElementById('hero-badge-pill');
+    const zeroBox = document.getElementById('zero-ahead-box');
+    const zeroCopy = document.getElementById('zero-ahead-copy');
+
+    if (state === 'waiting') {
+      badgePill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> In Queue';
+      mirrorText.textContent = 'Now Calling: Token #01 (Examination in Progress)';
+      formulaText.textContent = '2 Patients Ahead of You × ~15 mins avg consult = ~30 mins Estimated Wait';
+      estStat.textContent = '~30 mins left';
+      progressBar.style.width = '40%';
+      zeroCopy.textContent = 'When 0 patients are ahead, status changes to "Next to Enter Room 104 — Please stand by the green door beacon".';
+      showToast('State switched to Waiting (2 ahead)');
+    } else if (state === 'zero') {
+      badgePill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> Standby';
+      mirrorText.textContent = 'Now Calling: Token #02 (Vitals complete)';
+      formulaText.textContent = '0 Patients Ahead of You! Doctor preparing for next examination.';
+      estStat.textContent = '< 2 mins left';
+      progressBar.style.width = '90%';
+      zeroBox.classList.remove('bg-tertiary-fixed');
+      zeroBox.classList.add('bg-secondary-container');
+      zeroCopy.innerHTML = '<strong>Next to Enter Room 104</strong> — Please stand by the green door beacon immediately!';
+      showToast('State: 0 Ahead! Proceed to Door 104');
+    } else if (state === 'called') {
+      badgePill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span> Calling You!';
+      mirrorText.innerHTML = '<strong class="text-primary font-bold">Now Calling: Token #03 (Bilal Ahmed)</strong>';
+      formulaText.textContent = 'Current turn active! Room 104 chime is chiming.';
+      estStat.textContent = 'Active Consultation';
+      progressBar.style.width = '100%';
+      zeroCopy.textContent = 'Doctor is ready. Please step into Room 104.';
+      showToast('Token #03 is now ringing on Bay 104 door chimes!');
+    } else if (state === 'completed') {
+      badgePill.innerHTML = '<span class="material-symbols-outlined text-[13px]">check_circle</span> Completed';
+      mirrorText.textContent = 'Bay 104 Session Finished. Prescriptions sent to Pharmacy.';
+      formulaText.textContent = 'Consultation successfully concluded at Bay 104.';
+      estStat.textContent = 'Discharged';
+      progressBar.style.width = '100%';
+      zeroCopy.textContent = 'Proceed to pharmacy checkout and collection desk.';
+      showToast('Encounter marked as completed.');
+    } else if (state === 'skipped') {
+      badgePill.innerHTML = '<span class="material-symbols-outlined text-[13px]">warning</span> Absent';
+      mirrorText.textContent = 'Token #03 marked temporary no-show. Rescheduled to end of hour.';
+      formulaText.textContent = 'Patient did not answer beacon call. Visit Nurse Counter to re-queue.';
+      estStat.textContent = 'Re-queue Needed';
+      progressBar.style.width = '0%';
+      zeroCopy.textContent = 'Please tap Nurse Station Help button below to restore queue ticket.';
+      showToast('Patient skipped: Inquire at triage station.');
+    }
+  }
+
+  function toggleAudioChime() {
+    chimeMuted = !chimeMuted;
+    const label = document.getElementById('audio-label');
+    const icon = document.getElementById('audio-icon');
+    if (chimeMuted) {
+      label.textContent = 'Unmute Chime';
+      icon.textContent = 'volume_off';
+      showToast('Audio announcement chime muted');
+    } else {
+      label.textContent = 'Mute Chime';
+      icon.textContent = 'volume_up';
+      showToast('Beacon bell & audio cues unmuted');
+    }
+  }
+
+  function requestNurseHelp() {
+    showToast('Nurse Station Desk 04 pinged. A caregiver is approaching.');
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    const toast = document.getElementById('toast-notify');
+    const msgEl = document.getElementById('toast-message');
+    msgEl.textContent = msg;
+    toast.classList.remove('hidden');
+    toastTimer = setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 3500);
+  }
+
+  function dismissToast() {
+    document.getElementById('toast-notify').classList.add('hidden');
+  }
+
+  // Live second updater for telemetry simulation
+  setInterval(() => {
+    const el = document.getElementById('telemetry-timestamp');
+    if (el) {
+      const now = new Date();
+      el.textContent = 'Sync: ' + now.toLocaleTimeString();
+    }
+  }, 1000);
+</script></main></body></html>

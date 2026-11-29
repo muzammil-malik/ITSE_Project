@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-surface": "#173342", "tertiary": "#314741", "on-tertiary-container": "#bfd8cf", "inverse-on-surface": "#e3f3ff", "on-surface": "#001e2c", "secondary": "#496172", "surface-container-highest": "#cae7fa", "primary-fixed-dim": "#87d5c3", "on-secondary": "#ffffff", "secondary-fixed": "#cce6fa", "tertiary-fixed-dim": "#b3ccc3", "surface-container-lowest": "#ffffff", "on-tertiary": "#ffffff", "primary-fixed": "#a3f1df", "on-tertiary-fixed": "#091f1a", "primary-container": "#066658", "surface-tint": "#106a5c", "on-primary-container": "#93e1cf", "error-container": "#ffdad6", "on-surface-variant": "#3f4946", "on-error": "#ffffff", "surface-bright": "#f5faff", "secondary-fixed-dim": "#b0cadd", "inverse-primary": "#87d5c3", "surface": "#f5faff", "surface-container-low": "#e9f5ff", "on-secondary-fixed-variant": "#314a5a", "secondary-container": "#cce6fa", "outline": "#6f7976", "on-error-container": "#93000a", "tertiary-container": "#495f58", "on-tertiary-fixed-variant": "#354b45", "primary": "#004c41", "surface-dim": "#c1def1", "tertiary-fixed": "#cfe8df", "surface-variant": "#cae7fa", "outline-variant": "#bec9c5", "on-primary-fixed": "#00201b", "surface-container": "#dcf1ff", "on-background": "#001e2c", "on-primary-fixed-variant": "#005045", "error": "#ba1a1a", "on-secondary-container": "#4f6778", "background": "#f5faff", "on-primary": "#ffffff", "surface-container-high": "#d0ecff", "on-secondary-fixed": "#021e2d" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-mobile": "1rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-md": "1rem", "margin": "2.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-xl": "2rem", "gutter-mobile": "1rem" }, "fontFamily": { "label-md": ["Inter"], "label-lg": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Inter"], "display-mobile": ["Inter"], "display": ["Inter"], "title-md": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "headline-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"] }, "fontSize": { "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "display-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "display": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between py-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-space-lg"><div class="h-16 flex items-center px-space-lg gap-space-sm"><div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-[22px]">local_hospital</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-none tracking-tight">QueueLess</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase mt-space-xs">Care Flow</span></div></div><nav class="flex flex-col gap-space-xs px-space-md" data-active-classes="bg-primary-container text-on-primary-container font-label-md rounded-xl shadow-[0_1px_3px_rgba(16,42,57,0.04)]"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="walk-in-queues" href="#"><span class="material-symbols-outlined text-[20px]">people_alt</span><span>Walk-in Queues</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="book-appointment" href="#"><span class="material-symbols-outlined text-[20px]">calendar_today</span><span>Book Appointment</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="my-activity" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span>My Activity</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="admin-queue" href="#"><span class="material-symbols-outlined text-[20px]">supervisor_account</span><span>Admin Queue</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="hospital-setup" href="#"><span class="material-symbols-outlined text-[20px]">apartment</span><span>Hospital Setup</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-label-md rounded-xl shadow-[0_1px_3px_rgba(16,42,57,0.04)]" data-path="style-guide" href="#"><span class="material-symbols-outlined text-[20px]">palette</span><span>Style Guide</span></a></nav></div><div class="px-space-md"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-error hover:bg-error-container hover:text-on-error-container transition-all font-label-md text-label-md" data-path="sign-out" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Sign Out</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-space-xl flex items-center justify-between"><div class="flex items-center gap-space-sm bg-surface-container px-space-md py-space-xs rounded-full"><span class="material-symbols-outlined text-primary text-[18px]">store</span><span class="font-label-md text-label-md text-on-surface">Floor 2 OPD</span></div><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container-low p-space-xs rounded-full"><a class="px-space-sm py-space-xs rounded-full font-label-sm text-label-sm bg-primary text-on-primary transition-all" data-path="dashboard" href="#">EN</a><a class="px-space-sm py-space-xs rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" data-path="urdu-dashboard" href="#">اردو</a></div><button class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" type="button"><span class="material-symbols-outlined text-[20px]">dark_mode</span></button><button class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span></button><button class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" type="button"><span class="material-symbols-outlined text-[20px]">help_outline</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 px-space-xl bg-surface min-h-screen"><div class="flex flex-col w-full pb-space-xl">
+<!-- System Architecture Breadcrumb & Meta Banner -->
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md py-space-lg mb-space-lg">
+<div>
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm tracking-widest uppercase">DS-v2.4.0 • Figma Spec</span>
+<span class="text-outline text-label-sm">•</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Bilingual Healthcare Flow</span>
+</div>
+<h1 class="font-display text-display text-on-surface tracking-tight">QueueLess Health Matrix</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mt-space-xs">
+        UI & Visual Design System Guide. Standardized design tokens, bi-directional typographic scale (Inter & Noto Urdu), outpatient queue primitives, and responsive clinic layout tokens.
+      </p>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-sm rounded-xl shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Living Clinical Spec</span>
+</div>
+<button class="px-space-md py-space-sm bg-primary text-on-primary rounded-xl font-label-md text-label-md shadow-sm hover:bg-primary-container transition-all flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+        Export Tokens JSON
+      </button>
+</div>
+</div>
+<!-- SECTION 1: COLOR PALETTE & SWATCHES -->
+<section class="flex flex-col gap-space-lg mb-space-xl">
+<div class="flex items-center justify-between border-b-0 pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">01 / Chromatic Foundation</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Clinical Color Tokens & Swatches</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Validated for WCAG 2.1 AAA Contrast</span>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-space-lg">
+<!-- Primary Clinical & Accents -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">palette</span>
+            Brand & Primary Clinical
+          </h3>
+<span class="text-label-sm text-on-surface-variant font-label-sm">Primary Identity</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-sm">
+<!-- Swatch -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="h-16 w-full rounded-lg bg-primary-container shadow-inner flex items-end justify-end p-space-xs">
+<span class="bg-surface-container-lowest/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] font-mono text-on-surface font-semibold">100%</span>
+</div>
+<div class="flex flex-col mt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface truncate">Teal Deep / Base</span>
+<span class="font-mono text-[11px] text-on-surface-variant font-semibold">#066658</span>
+<span class="font-label-sm text-[10px] text-outline">token: primary-container</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="h-16 w-full rounded-lg bg-primary shadow-inner flex items-end justify-end p-space-xs">
+<span class="bg-surface-container-lowest/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] font-mono text-on-surface font-semibold">Brand</span>
+</div>
+<div class="flex flex-col mt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface truncate">Teal Dark / Focus</span>
+<span class="font-mono text-[11px] text-on-surface-variant font-semibold">#04473E</span>
+<span class="font-label-sm text-[10px] text-outline">token: primary</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="h-16 w-full rounded-lg bg-primary-fixed shadow-inner flex items-end justify-end p-space-xs">
+<span class="bg-surface-container-lowest/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] font-mono text-on-surface font-semibold">Mint</span>
+</div>
+<div class="flex flex-col mt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface truncate">Mint Glow Accent</span>
+<span class="font-mono text-[11px] text-on-surface-variant font-semibold">#38EF7D</span>
+<span class="font-label-sm text-[10px] text-outline">token: primary-fixed</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="h-16 w-full rounded-lg bg-surface-container-high shadow-inner flex items-end justify-end p-space-xs">
+<span class="bg-surface-container-lowest/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] font-mono text-on-surface font-semibold">Soft</span>
+</div>
+<div class="flex flex-col mt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface truncate">Triage Cyan Wash</span>
+<span class="font-mono text-[11px] text-on-surface-variant font-semibold">#E0F2F1</span>
+<span class="font-label-sm text-[10px] text-outline">token: on-primary-container</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="h-16 w-full rounded-lg bg-secondary shadow-inner flex items-end justify-end p-space-xs">
+<span class="bg-surface-container-lowest/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] font-mono text-on-surface font-semibold">Info</span>
+</div>
+<div class="flex flex-col mt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface truncate">Clinical Blue Light</span>
+<span class="font-mono text-[11px] text-on-surface-variant font-semibold">#00B4D8</span>
+<span class="font-label-sm text-[10px] text-outline">token: secondary</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="h-16 w-full rounded-lg bg-inverse-surface shadow-inner flex items-end justify-end p-space-xs">
+<span class="bg-surface-container-lowest/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] font-mono text-on-surface font-semibold">Slate</span>
+</div>
+<div class="flex flex-col mt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface truncate">Deep Slate Header</span>
+<span class="font-mono text-[11px] text-on-surface-variant font-semibold">#173342</span>
+<span class="font-label-sm text-[10px] text-outline">token: inverse-surface</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Semantic & Patient Feedback -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">notifications_active</span>
+            Semantic & Operational Feedback
+          </h3>
+<span class="text-label-sm text-on-surface-variant font-label-sm">Alerts & Queue Signals</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+<!-- Critical / Error -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="h-16 w-full rounded-lg bg-error flex items-center justify-center text-on-error">
+<span class="material-symbols-outlined text-[22px]">emergency</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface truncate">High Triage / Error</span>
+<span class="font-mono text-[11px] text-on-surface-variant font-semibold">#DC2626</span>
+<span class="font-label-sm text-[10px] text-outline">Wash: #FEF2F2</span>
+</div>
+<!-- Pending Hold -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="h-16 w-full rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[22px]">hourglass_top</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface truncate">Warning / Hold</span>
+<span class="font-mono text-[11px] text-on-surface-variant font-semibold">#D97706</span>
+<span class="font-label-sm text-[10px] text-outline">Wash: #FFFBEB</span>
+</div>
+<!-- Success Confirmed -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="h-16 w-full rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface truncate">Confirmed / Done</span>
+<span class="font-mono text-[11px] text-on-surface-variant font-semibold">#16A34A</span>
+<span class="font-label-sm text-[10px] text-outline">Wash: #F0FDF4</span>
+</div>
+<!-- Clinical Info -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="h-16 w-full rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">info</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface truncate">Info / Guidance</span>
+<span class="font-mono text-[11px] text-on-surface-variant font-semibold">#0284C7</span>
+<span class="font-label-sm text-[10px] text-outline">Wash: #F0F9FF</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Surfaces Comparison Light vs Dark Mode -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-space-lg">
+<!-- Light Surfaces -->
+<div class="bg-surface-container-low p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">light_mode</span>
+<h3 class="font-title-md text-title-md text-on-surface">Surfaces & Layers — Light Mode</h3>
+</div>
+<span class="font-label-sm text-label-sm bg-surface px-space-sm py-space-xs rounded-full text-on-surface">Theme Default</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+<div class="p-space-sm bg-surface-container-lowest rounded-lg shadow-sm flex flex-col justify-between h-28">
+<span class="font-label-sm text-label-sm text-on-surface">Lowest / Card</span>
+<div>
+<div class="text-[12px] font-mono font-bold text-on-surface">#FFFFFF</div>
+<span class="text-[10px] text-on-surface-variant">Elevated baseline</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface rounded-lg shadow-sm flex flex-col justify-between h-28">
+<span class="font-label-sm text-label-sm text-on-surface">Canvas Base</span>
+<div>
+<div class="text-[12px] font-mono font-bold text-on-surface">#F5FAFF</div>
+<span class="text-[10px] text-on-surface-variant">Global background</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-dim rounded-lg shadow-sm flex flex-col justify-between h-28">
+<span class="font-label-sm text-label-sm text-on-surface">Surface Dim</span>
+<div>
+<div class="text-[12px] font-mono font-bold text-on-surface">#C1DEF1</div>
+<span class="text-[10px] text-on-surface-variant">Hover strip / Dividers</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container-highest rounded-lg shadow-sm flex flex-col justify-between h-28">
+<span class="font-label-sm text-label-sm text-on-surface">Outline Shade</span>
+<div>
+<div class="text-[12px] font-mono font-bold text-on-surface">#CBD5E1</div>
+<span class="text-[10px] text-on-surface-variant">Tonal demarcation</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dark Surfaces Simulation Specimen -->
+<div class="bg-inverse-surface p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md text-inverse-on-surface">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">dark_mode</span>
+<h3 class="font-title-md text-title-md text-inverse-on-surface">Surfaces & Layers — Dark Mode</h3>
+</div>
+<span class="font-label-sm text-label-sm bg-tertiary-container px-space-sm py-space-xs rounded-full text-on-tertiary-container">Night Kiosk Spec</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+<div class="p-space-sm bg-[#0c1a24] rounded-lg shadow-sm flex flex-col justify-between h-28 text-white">
+<span class="font-label-sm text-label-sm text-gray-200">Dark Canvas</span>
+<div>
+<div class="text-[12px] font-mono font-bold">#0C1A24</div>
+<span class="text-[10px] text-gray-400">Night ground</span>
+</div>
+</div>
+<div class="p-space-sm bg-[#162634] rounded-lg shadow-sm flex flex-col justify-between h-28 text-white">
+<span class="font-label-sm text-label-sm text-gray-200">Dark Card</span>
+<div>
+<div class="text-[12px] font-mono font-bold">#162634</div>
+<span class="text-[10px] text-gray-400">Clinic container</span>
+</div>
+</div>
+<div class="p-space-sm bg-[#1e3345] rounded-lg shadow-sm flex flex-col justify-between h-28 text-white">
+<span class="font-label-sm text-label-sm text-gray-200">Dark Subtle</span>
+<div>
+<div class="text-[12px] font-mono font-bold">#1E3345</div>
+<span class="text-[10px] text-gray-400">Active selection</span>
+</div>
+</div>
+<div class="p-space-sm bg-[#294052] rounded-lg shadow-sm flex flex-col justify-between h-28 text-white">
+<span class="font-label-sm text-label-sm text-gray-200">Dark Border</span>
+<div>
+<div class="text-[12px] font-mono font-bold">#294052</div>
+<span class="text-[10px] text-gray-400">Tonal perimeter</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: DUAL-LANGUAGE TYPOGRAPHIC SCALE -->
+<section class="flex flex-col gap-space-lg mb-space-xl">
+<div class="flex items-center justify-between border-b-0 pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">02 / Bilingual Hierarchy</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Typographic Scale: English (Inter) & Urdu (Nastaliq / Arabic)</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">LTR / RTL Parallel Tokens</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- English Column -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-primary bg-surface-container px-space-sm py-space-xs rounded-lg">EN</span>
+<h3 class="font-title-md text-title-md text-on-surface">Inter Family (Global Standard)</h3>
+</div>
+<span class="text-label-sm text-on-surface-variant font-mono">latin, variable 400..700</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- H1 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline">
+<span class="font-mono text-label-sm text-[11px] uppercase">Display / H1 — 32px • Leading 40px • Bold (700)</span>
+<span class="font-mono text-[11px]">font-headline-lg</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-bold">
+              Floor 2 — Triage Department
+            </div>
+</div>
+<!-- H2 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline">
+<span class="font-mono text-label-sm text-[11px] uppercase">H2 — 24px • Leading 32px • SemiBold (600)</span>
+<span class="font-mono text-[11px]">font-headline-md</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">
+              Doctor Consultation Queue Matrix
+            </div>
+</div>
+<!-- H3 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline">
+<span class="font-mono text-label-sm text-[11px] uppercase">H3 — 18px • Leading 26px • Medium / SemiBold</span>
+<span class="font-mono text-[11px]">font-title-md</span>
+</div>
+<div class="font-title-md text-title-md text-on-surface">
+              Estimated Consultation Time: 14 Minutes
+            </div>
+</div>
+<!-- Body -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline">
+<span class="font-mono text-label-sm text-[11px] uppercase">Body Regular — 14px • Leading 20px • Regular (400)</span>
+<span class="font-mono text-[11px]">font-body-sm</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+              Patients with token codes starting with 'EMR' have immediate priority at Bay 04. Please verify national identification at reception desk 02 before progressing.
+            </div>
+</div>
+<!-- Caption / Label -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline">
+<span class="font-mono text-label-sm text-[11px] uppercase">Caption / Label — 12px • Leading 16px • Medium (500)</span>
+<span class="font-mono text-[11px]">font-label-sm</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline tracking-wider uppercase">
+              LAST TOKEN SYNC: 11:42:09 PKT • COUNTER ACTIVE
+            </div>
+</div>
+</div>
+</div>
+<!-- Urdu Column (RTL) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md" dir="rtl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-primary bg-primary px-space-sm py-space-xs rounded-lg">اردو</span>
+<h3 class="font-title-md text-title-md text-on-surface">Noto Sans Arabic / Nastaliq</h3>
+</div>
+<span class="text-label-sm text-on-surface-variant font-mono">urdu, bidirectional support</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Urdu Heading (عنوان) -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline">
+<span class="font-mono text-label-sm text-[11px] uppercase">عنوان اول — 24px • موٹا (Bold)</span>
+<span class="font-mono text-[11px]">Heading 24px</span>
+</div>
+<div class="text-[24px] leading-[36px] font-bold text-on-surface font-sans">
+              دوسری منزل — فوری نگہداشت اور معائنہ گاہ
+            </div>
+</div>
+<!-- Urdu Subheading (ذیلی عنوان) -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline">
+<span class="font-mono text-label-sm text-[11px] uppercase">ذیلی عنوان — 18px • نیم موٹا (SemiBold)</span>
+<span class="font-mono text-[11px]">Subheading 18px</span>
+</div>
+<div class="text-[18px] leading-[30px] font-semibold text-on-surface font-sans">
+              ڈاکٹر سے ملاقات کے لیے متوقع انتظار کا وقت: ۱۴ منٹ
+            </div>
+</div>
+<!-- Urdu Body (متن) -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline">
+<span class="font-mono text-label-sm text-[11px] uppercase">عام متن — 14px • عام (Regular)</span>
+<span class="font-mono text-[11px]">Body 14px</span>
+</div>
+<div class="text-[14px] leading-[24px] text-on-surface-variant font-sans">
+              ایمرجنسی مریضوں کے لیے ٹوکن کاؤنٹر نمبر ۴ پر فوری رہنمائی دستیاب ہے۔ براہِ کرم کاؤنٹر ۲ پر اپنا شناختی کارڈ تصدیق کروا کر ویٹنگ ایریا میں تشریف رکھیں۔
+            </div>
+</div>
+<!-- Urdu Badges Matrix Preview -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline mb-space-xs">
+<span class="font-mono text-label-sm text-[11px] uppercase">طبی علامات اور لیبلز — 12px</span>
+<span class="font-mono text-[11px]">Badges Specimen</span>
+</div>
+<div class="flex flex-wrap gap-space-xs">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#DBF4EB] text-[#066658]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#066658]"></span>
+                دستیاب ہے
+              </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF0C7] text-[#674600]">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                زیر التواء
+              </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary text-on-primary">
+<span class="material-symbols-outlined text-[14px]">volume_up</span>
+                طلب کیا گیا
+              </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: STATUS BADGES SPECIMEN MATRIX (8 CLINICAL STATES) -->
+<section class="flex flex-col gap-space-lg mb-space-xl">
+<div class="flex items-center justify-between border-b-0 pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">03 / State Representation</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Queue Status Badges Matrix (All 8 Domain States)</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bilingual Pill Components</span>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- 1. Available -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-center">
+<span class="font-mono text-label-sm text-[10px] text-outline uppercase">01 • Open Slot</span>
+<span class="text-label-sm text-on-surface-variant font-label-sm">Active</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full text-label-sm font-label-sm bg-[#DBF4EB] text-[#066658]">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Available / کھلا</span>
+</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface-variant">bg-[#DBF4EB] • text-[#066658]</span>
+</div>
+<!-- 2. Taken / Booked -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-center">
+<span class="font-mono text-label-sm text-[10px] text-outline uppercase">02 • Reserved</span>
+<span class="text-label-sm text-on-surface-variant font-label-sm">Inactive</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant line-through opacity-75">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Taken / بک شدہ</span>
+</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface-variant">line-through • opacity-75</span>
+</div>
+<!-- 3. Payment Pending -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-center">
+<span class="font-mono text-label-sm text-[10px] text-outline uppercase">03 • Cashier Wait</span>
+<span class="text-label-sm text-on-surface-variant font-label-sm">Billing</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full text-label-sm font-label-sm bg-[#FFF0C7] text-[#674600]">
+<span class="material-symbols-outlined text-[16px] animate-spin">hourglass_empty</span>
+<span>Payment Pending / زیر التواء</span>
+</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface-variant">bg-[#FFF0C7] • text-[#674600]</span>
+</div>
+<!-- 4. Payment Failed -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-center">
+<span class="font-mono text-label-sm text-[10px] text-outline uppercase">04 • Alert</span>
+<span class="text-label-sm text-on-surface-variant font-label-sm">Requires Action</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full text-label-sm font-label-sm bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-[16px]">report_problem</span>
+<span>Payment Failed / منسوخ</span>
+</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface-variant">bg-error-container • text-on-error</span>
+</div>
+<!-- 5. Waiting In Lounge -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-center">
+<span class="font-mono text-label-sm text-[10px] text-outline uppercase">05 • Queue Position</span>
+<span class="text-label-sm text-on-surface-variant font-label-sm">In Triage</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full text-label-sm font-label-sm bg-secondary-container text-on-secondary-container">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+<span>Waiting / انتظار</span>
+</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface-variant">bg-secondary-container • pulse</span>
+</div>
+<!-- 6. Called To Room -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-center">
+<span class="font-mono text-label-sm text-[10px] text-outline uppercase">06 • Turn Active</span>
+<span class="text-label-sm text-on-surface-variant font-label-sm">Bay Active</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full text-label-sm font-label-sm bg-primary text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">campaign</span>
+<span>Called / طلب کیا گیا</span>
+</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface-variant">bg-primary • glow indicator</span>
+</div>
+<!-- 7. Completed Consultation -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-center">
+<span class="font-mono text-label-sm text-[10px] text-outline uppercase">07 • Discharge</span>
+<span class="text-label-sm text-on-surface-variant font-label-sm">Archived</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[16px]">task_alt</span>
+<span>Completed / مکمل</span>
+</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface-variant">bg-tertiary-fixed • resolved</span>
+</div>
+<!-- 8. Skipped / No Show -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-center">
+<span class="font-mono text-label-sm text-[10px] text-outline uppercase">08 • Non-Arrival</span>
+<span class="text-label-sm text-on-surface-variant font-label-sm">Deferred</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full text-label-sm font-label-sm bg-surface-container-highest text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">skip_next</span>
+<span>Skipped / غیر حاضر</span>
+</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface-variant">bg-surface-highest • neutral</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: BUTTON HIERARCHY & INTERACTIVE STATES -->
+<section class="flex flex-col gap-space-lg mb-space-xl">
+<div class="flex items-center justify-between border-b-0 pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">04 / Control Primitives</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Button Hierarchy & Interactive States</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">44px desktop / 48px mobile touch targets</span>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-lg">
+<!-- Primary Clinical CTA Row -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+          Primary Clinical CTA (Solid Fill #066658)
+        </span>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<button class="h-11 px-space-md bg-primary-container text-on-primary rounded-xl font-label-md text-label-md shadow-sm flex items-center justify-center gap-space-xs hover:bg-primary transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+              Issue Token
+            </button>
+<span class="text-center font-mono text-[11px] text-on-surface-variant">Default</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<button class="h-11 px-space-md bg-primary text-on-primary rounded-xl font-label-md text-label-md shadow-md flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+              Issue Token
+            </button>
+<span class="text-center font-mono text-[11px] text-on-surface-variant">Hover (#004c41)</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<button class="h-11 px-space-md bg-[#02332c] text-on-primary rounded-xl font-label-md text-label-md scale-95 flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+              Issue Token
+            </button>
+<span class="text-center font-mono text-[11px] text-on-surface-variant">Active / Pressed</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<button class="h-11 px-space-md bg-surface-container-high text-on-surface-variant/50 rounded-xl font-label-md text-label-md cursor-not-allowed flex items-center justify-center gap-space-xs" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+              Issue Token
+            </button>
+<span class="text-center font-mono text-[11px] text-on-surface-variant">Disabled</span>
+</div>
+</div>
+</div>
+<!-- Secondary / Outline Button Row -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+          Secondary / Outline Style
+        </span>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<button class="h-11 px-space-md bg-surface-container-lowest text-primary rounded-xl font-label-md text-label-md shadow-sm hover:bg-surface-container-high transition-all flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+              Refresh Queue
+            </button>
+<span class="text-center font-mono text-[11px] text-on-surface-variant">Default (Soft Shadow)</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<button class="h-11 px-space-md bg-surface-container-high text-primary rounded-xl font-label-md text-label-md shadow-md flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+              Refresh Queue
+            </button>
+<span class="text-center font-mono text-[11px] text-on-surface-variant">Hover State</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<button class="h-11 px-space-md bg-primary-fixed-dim text-on-surface rounded-xl font-label-md text-label-md flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+              Refresh Queue
+            </button>
+<span class="text-center font-mono text-[11px] text-on-surface-variant">Active Fill</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<button class="h-11 px-space-md bg-surface-container text-on-surface-variant/40 rounded-xl font-label-md text-label-md cursor-not-allowed flex items-center justify-center gap-space-xs" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+              Refresh Queue
+            </button>
+<span class="text-center font-mono text-[11px] text-on-surface-variant">Disabled</span>
+</div>
+</div>
+</div>
+<!-- Destructive / Urgent Triage & Filter Chips -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg pt-space-md">
+<!-- Danger Buttons -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-error flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+            Destructive Action / Emergency Abort
+          </span>
+<div class="flex gap-space-md">
+<button class="h-11 px-space-md bg-error text-on-error rounded-xl font-label-md text-label-md shadow-sm hover:opacity-90 transition-all flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+              Cancel Patient Token
+            </button>
+<button class="h-11 px-space-md bg-error-container text-on-error-container rounded-xl font-label-md text-label-md flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">report</span>
+              Triage Code Red
+            </button>
+</div>
+</div>
+<!-- Filter Chips / Category Selectors -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+            Interactive Filter Chips & Quick Toggles
+          </span>
+<div class="flex flex-wrap gap-space-xs">
+<span class="px-space-md py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm cursor-pointer flex items-center gap-1.5">
+<span>All Specialties</span>
+<span class="bg-on-primary/20 px-1.5 py-0.5 rounded-full text-[10px]">34</span>
+</span>
+<span class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high cursor-pointer flex items-center gap-1.5 transition-all">
+<span>Cardiology</span>
+<span class="bg-surface px-1.5 py-0.5 rounded-full text-[10px] text-on-surface-variant">12</span>
+</span>
+<span class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high cursor-pointer flex items-center gap-1.5 transition-all">
+<span>Pediatrics</span>
+<span class="bg-surface px-1.5 py-0.5 rounded-full text-[10px] text-on-surface-variant">8</span>
+</span>
+<span class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md opacity-50 cursor-not-allowed flex items-center gap-1.5">
+<span>Orthopedics (Closed)</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: CLINICAL FORM CONTROLS & INPUT SPECIMENS -->
+<section class="flex flex-col gap-space-lg mb-space-xl">
+<div class="flex items-center justify-between border-b-0 pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">05 / Data Entry Primitives</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Form Controls & Clinical Input States</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Border-free tonal container architecture</span>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Default State -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface flex justify-between">
+<span>Patient National ID / CNIC</span>
+<span class="text-outline text-[11px]">Default State</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">badge</span>
+<input class="w-full h-11 pl-10 pr-space-md bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none shadow-inner" placeholder="e.g. 42101-XXXXXXX-X" readonly="" type="text" value="Demo profile"/>
+</div>
+<span class="text-label-sm text-[11px] text-on-surface-variant">13 digit format for biometric linkage</span>
+</div>
+<!-- Focused State Simulation -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-primary flex justify-between">
+<span>Presiding Doctor / Consultant</span>
+<span class="text-primary text-[11px]">Active Focus</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-primary text-[20px]">stethoscope</span>
+<input class="w-full h-11 pl-10 pr-space-md bg-surface-container rounded-xl font-body-sm text-body-sm text-on-surface shadow-sm focus:outline-none" readonly="" style="box-shadow: 0 0 0 2px #066658;" type="text" value="Dr. Ayesha Malik (OPD Bay 2)"/>
+</div>
+<span class="text-label-sm text-[11px] text-primary">Focused with 2px solid primary token outline</span>
+</div>
+<!-- Error State Validation -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-error flex justify-between">
+<span>Emergency Phone Contact</span>
+<span class="text-error text-[11px]">Validation Fail</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-error text-[20px]">call</span>
+<input class="w-full h-11 pl-10 pr-space-md bg-error-container/30 text-error rounded-xl font-body-sm text-body-sm focus:outline-none shadow-inner" readonly="" type="text" value="+92 300 000"/>
+<span class="material-symbols-outlined absolute right-3 text-error text-[20px]">error</span>
+</div>
+<span class="text-label-sm text-[11px] text-error">Invalid phone string. Format must be +92 3XX XXXXXXX</span>
+</div>
+</div>
+<!-- Second Row: Dropdowns, Toggles, and Slot Radio Selectors -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg pt-space-lg mt-space-lg border-t-0">
+<!-- Select / Dropdown -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface">Queue Department / Unit</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">domain</span>
+<select class="w-full h-11 pl-10 pr-10 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface appearance-none focus:outline-none">
+<option>General Internal Medicine — Wing B</option>
+<option>Pediatric Urgent Care — Ground Floor</option>
+<option>Cardiology Outpatient Clinic</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant text-[20px] pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Toggle Switch Specimens -->
+<div class="flex flex-col gap-space-xs justify-center">
+<span class="font-label-sm text-label-sm text-on-surface mb-1">Operational Mode Toggles</span>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">record_voice_over</span>
+<span class="font-label-sm text-label-sm text-on-surface">Audio Chime On Call</span>
+</div>
+<!-- Switch ON -->
+<div class="w-12 h-6 bg-primary-container rounded-full p-0.5 flex items-center justify-end cursor-pointer">
+<div class="w-5 h-5 rounded-full bg-on-primary shadow-sm"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">sms</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SMS Reminder SMS</span>
+</div>
+<!-- Switch OFF -->
+<div class="w-12 h-6 bg-surface-container-highest rounded-full p-0.5 flex items-center justify-start cursor-pointer">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm"></div>
+</div>
+</div>
+</div>
+<!-- Radio Slot Selectors -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface mb-1">Appointment Slot Time Picker</span>
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Selected -->
+<div class="p-space-sm bg-primary-container text-on-primary rounded-xl flex items-center justify-between cursor-pointer shadow-sm">
+<div class="flex flex-col">
+<span class="font-mono text-label-sm text-[12px] font-bold">10:30 AM</span>
+<span class="text-[10px] text-on-primary-container">Slot #08 (Active)</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-primary">radio_button_checked</span>
+</div>
+<!-- Unselected -->
+<div class="p-space-sm bg-surface-container-low text-on-surface rounded-xl flex items-center justify-between cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex flex-col">
+<span class="font-mono text-label-sm text-[12px]">11:00 AM</span>
+<span class="text-[10px] text-on-surface-variant">3 Slots Open</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6: NAVIGATION COMPONENTS PREVIEW -->
+<section class="flex flex-col gap-space-lg mb-space-xl">
+<div class="flex items-center justify-between border-b-0 pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">06 / Navigational Systems</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Navigation Components: Desktop Sidebar & Mobile App Bar</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Multi-device Wayfinding Patterns</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Desktop Sidebar Component States (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">view_sidebar</span>
+            Desktop Sidebar Item States (256px Standard)
+          </h3>
+<span class="text-label-sm text-on-surface-variant font-label-sm">8-point grid rhythm</span>
+</div>
+<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-md rounded-xl max-w-sm">
+<!-- Active Highlight -->
+<div class="flex items-center justify-between px-space-md py-space-sm rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md shadow-sm">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[20px]">people_alt</span>
+<span>Walk-in Queues</span>
+</div>
+<span class="bg-primary px-2 py-0.5 rounded-full text-label-sm text-on-primary text-[10px]">Active</span>
+</div>
+<!-- Hover Simulation -->
+<div class="flex items-center justify-between px-space-md py-space-sm rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[20px] text-primary">calendar_today</span>
+<span>Book Appointment</span>
+</div>
+<span class="text-outline text-label-sm text-[10px]">Hover State</span>
+</div>
+<!-- Inactive Normal -->
+<div class="flex items-center justify-between px-space-md py-space-sm rounded-xl text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>My Activity</span>
+</div>
+</div>
+<!-- Admin Indicator -->
+<div class="flex items-center justify-between px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[20px]">supervisor_account</span>
+<span>Admin Queue Control</span>
+</div>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-secondary-container text-on-secondary-container uppercase">Admin</span>
+</div>
+<!-- Hospital Setup -->
+<div class="flex items-center justify-between px-space-md py-space-sm rounded-xl text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+<span>Hospital Setup</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Navigation Bar Component (5 Cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">smartphone</span>
+              Mobile App Navigation Bar
+            </h3>
+<span class="text-label-sm text-on-surface-variant font-label-sm">390px Viewport</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Docked footer interaction with badges for live token count updates and urgent doctor announcements.
+          </p>
+</div>
+<!-- Phone Shell Preview Simulation -->
+<div class="my-space-md bg-surface-container-low p-space-sm rounded-2xl flex flex-col justify-end">
+<div class="bg-surface-container-lowest rounded-xl p-space-xs shadow-sm flex items-center justify-around">
+<!-- Active Home -->
+<div class="flex flex-col items-center justify-center p-space-xs text-primary cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">grid_view</span>
+<span class="font-label-sm text-[10px] mt-0.5 font-bold">Queue</span>
+</div>
+<!-- Walk-in with Badge -->
+<div class="flex flex-col items-center justify-center p-space-xs text-on-surface-variant relative cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">people</span>
+<span class="absolute top-0 right-1 w-4 h-4 rounded-full bg-error text-on-error text-[9px] font-bold flex items-center justify-center">3</span>
+<span class="font-label-sm text-[10px] mt-0.5">Walk-in</span>
+</div>
+<!-- Book / Add -->
+<div class="flex flex-col items-center justify-center -mt-6">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary shadow-md flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px]">confirmation_number</span>
+</div>
+<span class="font-label-sm text-[10px] text-primary mt-1 font-semibold">Get Token</span>
+</div>
+<!-- Activity -->
+<div class="flex flex-col items-center justify-center p-space-xs text-on-surface-variant cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span class="font-label-sm text-[10px] mt-0.5">Tickets</span>
+</div>
+<!-- Profile -->
+<div class="flex flex-col items-center justify-center p-space-xs text-on-surface-variant cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+<span class="font-label-sm text-[10px] mt-0.5">Doctor</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm bg-surface-container-low px-space-md py-space-sm rounded-lg">
+<span>Safe Area Inset: 34px bottom padding</span>
+<span class="font-mono text-[10px]">iOS / Android Ready</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 7: CLINICAL DATA-RICH PATIENT QUEUE CARD SPECIMEN -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b-0 pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">07 / Composite Molecule Specimen</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Composite Clinical Card: Patient Queue Card</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Living Implementation Example</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Composite Active Consultation Card -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md">
+<div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-mono text-headline-sm text-headline-sm text-primary font-bold bg-surface-container px-space-md py-space-xs rounded-xl">TK-104</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Tariq Mehmood Khan</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">MRN-908234 • Male, 54y</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full text-label-sm font-label-sm bg-primary text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[16px] animate-pulse">campaign</span>
+<span>Called / طلب کیا گیا</span>
+</span>
+</div>
+</div>
+<!-- Metadata Strip -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm bg-surface-container-low p-space-md rounded-xl my-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase">Assigned Room</span>
+<span class="font-title-md text-title-md text-on-surface">OPD Bay 04</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase">Specialist</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Dr. Ayesha Malik</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase">Queue Position</span>
+<span class="font-title-md text-title-md text-primary">Now Serving</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase">Est. Duration</span>
+<span class="font-body-md text-body-md text-on-surface">~15 mins</span>
+</div>
+</div>
+<!-- Stepper Component: Check-in, Triage, Waiting, Consultation, Discharge -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Clinical Waypoint Progress</span>
+<div class="flex items-center justify-between w-full pt-space-xs">
+<!-- Step 1 Done -->
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface">Check-in</span>
+</div>
+<div class="h-1 flex-1 bg-primary-container"></div>
+<!-- Step 2 Done -->
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface">Triage</span>
+</div>
+<div class="h-1 flex-1 bg-primary-container"></div>
+<!-- Step 3 Active -->
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center" style="box-shadow: 0 0 0 3px #066658;">
+<div class="w-3 h-3 rounded-full bg-primary-container animate-ping"></div>
+</div>
+<span class="font-label-sm text-[11px] text-primary font-bold">Consultation</span>
+</div>
+<div class="h-1 flex-1 bg-surface-container-highest"></div>
+<!-- Step 4 Pending -->
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">medication</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Pharmacy</span>
+</div>
+<div class="h-1 flex-1 bg-surface-container-highest"></div>
+<!-- Step 5 Pending -->
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">task</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Discharge</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Tray -->
+<div class="flex items-center justify-end gap-space-sm pt-space-md">
+<button class="px-space-md py-space-sm bg-surface-container text-on-surface rounded-xl font-label-md text-label-md hover:bg-surface-container-high transition-all flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">forward_media</span>
+            Defer / Next
+          </button>
+<button class="px-space-md py-space-sm bg-primary-container text-on-primary rounded-xl font-label-md text-label-md shadow-sm hover:bg-primary transition-all flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+            Complete Consultation
+          </button>
+</div>
+</div>
+<!-- Real-Time Clinic Flow Telemetry (Inline SVG Chart) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-title-md text-title-md text-on-surface">Queue Wait Time Trend</h3>
+<span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-primary font-bold">LIVE TELEMETRY</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Average wait across Floor 2 OPD clinics during peak operational hours.</p>
+<!-- Inline SVG Visualizer under 2KB -->
+<div class="w-full bg-surface-container-low p-space-sm rounded-xl">
+<svg class="w-full h-32 text-primary" fill="none" viewbox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="chartGradient" x1="0" x2="0" y1="0" y2="120">
+<stop stop-color="currentColor" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="currentColor" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Tonal Guides -->
+<line stroke="#cae7fa" stroke-dasharray="3 3" x1="0" x2="300" y1="30" y2="30"></line>
+<line stroke="#cae7fa" stroke-dasharray="3 3" x1="0" x2="300" y1="70" y2="70"></line>
+<line stroke="#cae7fa" stroke-dasharray="3 3" x1="0" x2="300" y1="110" y2="110"></line>
+<!-- Sparkline fill -->
+<path d="M 10 90 Q 50 80, 80 45 T 150 55 T 210 25 T 280 40 L 280 115 L 10 115 Z" fill="url(#chartGradient)"></path>
+<!-- Sparkline Stroke -->
+<path d="M 10 90 Q 50 80, 80 45 T 150 55 T 210 25 T 280 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+<!-- Current Node -->
+<circle class="animate-ping" cx="280" cy="40" fill="#066658" r="5"></circle>
+<circle cx="280" cy="40" fill="#ffffff" r="4" stroke="#066658" stroke-width="2"></circle>
+</svg>
+<div class="flex justify-between font-mono text-[10px] text-outline mt-1 px-1">
+<span>08:00 AM</span>
+<span>10:30 AM</span>
+<span>01:00 PM</span>
+<span>03:30 PM</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md border-t-0 mt-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Target Wait < 20m</span>
+</div>
+<span class="font-mono text-label-md text-label-md text-primary font-bold">14.2 min avg</span>
+</div>
+</div>
+</div>
+</section>
+<!-- FIGMA METADATA EXPORT STRIP -->
+<div class="mt-space-xl p-space-md bg-surface-container-low rounded-xl flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+<span>Engineered according to QueueLess Design Tokens specification v2.4. Ready for Figma Variables Sync.</span>
+</div>
+<div class="flex items-center gap-space-md font-mono text-[11px]">
+<span>WCAG: AAA</span>
+<span>GRID: 8pt Standard</span>
+<span>RTL / LTR: Dual</span>
+</div>
+</div>
+</div></main></div></body></html>
