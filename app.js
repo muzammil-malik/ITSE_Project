@@ -87,7 +87,7 @@ async function mountBooking(frame, props, dispatch) {
     bind(button, 'choose-slot', slot.id);
     return button;
   };
-  if (device === 'mobile' && grids.length === 2) {
+  if (grids.length === 2) {
     const period = slot => clock.formatToParts(slot.startsAt).find(part => part.type === 'dayPeriod')?.value.toUpperCase();
     grids[0].replaceChildren(...props.slots.filter(slot => period(slot) !== 'PM').map(slotButton));
     grids[1].replaceChildren(...props.slots.filter(slot => period(slot) === 'PM').map(slotButton));
@@ -130,12 +130,17 @@ async function mountBooking(frame, props, dispatch) {
     else if (/chevron_left|chevron_right/.test(label)) {
       const i = props.dates.findIndex(item => item.day === props.date);
       const next = props.dates[i + (label.includes('left') ? -1 : 1)];
+      control.setAttribute('aria-label', label.includes('left') ? 'Previous available date' : 'Next available date');
       if (next) bind(control, 'booking-date', next.day);
       else control.disabled = true;
     } else if (/my activity|clinical.profile|appointments/i.test(label + ' ' + control.dataset.path)) {
       bind(control, 'nav', 'activity');
     } else if (/queue/i.test(label + ' ' + control.dataset.path)) bind(control, 'nav', 'walk');
     else if (/dashboard|doctors/i.test(label)) bind(control, 'nav', 'home');
+    if (label === 'EN' && !control.dataset.bookingAction) {
+      control.disabled = true;
+      control.setAttribute('aria-label', 'English (current language)');
+    }
     if (control.tagName === 'A' && !control.dataset.bookingAction) control.removeAttribute('href');
   }
 
@@ -464,7 +469,74 @@ function adminAnalytics(state) {
         today.has(entry.queueId) && entry.state === status).length}</strong>`)).join('') + '</div>';
 }
 
-function render() {
+const loginExports = new Map();
+
+async function mountStitchLogin(frame) {
+  const mobile = mobilePreview || bookingViewport.matches;
+  const device = mobile ? 'mobile' : 'desktop';
+  if (!loginExports.has(device)) {
+    loginExports.set(device, fetch('./' + device + '-login.html.txt').then(response => {
+      if (!response.ok) throw new Error('Stitch login export unavailable');
+      return response.text();
+    }).catch(error => {
+      loginExports.delete(device);
+      throw error;
+    }));
+  }
+  const source = await loginExports.get(device);
+  if (!frame.isConnected) return;
+  const doc = new DOMParser().parseFromString(source, 'text/html');
+  const actions = [
+    ['continue as aaliyah','patient1'], ['continue as bilal','patient2'], ['admin operator console','admin1']
+  ];
+  const bind = (element, action, value = '') => {
+    element.dataset.loginAction = action;
+    element.dataset.loginValue = value;
+    element.removeAttribute('onclick');
+  };
+  for (const element of doc.querySelectorAll('button, a[href="#"]')) {
+    const label = element.textContent.trim();
+    const name = element.getAttribute('aria-label') || '';
+    const persona = actions.find(([caption]) => label.toLowerCase().includes(caption));
+    if (persona) bind(element,'login',persona[1]);
+    else if (label === 'اردو') bind(element,'preference','language');
+    else if (/toggle theme/i.test(name) || element.id === 'btn-dark') bind(element,'preference','theme');
+    else if (/^notifications$/i.test(name)) bind(element,'notifications');
+    else if (/^help/i.test(name)) bind(element,'help');
+    else if (/reset active token queues/i.test(label)) bind(element,'reset');
+    else if (element.matches('a[href="#"]')) {
+      element.removeAttribute('href');
+      element.setAttribute('aria-disabled','true');
+    }
+  }
+  const tools = doc.createElement('div');
+  tools.className = 'flex flex-wrap gap-3 p-4 text-primary font-label-md';
+  for (const [caption, action, value] of [
+    ['Sign up','auth-page','signup'], ['Help','help',''], ['Reset sample data','reset',''],
+    ...(mobilePreview ? [['Desktop preview','viewport','desktop']] : mobile ? [] : [['Mobile preview','viewport','mobile']]),
+    ...patientProfiles().map(profile => ['Sign in as ' + profile.name,'login',profile.id])
+  ]) {
+    const control = doc.createElement('button');
+    control.type = 'button';
+    control.textContent = caption;
+    control.className = 'rounded-xl bg-surface-container-low px-3 py-2';
+    bind(control,action,value);
+    tools.append(control);
+  }
+  (doc.querySelector('main') || doc.body).append(tools);
+  frame.addEventListener('load', () => {
+    frame.contentDocument.addEventListener('click', event => {
+      const control = event.target.closest('[data-login-action]');
+      if (!control) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      runAction(control.dataset.loginAction, control.dataset.loginValue);
+    }, true);
+  }, {once:true});
+  frame.srcdoc = '<!doctype html>' + doc.documentElement.outerHTML;
+}
+
+function render(fallbackLogin = false) {
   document.documentElement.lang = language();
   document.documentElement.dir = language() === 'ur' ? 'rtl' : 'ltr';
   document.documentElement.dataset.theme = theme();
@@ -506,6 +578,16 @@ function render() {
   top.querySelector('[data-action=menu]')?.setAttribute('aria-controls','role-nav');
   translateContent(top);
   if (!user) {
+    if (!fallbackLogin && authView === 'login' && language() === 'en' && theme() === 'light') {
+      const frame = document.createElement('iframe');
+      frame.title = 'QueueLess Demo Login';
+      frame.className = 'stitch-booking-frame';
+      screen.replaceChildren(frame);
+      mountStitchLogin(frame).catch(() => {
+        if (frame.isConnected) render(true);
+      });
+      return;
+    }
     screen.innerHTML = language() === 'en' ? `<div class="stitch-login">
 <div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm relative overflow-hidden">
 <div class="absolute -right-8 -top-8 w-48 h-48 rounded-full bg-primary-fixed opacity-40 blur-2xl pointer-events-none"></div>
@@ -744,7 +826,7 @@ function runAction(action, value) {
   render();
   document.querySelector('#main').focus();
 }
-bookingViewport.addEventListener('change', () => { if (view === 'book') render(); });
+bookingViewport.addEventListener('change', () => { if (view === 'book' || !currentUser()) render(); });
 document.addEventListener('change',event => {
   const change = event.target.dataset.change;
   const value = event.target.value;
