@@ -1,0 +1,10 @@
+
+  @layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } }
+  ::-webkit-scrollbar { display: none; }
+  [dir="rtl"] { font-family: 'Noto Sans Arabic', 'Inter', sans-serif; }
+  .dark {
+    --bg-main: #0c1a24;
+    --card-bg: #162634;
+    --border-color: #294052;
+    --hover-bg: #1f3344;
+  }

@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/>
+<title>QueueLess - Hospital Health Matrix &amp; Triage Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-primary-fixed-variant": "#005045",
+        "outline-variant": "#bec9c5",
+        "on-primary-container": "#93e1cf",
+        "error": "#ba1a1a",
+        "primary-fixed-dim": "#87d5c3",
+        "on-error": "#ffffff",
+        "on-secondary-container": "#4f6778",
+        "inverse-surface": "#173342",
+        "primary-container": "#066658",
+        "tertiary-fixed": "#cfe8df",
+        "surface-container": "#dcf1ff",
+        "secondary": "#496172",
+        "on-error-container": "#93000a",
+        "tertiary": "#314741",
+        "tertiary-container": "#495f58",
+        "on-tertiary-fixed-variant": "#354b45",
+        "surface-container-highest": "#cae7fa",
+        "error-container": "#ffdad6",
+        "surface-variant": "#cae7fa",
+        "inverse-primary": "#87d5c3",
+        "primary": "#004c41",
+        "secondary-fixed": "#cce6fa",
+        "on-primary": "#ffffff",
+        "surface-container-low": "#e9f5ff",
+        "inverse-on-surface": "#e3f3ff",
+        "secondary-container": "#cce6fa",
+        "on-surface": "#001e2c",
+        "on-secondary-fixed": "#021e2d",
+        "on-tertiary-container": "#bfd8cf",
+        "surface-container-lowest": "#ffffff",
+        "outline": "#6f7976",
+        "on-secondary": "#ffffff",
+        "on-surface-variant": "#3f4946",
+        "surface": "#f5faff",
+        "secondary-fixed-dim": "#b0cadd",
+        "surface-bright": "#f5faff",
+        "surface-dim": "#c1def1",
+        "surface-tint": "#106a5c",
+        "on-tertiary": "#ffffff",
+        "background": "#f5faff",
+        "primary-fixed": "#a3f1df",
+        "surface-container-high": "#d0ecff",
+        "on-background": "#001e2c",
+        "tertiary-fixed-dim": "#b3ccc3",
+        "on-tertiary-fixed": "#091f1a",
+        "on-secondary-fixed-variant": "#314a5a",
+        "on-primary-fixed": "#00201b"
+      },
+      borderRadius: {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "2xl": "1rem",
+        "full": "9999px"
+      },
+      fontFamily: {
+        sans: ["Inter", "Noto Sans Arabic", "sans-serif"]
+      }
+    }
+  }
+};
+</script>
+</head>
+<body class="bg-surface dark:bg-[#0c1a24] font-sans text-on-surface dark:text-slate-100 antialiased transition-colors duration-200">
+<!-- SIDEBAR (Fixed Left for LTR, Right for RTL) -->
+<aside class="fixed top-0 ltr:left-0 rtl:right-0 h-full w-64 bg-surface-container-lowest dark:bg-[#162634] border-r dark:border-[#294052] border-surface-container shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between transition-all duration-200" id="main-sidebar">
+<div class="flex flex-col">
+<!-- Brand Header -->
+<div class="h-16 flex items-center gap-3 px-6 bg-surface-container-lowest dark:bg-[#162634] border-b border-surface-container dark:border-[#294052]">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-white text-[22px]">local_hospital</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-lg text-primary dark:text-[#a3f1df] tracking-tight leading-tight">QueueLess</span>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 uppercase tracking-wider font-semibold" data-i18n="health_matrix">Health Matrix</span>
+</div>
+</div>
+<!-- Active Role Switcher in Sidebar -->
+<div class="px-4 py-3">
+<div class="flex items-center justify-between p-1 bg-surface-container-low dark:bg-[#0c1a24] rounded-lg">
+<button class="flex-1 py-1.5 text-center text-xs font-semibold rounded bg-surface-container-lowest dark:bg-[#162634] text-primary dark:text-[#93e1cf] shadow-sm transition-all" data-i18n="role_patient" id="sidebar-role-patient" onclick="switchRole('aaliyah'); navigateView('dashboard');" type="button">Patient</button>
+<button class="flex-1 py-1.5 text-center text-xs font-semibold rounded text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white transition-all" data-i18n="role_admin" id="sidebar-role-admin" onclick="switchRole('admin'); navigateView('admin-queue');" type="button">Admin</button>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 px-3 py-2" id="sidebar-nav">
+<a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-primary-container text-white" data-path="login" href="javascript:void(0)" onclick="navigateView('login')">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span data-i18n="nav_1">1. Demo Login</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] hover:text-on-surface transition-colors" data-path="dashboard" href="javascript:void(0)" onclick="navigateView('dashboard')">
+<span class="material-symbols-outlined text-[20px]">space_dashboard</span>
+<span data-i18n="nav_2">2. Patient Dashboard</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] hover:text-on-surface transition-colors" data-path="book" href="javascript:void(0)" onclick="navigateView('book')">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span data-i18n="nav_3">3. Book Appointment</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] hover:text-on-surface transition-colors" data-path="walkin" href="javascript:void(0)" onclick="navigateView('walkin')">
+<span class="material-symbols-outlined text-[20px]">group_add</span>
+<span data-i18n="nav_4">4. Walk-in Queue</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] hover:text-on-surface transition-colors" data-path="activity" href="javascript:void(0)" onclick="navigateView('activity')">
+<span class="material-symbols-outlined text-[20px]">hourglass_empty</span>
+<span data-i18n="nav_5">5. My Activity</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] hover:text-on-surface transition-colors" data-path="admin-queue" href="javascript:void(0)" onclick="navigateView('admin-queue')">
+<span class="material-symbols-outlined text-[20px]">stethoscope</span>
+<span data-i18n="nav_6">6. Admin Queue</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] hover:text-on-surface transition-colors" data-path="setup" href="javascript:void(0)" onclick="navigateView('setup')">
+<span class="material-symbols-outlined text-[20px]">settings_suggest</span>
+<span data-i18n="nav_7">7. Hospital Setup</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] hover:text-on-surface transition-colors" data-path="styleguide" href="javascript:void(0)" onclick="navigateView('styleguide')">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+<span data-i18n="nav_style">Style Guide</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-error hover:bg-error-container dark:hover:bg-red-950/40 transition-colors mt-2" href="javascript:void(0)" onclick="signOutClean()">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span data-i18n="btn_signout">Sign Out / Exit</span>
+</a>
+</nav>
+</div>
+<!-- Operational Badge Bottom Sidebar -->
+<div class="p-3 m-3 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container dark:bg-emerald-400 animate-pulse"></span>
+<span class="text-xs font-bold text-primary dark:text-[#93e1cf]" data-i18n="ops_status">Clinic Ops Online</span>
+</div>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400" data-i18n="ops_location">St. Jude Medical • Floor 2 OPD</span>
+</div>
+</aside>
+<!-- MAIN APP WRAPPER -->
+<div class="ltr:pl-64 rtl:pr-64 flex flex-col min-h-screen transition-all duration-200" id="app-body-wrapper">
+<!-- TOP FIXED HEADER -->
+<header class="fixed top-0 ltr:left-64 rtl:right-64 left-0 right-0 h-16 bg-surface-container-lowest/90 dark:bg-[#162634]/90 backdrop-blur-xl border-b border-surface-container dark:border-[#294052] z-40 px-6 flex items-center justify-between transition-all duration-200">
+<!-- Left Header Info -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052]">
+<span class="text-xs text-on-surface-variant dark:text-slate-400" data-i18n="demo_mode_label">Demo Mode:</span>
+<button class="text-xs font-semibold text-primary dark:text-[#93e1cf] hover:underline flex items-center gap-0.5" id="header-persona-name" onclick="navigateView('login')" type="button">
+          Dr. Eleanor Vance (Triage Lead)
+        </button>
+</div>
+<div class="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] text-xs font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span id="header-live-queue-tag">Live Queue: 18 Waiting</span>
+</div>
+</div>
+<!-- Right Header Controls: Language + Dark Mode + Notification + Help + Exit -->
+<div class="flex items-center gap-2 sm:gap-3">
+<!-- English / Urdu Language Toggle -->
+<button class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-surface-container-low dark:bg-[#0c1a24] text-primary dark:text-[#93e1cf] border border-surface-container dark:border-[#294052] hover:bg-surface-container dark:hover:bg-[#1f3344] transition-all flex items-center gap-1" id="lang-toggle-btn" onclick="toggleLanguage()" title="Switch English / اردو">
+<span class="material-symbols-outlined text-[16px]">translate</span>
+<span id="lang-label">اردو</span>
+</button>
+<!-- Light / Dark Mode Toggle -->
+<button class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] flex items-center justify-center text-on-surface-variant dark:text-slate-300 hover:text-on-surface dark:hover:text-white transition-colors" id="theme-toggle-btn" onclick="toggleDarkMode()" title="Toggle Light/Dark Theme">
+<span class="material-symbols-outlined text-[20px]" id="theme-icon">dark_mode</span>
+</button>
+<!-- Notification Bell -->
+<div class="relative">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] flex items-center justify-center text-on-surface-variant dark:text-slate-300 hover:text-on-surface dark:hover:text-white transition-colors relative" onclick="toggleNotificationPanel()" title="View Notifications" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full ring-2 ring-white dark:ring-[#162634]" id="notif-badge"></span>
+</button>
+<!-- Dropdown Notifications Panel -->
+<div class="hidden absolute ltr:right-0 rtl:left-0 top-11 w-80 sm:w-96 bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-xl shadow-xl p-4 z-50" id="notif-dropdown">
+<div class="flex items-center justify-between pb-3 border-b border-surface-container dark:border-[#294052]">
+<div class="flex items-center gap-1.5">
+<span class="font-bold text-sm text-on-surface dark:text-white" data-i18n="notif_title">Notifications</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] bg-primary-fixed dark:bg-[#066658] text-primary dark:text-[#a3f1df] font-bold" id="notif-count-tag">3 new</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-xs text-primary dark:text-[#93e1cf] hover:underline" data-i18n="notif_clear" onclick="clearAllNotifications()">Clear all</button>
+<button class="text-on-surface-variant hover:text-on-surface dark:text-slate-400 dark:hover:text-white text-base" onclick="toggleNotificationPanel()">✕</button>
+</div>
+</div>
+<div class="divide-y divide-surface-container dark:divide-[#294052] max-h-64 overflow-y-auto mt-2" id="notif-list">
+<div class="py-2.5 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[20px] mt-0.5">timer</span>
+<div>
+<p class="text-xs font-semibold text-on-surface dark:text-slate-200">Token #03 is approaching</p>
+<p class="text-[11px] text-on-surface-variant dark:text-slate-400">Dr. Hamza Noor OPD has 2 patients remaining. Please be seated in Hall 2.</p>
+<span class="text-[10px] text-slate-400 mt-1 block">2 mins ago</span>
+</div>
+</div>
+<div class="py-2.5 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[20px] mt-0.5">verified</span>
+<div>
+<p class="text-xs font-semibold text-on-surface dark:text-slate-200">JazzCash Payment Confirmed</p>
+<p class="text-[11px] text-on-surface-variant dark:text-slate-400">PKR 1,200 verified for appointment with Dr. Amina Rahman (Ref: #JC-982144).</p>
+<span class="text-[10px] text-slate-400 mt-1 block">15 mins ago</span>
+</div>
+</div>
+<div class="py-2.5 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-error text-[20px] mt-0.5">warning</span>
+<div>
+<p class="text-xs font-semibold text-on-surface dark:text-slate-200">Cardiology Walk-in Cap Reached</p>
+<p class="text-[11px] text-on-surface-variant dark:text-slate-400">Dr. Sara Aziz daily shift quota filled. Only scheduled reservations accepted.</p>
+<span class="text-[10px] text-slate-400 mt-1 block">1 hour ago</span>
+</div>
+</div>
+</div>
+<!-- Empty State Container for Notifications -->
+<div class="hidden py-6 text-center" id="notif-empty">
+<span class="material-symbols-outlined text-slate-400 text-3xl">notifications_off</span>
+<p class="text-xs font-semibold text-on-surface-variant dark:text-slate-400 mt-1" data-i18n="no_notifs">No unread notifications</p>
+</div>
+</div>
+</div>
+<!-- Help / FAQ Button in Header -->
+<button class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] flex items-center justify-center text-on-surface-variant dark:text-slate-300 hover:text-on-surface dark:hover:text-white transition-colors" onclick="openHelpModal()" title="Help &amp; FAQ" type="button">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+</button>
+<!-- Exit / Sign Out Button -->
+<button class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low dark:bg-[#0c1a24] text-error hover:bg-error-container dark:hover:bg-red-950/40 text-xs font-bold border border-surface-container dark:border-[#294052] transition-colors" onclick="signOutClean()" title="Sign Out &amp; Return to Demo Login">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span data-i18n="btn_exit">Exit</span>
+</button>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTENT -->
+<main class="w-full p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-4rem)]" style="padding-top: 6rem !important;">
+<!-- Portal Controller Bar: Persona & Viewport Switchers -->
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-wrap">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container dark:bg-emerald-400 animate-pulse"></span>
+<span class="font-bold text-base text-primary dark:text-[#a3f1df] tracking-tight leading-none" data-i18n="matrix_title">QueueLess Master Matrix</span>
+<span class="text-xs px-2 py-0.5 rounded-full bg-surface-container dark:bg-[#1f3344] text-secondary dark:text-slate-300 font-semibold">v3.4 Clinic Engine</span>
+</div>
+<div class="h-5 w-px bg-surface-container dark:bg-[#294052] hidden md:block"></div>
+<!-- Quick Persona Switcher Buttons -->
+<div class="flex items-center gap-1.5 bg-surface-container-low dark:bg-[#0c1a24] p-1 rounded-lg border border-surface-container dark:border-[#294052]">
+<span class="text-xs text-on-surface-variant dark:text-slate-400 px-1 font-medium" data-i18n="active_persona_lbl">Active Persona:</span>
+<button class="px-2.5 py-1 rounded text-xs font-semibold transition-all bg-primary-container text-white" id="role-btn-aaliyah" onclick="switchRole('aaliyah')">
+            Aaliyah (Patient)
+          </button>
+<button class="px-2.5 py-1 rounded text-xs font-semibold transition-all text-on-surface-variant dark:text-slate-300 hover:text-on-surface" id="role-btn-bilal" onclick="switchRole('bilal')">
+            Bilal (Token #3)
+          </button>
+<button class="px-2.5 py-1 rounded text-xs font-semibold transition-all text-on-surface-variant dark:text-slate-300 hover:text-on-surface" id="role-btn-admin" onclick="switchRole('admin')">
+            Admin (Lead Ops)
+          </button>
+</div>
+</div>
+<!-- Viewport Simulation Switcher (1440px vs 390px Mobile) -->
+<div class="flex items-center gap-2">
+<span class="text-xs text-on-surface-variant dark:text-slate-400 font-medium" data-i18n="viewport_lbl">Viewport Mode:</span>
+<div class="flex bg-surface-container-low dark:bg-[#0c1a24] p-1 rounded-lg border border-surface-container dark:border-[#294052]">
+<button class="px-2.5 py-1 rounded text-xs font-semibold bg-surface-container-lowest dark:bg-[#162634] text-primary dark:text-[#93e1cf] shadow-sm flex items-center gap-1 transition-all" id="vp-desktop-btn" onclick="setViewport('desktop')">
+<span class="material-symbols-outlined text-[16px]">desktop_windows</span> 1440px
+          </button>
+<button class="px-2.5 py-1 rounded text-xs font-semibold text-on-surface-variant dark:text-slate-400 hover:text-on-surface flex items-center gap-1 transition-all" id="vp-mobile-btn" onclick="setViewport('mobile')">
+<span class="material-symbols-outlined text-[16px]">smartphone</span> 390px Mobile
+          </button>
+</div>
+</div>
+</div>
+<!-- Main 7 View Horizontal Navigation Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar border-b border-surface-container dark:border-[#294052]">
+<button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-primary-container text-white shadow-sm flex items-center gap-1.5" id="nav-login" onclick="navigateView('login')">
+<span class="material-symbols-outlined text-[18px]">verified_user</span> <span data-i18n="tab_1">1. Demo Login</span>
+</button>
+<button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-surface-container-lowest dark:bg-[#162634] text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] flex items-center gap-1.5" id="nav-dashboard" onclick="navigateView('dashboard')">
+<span class="material-symbols-outlined text-[18px]">dashboard</span> <span data-i18n="tab_2">2. Patient Dashboard</span>
+</button>
+<button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-surface-container-lowest dark:bg-[#162634] text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] flex items-center gap-1.5" id="nav-book" onclick="navigateView('book')">
+<span class="material-symbols-outlined text-[18px]">event_available</span> <span data-i18n="tab_3">3. Book Appointment</span>
+</button>
+<button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-surface-container-lowest dark:bg-[#162634] text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] flex items-center gap-1.5" id="nav-walkin" onclick="navigateView('walkin')">
+<span class="material-symbols-outlined text-[18px]">group_add</span> <span data-i18n="tab_4">4. Walk-in Queue</span>
+</button>
+<button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-surface-container-lowest dark:bg-[#162634] text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] flex items-center gap-1.5" id="nav-activity" onclick="navigateView('activity')">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span> <span data-i18n="tab_5">5. My Activity</span>
+</button>
+<button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-surface-container-lowest dark:bg-[#162634] text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] flex items-center gap-1.5" id="nav-admin-queue" onclick="navigateView('admin-queue')">
+<span class="material-symbols-outlined text-[18px]">clinical_notes</span> <span data-i18n="tab_6">6. Admin Queue</span>
+</button>
+<button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-surface-container-lowest dark:bg-[#162634] text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] flex items-center gap-1.5" id="nav-setup" onclick="navigateView('setup')">
+<span class="material-symbols-outlined text-[18px]">tune</span> <span data-i18n="tab_7">7. Hospital Setup</span>
+</button>
+<button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-surface-container-lowest dark:bg-[#162634] text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] flex items-center gap-1.5" id="nav-styleguide" onclick="navigateView('styleguide')">
+<span class="material-symbols-outlined text-[18px]">palette</span> <span data-i18n="tab_style">Style Guide</span>
+</button>
+</div>
+<!-- VIEWPORT FRAME CONTAINER -->
+<div class="w-full transition-all duration-300 mx-auto" id="viewport-container">
+<!-- ========================================================= -->
+<!-- VIEW 1: DEMO LOGIN & PERSONA SELECTION                    -->
+<!-- ========================================================= -->
+<div class="view-panel flex flex-col gap-6" id="view-login">
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-56 h-56 rounded-full bg-primary-fixed dark:bg-[#066658] opacity-30 dark:opacity-20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 max-w-3xl">
+<span class="text-xs uppercase tracking-wider text-primary dark:text-[#a3f1df] font-bold px-3 py-1 rounded-full bg-tertiary-fixed dark:bg-[#103831] inline-block mb-3" data-i18n="login_badge">Pre-Seeded Sandbox Environment</span>
+<h1 class="text-2xl sm:text-3xl font-extrabold text-on-surface dark:text-white tracking-tight mb-2" data-i18n="login_hero_title">Welcome to QueueLess Pakistan</h1>
+<p class="text-sm sm:text-base text-on-surface-variant dark:text-slate-300 leading-relaxed mb-6" data-i18n="login_hero_desc">
+              Experience our patient-first hospital triage and queue routing engine. Select a persona below to simulate instantaneous biometric check-in, real-time wait telemetry, and operator desk management.
+            </p>
+<div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-on-surface-variant dark:text-slate-300 font-medium">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[18px]">verified</span> St. Jude Lahore Campus</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[18px]">currency_exchange</span> PKR Currencies</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[18px]">sync</span> 1-Click Zero State</span>
+</div>
+</div>
+</div>
+<!-- Personas Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Persona 1: Aaliyah Khan -->
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-primary-container transition-all group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="w-12 h-12 rounded-xl bg-surface-container-high dark:bg-[#1f3344] text-primary dark:text-[#93e1cf] flex items-center justify-center font-bold text-lg">AK</span>
+<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf]" data-i18n="p1_status">New Patient</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface dark:text-white">Aaliyah Khan</h3>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 mb-4">CNIC: 42101-9872110-2 • +92 300 8172901</p>
+<div class="bg-surface-container-low dark:bg-[#0c1a24] rounded-xl p-3 mb-6 border border-surface-container dark:border-[#294052]">
+<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1 uppercase tracking-wider" data-i18n="sim_goal">Simulated Goal:</span>
+<p class="text-xs text-on-surface dark:text-slate-200" data-i18n="p1_goal">Book morning slot with Dr. Amina Rahman (General OPD, PKR 1,200) or review Cardiology.</p>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-primary-container text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-primary transition-all" onclick="loginPersona('aaliyah')">
+<span data-i18n="btn_cont_aaliyah">Continue as Aaliyah</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Persona 2: Bilal Ahmed -->
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-secondary transition-all group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="w-12 h-12 rounded-xl bg-secondary-container dark:bg-[#1f3344] text-secondary dark:text-sky-300 flex items-center justify-center font-bold text-lg">BA</span>
+<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed dark:bg-[#1f3344] text-on-secondary-fixed dark:text-sky-300" data-i18n="p2_status">Active In-Queue</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface dark:text-white">Bilal Ahmed</h3>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 mb-4">CNIC: 35202-4412093-7 • Token #03</p>
+<div class="bg-surface-container-low dark:bg-[#0c1a24] rounded-xl p-3 mb-6 border border-surface-container dark:border-[#294052]">
+<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1 uppercase tracking-wider" data-i18n="sim_goal">Simulated Goal:</span>
+<p class="text-xs text-on-surface dark:text-slate-200" data-i18n="p2_goal">Has active Walk-In Token #03 for Dr. Hamza Noor (Free Paediatrics). 2 patients ahead.</p>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-secondary text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-700 transition-all" onclick="loginPersona('bilal')">
+<span data-i18n="btn_cont_bilal">Continue as Bilal</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Persona 3: Admin Console -->
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-primary transition-all group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center font-bold text-lg">EV</span>
+<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-fixed dark:bg-[#066658] text-on-primary-fixed-variant dark:text-[#a3f1df]" data-i18n="p3_status">Chief Triage Lead</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface dark:text-white">Dr. Eleanor Vance</h3>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 mb-4">Station 04 • Clinical Ops Manager</p>
+<div class="bg-surface-container-low dark:bg-[#0c1a24] rounded-xl p-3 mb-6 border border-surface-container dark:border-[#294052]">
+<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1 uppercase tracking-wider" data-i18n="sim_goal">Simulated Goal:</span>
+<p class="text-xs text-on-surface dark:text-slate-200" data-i18n="p3_goal">Call Next, Skip/Complete tokens, manage department capacity, toggle live queues.</p>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-high dark:bg-[#1f3344] text-on-surface dark:text-white hover:bg-primary hover:text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all" onclick="loginPersona('admin')">
+<span data-i18n="btn_cont_admin">Admin Operator Console</span>
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- VIEW 2: PATIENT DASHBOARD                                 -->
+<!-- ========================================================= -->
+<div class="view-panel hidden flex flex-col gap-6" id="view-dashboard">
+<!-- Patient Identity Banner -->
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] flex items-center justify-center font-bold text-xl flex-shrink-0" id="dash-avatar">
+              AK
+            </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="text-xl font-bold text-on-surface dark:text-white" id="dash-greeting">Welcome, Aaliyah Khan</h2>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] text-xs font-semibold" data-i18n="self_checkin">Self Check-in</span>
+</div>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5" id="dash-sub">St. Jude Lahore Central • MRN: #SJ-90412 • Priority Standard</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2.5 rounded-xl bg-primary-container text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm hover:bg-primary transition-all" onclick="navigateView('book')">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> <span data-i18n="btn_book_consult">Book Consultation</span>
+</button>
+<button class="px-4 py-2.5 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] text-primary dark:text-[#93e1cf] border border-surface-container dark:border-[#294052] text-xs sm:text-sm font-semibold flex items-center gap-1.5 hover:bg-surface-container dark:hover:bg-[#1f3344] transition-all" onclick="navigateView('walkin')">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span> <span data-i18n="btn_join_walkin">Join Walk-In</span>
+</button>
+</div>
+</div>
+<!-- Dashboard Metrics Cards -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-xl p-4 shadow-sm">
+<span class="text-xs text-on-surface-variant dark:text-slate-400 block mb-1 font-medium" data-i18n="metric_wait">Avg Hospital Wait</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black text-primary dark:text-[#93e1cf]">14</span>
+<span class="text-xs text-on-surface-variant dark:text-slate-400">mins</span>
+</div>
+<span class="text-[11px] text-primary dark:text-[#a3f1df] flex items-center gap-1 mt-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">trending_down</span> 6m lower than average
+            </span>
+</div>
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-xl p-4 shadow-sm">
+<span class="text-xs text-on-surface-variant dark:text-slate-400 block mb-1 font-medium" data-i18n="metric_opd">Active OPD Rooms</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black text-on-surface dark:text-white">8 / 10</span>
+</div>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 mt-1 block">2 sanitized on rotation</span>
+</div>
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-xl p-4 shadow-sm">
+<span class="text-xs text-on-surface-variant dark:text-slate-400 block mb-1 font-medium" data-i18n="metric_docs">Consulting Doctors</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black text-on-surface dark:text-white" id="dash-active-doc-count">3 On Duty</span>
+</div>
+<span class="text-[11px] text-primary dark:text-[#a3f1df] mt-1 block font-semibold">1 Community Free Clinic</span>
+</div>
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-xl p-4 shadow-sm">
+<span class="text-xs text-on-surface-variant dark:text-slate-400 block mb-1 font-medium" data-i18n="metric_queue">Live Queue Patients</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black text-secondary dark:text-sky-300" id="dash-queue-counter">18</span>
+<span class="text-xs text-on-surface-variant dark:text-slate-400">waiting</span>
+</div>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 mt-1 block">Floors 2 &amp; 3</span>
+</div>
+</div>
+<!-- Department Filter Pills (With Oncology showing authentic empty state) -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+<span class="text-xs font-bold text-on-surface-variant dark:text-slate-400 mr-2 uppercase tracking-wider" data-i18n="filter_specialty">Specialty:</span>
+<button class="dept-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-primary-container text-white transition-all" id="dept-all" onclick="filterDepartment('all')">All Clinics (3)</button>
+<button class="dept-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container-low dark:bg-[#0c1a24] text-on-surface-variant dark:text-slate-300 hover:text-on-surface transition-all border border-surface-container dark:border-[#294052]" id="dept-general" onclick="filterDepartment('general')">General Medicine</button>
+<button class="dept-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container-low dark:bg-[#0c1a24] text-on-surface-variant dark:text-slate-300 hover:text-on-surface transition-all border border-surface-container dark:border-[#294052]" id="dept-pediatrics" onclick="filterDepartment('pediatrics')">Paediatrics</button>
+<button class="dept-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container-low dark:bg-[#0c1a24] text-on-surface-variant dark:text-slate-300 hover:text-on-surface transition-all border border-surface-container dark:border-[#294052]" id="dept-cardiology" onclick="filterDepartment('cardiology')">Cardiology</button>
+<button class="dept-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container-low dark:bg-[#0c1a24] text-on-surface-variant dark:text-slate-300 hover:text-on-surface transition-all border border-surface-container dark:border-[#294052]" id="dept-oncology" onclick="filterDepartment('oncology')">Oncology (0)</button>
+</div>
+<!-- Doctor Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="doctor-cards-container">
+<!-- Doctor 1: Dr Amina Rahman -->
+<div class="doctor-card bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-dept="general">
+<div>
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed dark:bg-[#066658] text-primary dark:text-[#a3f1df] flex items-center justify-center font-bold text-lg">AR</div>
+<div>
+<h3 class="text-base font-bold text-on-surface dark:text-white">Dr. Amina Rahman</h3>
+<span class="text-xs text-on-surface-variant dark:text-slate-400">General Medicine • Room 204</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf]" id="badge-doc-amina">Walk-in Open</span>
+</div>
+<p class="text-xs text-on-surface-variant dark:text-slate-300 mb-4 line-clamp-2">
+                Senior Consultant Physician with 14 years clinical diagnostic experience in outpatient triage and diabetes management.
+              </p>
+<div class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl p-3 mb-4 flex items-center justify-between">
+<div>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 block font-medium">Consultation Fee</span>
+<span class="text-sm font-bold text-on-surface dark:text-white">PKR 1,200</span>
+</div>
+<div class="text-right">
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 block font-medium">Wait Estimate</span>
+<span class="text-xs font-bold text-primary dark:text-[#93e1cf]">~15 mins (5 ahead)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold text-center hover:bg-primary transition-colors" onclick="startBooking('Dr. Amina Rahman', 'PKR 1,200', 'general')">
+                Book Slot
+              </button>
+<button class="px-3 py-2 rounded-lg bg-surface-container-low dark:bg-[#0c1a24] text-primary dark:text-[#93e1cf] border border-surface-container dark:border-[#294052] text-xs font-semibold hover:bg-surface-container dark:hover:bg-[#1f3344] transition-colors" onclick="startWalkin('Dr. Amina Rahman', 'PKR 1,200')">
+                Join Live
+              </button>
+</div>
+</div>
+<!-- Doctor 2: Dr Hamza Noor -->
+<div class="doctor-card bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-dept="pediatrics">
+<div>
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-secondary-container dark:bg-[#1f3344] text-secondary dark:text-sky-300 flex items-center justify-center font-bold text-lg">HN</div>
+<div>
+<h3 class="text-base font-bold text-on-surface dark:text-white">Dr. Hamza Noor</h3>
+<span class="text-xs text-on-surface-variant dark:text-slate-400">Paediatrics • Child Wing B</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-primary-fixed dark:bg-[#066658] text-primary dark:text-[#a3f1df]" id="badge-doc-hamza">Free Clinic</span>
+</div>
+<p class="text-xs text-on-surface-variant dark:text-slate-300 mb-4 line-clamp-2">
+                Community Health Foundation fellow. Dedicated pediatric evaluations, neonate wellness exams, and immunization drives.
+              </p>
+<div class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl p-3 mb-4 flex items-center justify-between">
+<div>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 block font-medium">Consultation Fee</span>
+<span class="text-sm font-bold text-primary dark:text-[#93e1cf]">FREE (Grant Funded)</span>
+</div>
+<div class="text-right">
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 block font-medium">Wait Estimate</span>
+<span class="text-xs font-bold text-primary dark:text-[#93e1cf]">~20 mins (2 ahead)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold text-center hover:bg-primary transition-colors" onclick="startBooking('Dr. Hamza Noor', 'FREE', 'pediatrics')">
+                Book Slot
+              </button>
+<button class="px-3 py-2 rounded-lg bg-surface-container-low dark:bg-[#0c1a24] text-primary dark:text-[#93e1cf] border border-surface-container dark:border-[#294052] text-xs font-semibold hover:bg-surface-container dark:hover:bg-[#1f3344] transition-colors" onclick="startWalkin('Dr. Hamza Noor', 'FREE')">
+                Get Token
+              </button>
+</div>
+</div>
+<!-- Doctor 3: Dr Sara Aziz (Cardiology - Closed Walk-in) -->
+<div class="doctor-card bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-dept="cardiology">
+<div>
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] flex items-center justify-center font-bold text-lg">SA</div>
+<div>
+<h3 class="text-base font-bold text-on-surface dark:text-white">Dr. Sara Aziz</h3>
+<span class="text-xs text-on-surface-variant dark:text-slate-400">Cardiology • Lab 101</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-surface-container-high dark:bg-[#1f3344] text-on-surface-variant dark:text-slate-400" id="badge-doc-sara">Walk-in Closed</span>
+</div>
+<p class="text-xs text-on-surface-variant dark:text-slate-300 mb-4 line-clamp-2">
+                Associate Professor of Cardiology. Specializing in advanced echocardiography, non-invasive stress imaging, and hypertension.
+              </p>
+<div class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl p-3 mb-4 flex items-center justify-between">
+<div>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 block font-medium">Consultation Fee</span>
+<span class="text-sm font-bold text-on-surface dark:text-white">PKR 1,800</span>
+</div>
+<div class="text-right">
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 block font-medium">Appointments</span>
+<span class="text-xs font-semibold text-secondary dark:text-slate-300">By Reservation Only</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-full py-2 rounded-lg bg-primary-container text-white text-xs font-semibold text-center hover:bg-primary transition-colors" onclick="startBooking('Dr. Sara Aziz', 'PKR 1,800', 'cardiology')">
+                Book Appointment
+              </button>
+</div>
+</div>
+</div>
+<!-- Oncology Empty State -->
+<div class="hidden bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-10 text-center flex flex-col items-center justify-center" id="dept-empty-state">
+<div class="w-16 h-16 rounded-full bg-surface-container-low dark:bg-[#0c1a24] flex items-center justify-center text-on-surface-variant dark:text-slate-400 mb-3">
+<span class="material-symbols-outlined text-[32px]">healing</span>
+</div>
+<h4 class="text-lg font-bold text-on-surface dark:text-white mb-1" data-i18n="empty_onco_title">No Active Oncology Specialists Scheduled Today</h4>
+<p class="text-xs sm:text-sm text-on-surface-variant dark:text-slate-400 max-w-md mb-4" data-i18n="empty_onco_desc">
+            Oncology consults run Tuesdays and Thursdays. For urgent chemotherapy triage, please report immediately to Ward 4 Emergency.
+          </p>
+<button class="px-4 py-2 rounded-lg bg-surface-container dark:bg-[#1f3344] text-primary dark:text-[#93e1cf] text-xs font-semibold" onclick="filterDepartment('all')">
+            Return to All Clinics
+          </button>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- VIEW 3: BOOK APPOINTMENT (With Hold Timer & Matrix)       -->
+<!-- ========================================================= -->
+<div class="view-panel hidden flex flex-col gap-6" id="view-book">
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-surface-container dark:border-[#294052]">
+<div>
+<span class="text-xs text-primary dark:text-[#a3f1df] uppercase font-bold tracking-wider" data-i18n="book_step">Step 1 of 2: Appointment Reservation</span>
+<h2 class="text-xl sm:text-2xl font-bold text-on-surface dark:text-white" data-i18n="book_title">Schedule Outpatient Visit</h2>
+<p class="text-xs sm:text-sm text-on-surface-variant dark:text-slate-400" data-i18n="book_hold_info">Slots are temporarily reserved for 5 minutes during checkout validation.</p>
+</div>
+<!-- Live Hold Timer Pill -->
+<div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052]" id="reservation-timer-pill">
+<span class="material-symbols-outlined text-[20px] animate-spin text-primary dark:text-[#93e1cf]">hourglass_top</span>
+<div>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 block font-medium" data-i18n="hold_active">Hold Window Active</span>
+<span class="font-mono text-base font-bold text-primary dark:text-[#93e1cf]" id="reservation-timer">05:00</span>
+</div>
+</div>
+</div>
+<!-- Parameter Pickers -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+<div>
+<label class="text-xs font-semibold text-on-surface dark:text-slate-200 block mb-1.5" data-i18n="lbl_select_doc">Presiding Specialist</label>
+<select class="w-full bg-surface-container-lowest dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-lg p-2.5 text-xs sm:text-sm text-on-surface dark:text-white focus:outline-none" id="book-doctor-select" onchange="updateBookingDoctor()">
+<option value="amina">Dr. Amina Rahman (General OPD - PKR 1,200)</option>
+<option value="hamza">Dr. Hamza Noor (Paediatrics - FREE)</option>
+<option value="sara">Dr. Sara Aziz (Cardiology - PKR 1,800)</option>
+</select>
+</div>
+<div>
+<label class="text-xs font-semibold text-on-surface dark:text-slate-200 block mb-1.5" data-i18n="lbl_target_date">Target Consultation Date</label>
+<div class="flex items-center gap-1.5">
+<button class="date-chip flex-1 py-2 rounded-lg text-xs font-semibold bg-primary-container text-white transition-all" onclick="setDateTab(this, 'Tomorrow')">Tomorrow</button>
+<button class="date-chip flex-1 py-2 rounded-lg text-xs font-semibold bg-surface-container-low dark:bg-[#0c1a24] text-on-surface-variant dark:text-slate-300 border border-surface-container dark:border-[#294052] hover:text-on-surface transition-all" onclick="setDateTab(this, 'Thursday')">Thursday</button>
+<button class="date-chip flex-1 py-2 rounded-lg text-xs font-semibold bg-surface-container-low dark:bg-[#0c1a24] text-on-surface-variant dark:text-slate-300 border border-surface-container dark:border-[#294052] hover:text-on-surface transition-all" onclick="setDateTab(this, 'Friday')">Friday</button>
+</div>
+</div>
+<div>
+<label class="text-xs font-semibold text-on-surface dark:text-slate-200 block mb-1.5" data-i18n="lbl_phone">Patient Mobile (JazzCash / EasyPaisa)</label>
+<input class="w-full bg-surface-container-lowest dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-lg p-2.5 text-xs sm:text-sm text-on-surface dark:text-white focus:outline-none" id="booking-phone" type="text" value="+92 300 8172901"/>
+</div>
+</div>
+<!-- Slot Matrix Grid -->
+<div class="mb-6">
+<div class="flex items-center justify-between mb-3">
+<label class="text-xs font-bold text-on-surface dark:text-slate-200 uppercase tracking-wider" data-i18n="lbl_slots">Select Future Consultation Slot:</label>
+<span class="text-xs text-on-surface-variant dark:text-slate-400">Future appointments do not generate walk-in tokens</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3" id="booking-slots-grid">
+<!-- Slot 1: Disabled (Taken) -->
+<button class="p-3 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] opacity-50 cursor-not-allowed flex flex-col items-center text-center border border-dashed border-surface-container dark:border-[#294052]" disabled="">
+<span class="text-sm font-semibold text-on-surface-variant line-through">09:00 AM</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-error-container text-error font-bold mt-1">Booked</span>
+</button>
+<!-- Slot 2: Available -->
+<button class="slot-btn p-3 rounded-xl bg-surface-container-lowest dark:bg-[#1f3344] border border-surface-container dark:border-[#294052] hover:border-primary flex flex-col items-center text-center transition-all cursor-pointer ring-2 ring-primary-container" onclick="selectSlot(this, '10:00 AM')">
+<span class="text-sm font-bold text-on-surface dark:text-white">10:00 AM</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] font-bold mt-1">Available</span>
+</button>
+<!-- Slot 3: Disabled (Taken) -->
+<button class="p-3 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] opacity-50 cursor-not-allowed flex flex-col items-center text-center border border-dashed border-surface-container dark:border-[#294052]" disabled="">
+<span class="text-sm font-semibold text-on-surface-variant line-through">10:30 AM</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-error-container text-error font-bold mt-1">Booked</span>
+</button>
+<!-- Slot 4: Available -->
+<button class="slot-btn p-3 rounded-xl bg-surface-container-lowest dark:bg-[#1f3344] border border-surface-container dark:border-[#294052] hover:border-primary flex flex-col items-center text-center transition-all cursor-pointer" onclick="selectSlot(this, '11:30 AM')">
+<span class="text-sm font-bold text-on-surface dark:text-white">11:30 AM</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] font-bold mt-1">Available</span>
+</button>
+<!-- Slot 5: Available -->
+<button class="slot-btn p-3 rounded-xl bg-surface-container-lowest dark:bg-[#1f3344] border border-surface-container dark:border-[#294052] hover:border-primary flex flex-col items-center text-center transition-all cursor-pointer" onclick="selectSlot(this, '12:00 PM')">
+<span class="text-sm font-bold text-on-surface dark:text-white">12:00 PM</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] font-bold mt-1">Available</span>
+</button>
+<!-- Slot 6: Available -->
+<button class="slot-btn p-3 rounded-xl bg-surface-container-lowest dark:bg-[#1f3344] border border-surface-container dark:border-[#294052] hover:border-primary flex flex-col items-center text-center transition-all cursor-pointer" onclick="selectSlot(this, '12:30 PM')">
+<span class="text-sm font-bold text-on-surface dark:text-white">12:30 PM</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] font-bold mt-1">Available</span>
+</button>
+</div>
+</div>
+<!-- Bottom Action Summary -->
+<div class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400 block font-medium" data-i18n="booking_summary_lbl">Selected Slot Summary:</span>
+<p class="text-sm font-bold text-on-surface dark:text-white">
+<span id="booking-summary-text">Dr. Amina Rahman • 10:00 AM Tomorrow • PKR 1,200</span>
+</p>
+</div>
+<button class="px-6 py-2.5 rounded-xl bg-primary-container text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:bg-primary transition-all" id="btn-proceed-booking" onclick="handleBookingAction()">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span id="booking-action-btn-text">Proceed to Payment Simulator</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- VIEW 4: JOIN WALK-IN QUEUE                                -->
+<!-- ========================================================= -->
+<div class="view-panel hidden flex flex-col gap-6" id="view-walkin">
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+<div>
+<span class="text-xs uppercase font-bold text-primary dark:text-[#a3f1df] tracking-wider" data-i18n="walkin_sub">Fast-Track OPD Intake</span>
+<h2 class="text-xl sm:text-2xl font-bold text-on-surface dark:text-white" data-i18n="walkin_title">Walk-in Live Queue Dispenser</h2>
+</div>
+<span class="px-3 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] flex items-center gap-1.5 self-start sm:self-auto">
+<span class="w-2 h-2 rounded-full bg-primary-container dark:bg-emerald-400 animate-ping"></span> Live Real-time Token Generator
+            </span>
+</div>
+<p class="text-xs sm:text-sm text-on-surface-variant dark:text-slate-300 mb-6 leading-relaxed">
+            For same-day acute clinic visits. Free clinics generate instantaneous paperless tokens; fee-paying clinics generate tokens strictly upon simulated wallet payment verification.
+          </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<!-- Free Clinic Card (Dr Hamza Noor) -->
+<div class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-2xl p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-base font-bold text-on-surface dark:text-white">Dr. Hamza Noor</h3>
+<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-primary-fixed dark:bg-[#066658] text-primary dark:text-[#a3f1df]">FREE OPD</span>
+</div>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 mb-4">Paediatric Emergency &amp; Routine Child Care. No consultation fee required.</p>
+<div class="space-y-2 mb-6">
+<div class="flex justify-between text-xs font-medium">
+<span class="text-on-surface-variant dark:text-slate-400">Queue Status:</span>
+<span class="text-primary dark:text-[#93e1cf] font-bold">OPEN (Accepting)</span>
+</div>
+<div class="flex justify-between text-xs font-medium">
+<span class="text-on-surface-variant dark:text-slate-400">Currently Serving:</span>
+<span class="font-mono font-bold text-on-surface dark:text-white">Token #01</span>
+</div>
+<div class="flex justify-between text-xs font-medium">
+<span class="text-on-surface-variant dark:text-slate-400">Waiting in Hall:</span>
+<span class="text-on-surface dark:text-white font-bold">2 Patients Ahead</span>
+</div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-xl bg-primary-container text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-primary transition-all" onclick="generateInstantFreeToken()">
+<span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+<span>Dispense Free Walk-in Token (#H-04)</span>
+</button>
+</div>
+<!-- Fee-Paying Clinic Card (Dr Amina Rahman) -->
+<div class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-2xl p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-base font-bold text-on-surface dark:text-white">Dr. Amina Rahman</h3>
+<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-surface-container-high dark:bg-[#1f3344] text-on-surface dark:text-white">PKR 1,200</span>
+</div>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 mb-4">Adult General Medicine &amp; Chronic Consultations. Verification required before token is issued.</p>
+<div class="space-y-2 mb-6">
+<div class="flex justify-between text-xs font-medium">
+<span class="text-on-surface-variant dark:text-slate-400">Queue Status:</span>
+<span class="text-primary dark:text-[#93e1cf] font-bold">OPEN</span>
+</div>
+<div class="flex justify-between text-xs font-medium">
+<span class="text-on-surface-variant dark:text-slate-400">Currently Serving:</span>
+<span class="font-mono font-bold text-on-surface dark:text-white">Token #05</span>
+</div>
+<div class="flex justify-between text-xs font-medium">
+<span class="text-on-surface-variant dark:text-slate-400">Waiting in Hall:</span>
+<span class="text-on-surface dark:text-white font-bold">5 Ahead (~25 mins)</span>
+</div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-xl bg-secondary text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-slate-700 transition-all" onclick="startPaidWalkinFlow()">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Pay &amp; Issue Walk-in Token</span>
+</button>
+</div>
+</div>
+<!-- Closed Queue Explanation Box (Dr Sara Aziz) -->
+<div class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl p-4 flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container dark:bg-[#1f3344] flex items-center justify-center text-on-surface-variant dark:text-slate-400 flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">info</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h4 class="text-sm font-bold text-on-surface dark:text-white">Dr. Sara Aziz: Walk-in Queue Closed for Today (Capacity reached)</h4>
+<span class="px-2 py-0.2 rounded-full text-[10px] font-bold bg-error-container text-error">CAP REACHED</span>
+</div>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 leading-relaxed">
+                Cardiology requires dedicated cardiac ultrasonography and echocardiograms. To ensure 30-minute thorough exams without hallway congestion, walk-in tokens are closed. Please navigate to <strong>Book Appointment</strong> for a scheduled future slot.
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- VIEW 5: MY ACTIVITY (Appointments & Walk-in Telemetry)    -->
+<!-- ========================================================= -->
+<div class="view-panel hidden flex flex-col gap-6" id="view-activity">
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-surface-container dark:border-[#294052]">
+<div>
+<span class="text-xs uppercase font-bold text-primary dark:text-[#a3f1df] tracking-wider" data-i18n="activity_hub">Patient Engagement Hub</span>
+<h2 class="text-xl sm:text-2xl font-bold text-on-surface dark:text-white" data-i18n="activity_title">Active Telemetry &amp; Consultations</h2>
+</div>
+<!-- Sub-Tabs: Walk-in Token vs Appointments -->
+<div class="flex bg-surface-container-low dark:bg-[#0c1a24] p-1 rounded-lg border border-surface-container dark:border-[#294052]">
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-surface-container-lowest dark:bg-[#162634] text-primary dark:text-[#93e1cf] shadow-sm transition-all" id="act-tab-walkin" onclick="switchActivityTab('walkin')">
+                Live Walk-in Token
+              </button>
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-on-surface-variant dark:text-slate-400 hover:text-on-surface transition-all" id="act-tab-appointment" onclick="switchActivityTab('appointment')">
+                Scheduled Appointments (<span id="act-appts-count">1</span>)
+              </button>
+</div>
+</div>
+<!-- TAB CONTENT 1: WALK-IN LIVE TOKEN -->
+<div class="flex flex-col gap-6" id="act-content-walkin">
+<!-- Hero Token Card -->
+<div class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-2xl p-6 relative overflow-hidden">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf]">STATION 02 • PAEDIATRICS</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-fixed dark:bg-[#066658] text-primary dark:text-[#a3f1df]" id="act-token-status">Verified Token</span>
+</div>
+<span class="text-xs text-on-surface-variant dark:text-slate-400 block font-medium">Assigned Queue Pass:</span>
+<h1 class="text-4xl sm:text-5xl font-black text-primary dark:text-[#a3f1df] tracking-tight my-1" id="act-token-number">Token #03</h1>
+<p class="text-sm font-semibold text-on-surface dark:text-white" id="act-token-doc">Dr. Hamza Noor • Floor 2, Room 210</p>
+</div>
+<!-- Real-time Metrics Card -->
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] p-4 rounded-xl shadow-sm flex flex-col gap-2 min-w-[260px]">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant dark:text-slate-400 font-medium">Patients Ahead:</span>
+<span class="font-bold text-sm text-on-surface dark:text-white" id="act-patients-ahead">2 Patients</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant dark:text-slate-400 font-medium">Est. Wait:</span>
+<span class="font-bold text-sm text-primary dark:text-[#93e1cf]" id="act-est-time">Approx 20 mins</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant dark:text-slate-400 font-medium">Payment Status:</span>
+<span class="px-2 py-0.2 rounded text-[11px] bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] font-bold">FREE CLINIC</span>
+</div>
+<div class="w-full bg-surface-container-high dark:bg-[#1f3344] h-2 rounded-full overflow-hidden mt-2">
+<div class="bg-primary-container h-full w-2/3 transition-all duration-500" id="act-progress-bar"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- 5-Stage Live Clinical Pathway Tracker -->
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] p-5 rounded-2xl shadow-sm">
+<h4 class="text-sm font-bold text-on-surface dark:text-white mb-4" data-i18n="pathway_title">Live 5-Stage Clinical Pathway</h4>
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+<div class="flex flex-col items-center text-center p-3 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052]">
+<span class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-xs mb-1">
+<span class="material-symbols-outlined text-[16px]">done</span>
+</span>
+<span class="text-xs font-bold text-on-surface dark:text-white">1. Check-In</span>
+<span class="text-[10px] text-on-surface-variant dark:text-slate-400">Completed (09:40)</span>
+</div>
+<div class="flex flex-col items-center text-center p-3 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052]">
+<span class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-xs mb-1">
+<span class="material-symbols-outlined text-[16px]">done</span>
+</span>
+<span class="text-xs font-bold text-on-surface dark:text-white">2. Triage Vital</span>
+<span class="text-[10px] text-on-surface-variant dark:text-slate-400">Temp 98.4 / BP OK</span>
+</div>
+<div class="flex flex-col items-center text-center p-3 rounded-xl bg-surface-container-high dark:bg-[#1f3344] border-2 border-primary-container" id="step-waiting">
+<span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs mb-1 animate-pulse">
+<span class="material-symbols-outlined text-[16px]">hourglass_bottom</span>
+</span>
+<span class="text-xs font-bold text-primary dark:text-[#a3f1df]">3. Waiting Hall</span>
+<span class="text-[10px] text-primary dark:text-[#93e1cf] font-semibold" id="step-waiting-sub">Active Position</span>
+</div>
+<div class="flex flex-col items-center text-center p-3 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] opacity-60" id="step-consult">
+<span class="w-8 h-8 rounded-full bg-surface-container-high dark:bg-[#1f3344] text-on-surface-variant dark:text-slate-400 flex items-center justify-center font-bold text-xs mb-1">4</span>
+<span class="text-xs font-semibold text-on-surface-variant dark:text-slate-400">4. Consult</span>
+<span class="text-[10px] text-on-surface-variant dark:text-slate-400">Pending Call</span>
+</div>
+<div class="flex flex-col items-center text-center p-3 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] opacity-60" id="step-discharge">
+<span class="w-8 h-8 rounded-full bg-surface-container-high dark:bg-[#1f3344] text-on-surface-variant dark:text-slate-400 flex items-center justify-center font-bold text-xs mb-1">5</span>
+<span class="text-xs font-semibold text-on-surface-variant dark:text-slate-400">5. Discharge</span>
+<span class="text-[10px] text-on-surface-variant dark:text-slate-400">Rx / Pharmacy</span>
+</div>
+</div>
+</div>
+<!-- Queue Telemetry Advancement Simulation Bar -->
+<div class="flex flex-wrap items-center justify-between p-4 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] gap-3">
+<span class="text-xs text-on-surface dark:text-slate-300 font-medium">Test queue movement (advance from 2 ahead → 1 ahead → 0 ahead / Now Calling):</span>
+<button class="px-4 py-2 rounded-xl bg-primary-container text-white text-xs font-bold hover:bg-primary transition-all" onclick="advanceBilalQueue()">
+                Advance Live Queue Simulation
+              </button>
+</div>
+</div>
+<!-- TAB CONTENT 2: SCHEDULED APPOINTMENTS -->
+<div class="hidden flex flex-col gap-4" id="act-content-appointment">
+<div class="space-y-4" id="appointments-ledger-container">
+<!-- Seeded Sample Appointment -->
+<div class="bg-surface-container-lowest dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf]">Confirmed</span>
+<span class="font-mono text-xs font-bold text-on-surface dark:text-white">APT-9821</span>
+</div>
+<h3 class="text-base font-bold text-on-surface dark:text-white">Dr. Amina Rahman • General Medicine</h3>
+<p class="text-xs text-on-surface-variant dark:text-slate-400">Tomorrow, 10:00 AM • Room 204 • Paid PKR 1,200 via JazzCash (Ref: #JC-982144)</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-lg bg-surface-container-low dark:bg-[#162634] text-xs font-semibold text-primary dark:text-[#93e1cf]">Scheduled Future Visit</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- VIEW 6: ADMIN QUEUE CONSOLE                               -->
+<!-- ========================================================= -->
+<div class="view-panel hidden flex flex-col gap-6" id="view-admin-queue">
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm">
+<!-- Console Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-surface-container dark:border-[#294052]">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-primary text-white text-[11px] font-bold">Triage Terminal 04</span>
+<span class="text-xs text-on-surface-variant dark:text-slate-400 font-medium">Station Lead: Dr. Eleanor Vance</span>
+</div>
+<h2 class="text-xl sm:text-2xl font-bold text-on-surface dark:text-white" data-i18n="admin_title">Live Queue Control Console</h2>
+</div>
+<!-- Attending Doctor Switcher -->
+<div class="flex items-center gap-2">
+<span class="text-xs text-on-surface-variant dark:text-slate-400 font-medium" data-i18n="lbl_desk_switch">Attending Desk:</span>
+<select class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-lg p-2 text-xs font-bold text-on-surface dark:text-white focus:outline-none" id="admin-doc-select" onchange="switchAdminDoctorQueue()">
+<option value="hamza">Dr. Hamza Noor (Desk 04 - Paediatrics)</option>
+<option value="amina">Dr. Amina Rahman (Desk 02 - General OPD)</option>
+<option value="sara">Dr. Sara Aziz (Desk 01 - Cardiology)</option>
+</select>
+</div>
+</div>
+<!-- Currently Active Called Room Box -->
+<div class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-2xl p-6 mb-6">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div>
+<span class="text-xs uppercase font-bold text-on-surface-variant dark:text-slate-400 tracking-wider">Present In Consultation Room</span>
+<div class="flex items-baseline gap-3 my-1">
+<span class="text-3xl sm:text-4xl font-black text-primary dark:text-[#a3f1df]" id="admin-current-token">Token #01</span>
+<span class="text-lg sm:text-xl font-bold text-on-surface dark:text-white" id="admin-current-name">Kashif Mehmood</span>
+</div>
+<p class="text-xs text-on-surface-variant dark:text-slate-400">Consultation running: <span class="font-mono font-bold text-primary dark:text-[#93e1cf]" id="admin-consult-clock">06:22 mins</span> • Room 210</p>
+</div>
+<!-- Action Buttons: Call Next, Complete, Skip -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="px-5 py-2.5 rounded-xl bg-primary-container text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm hover:bg-primary transition-all" id="btn-admin-call-next" onclick="adminCallNext()">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Call Next Token</span>
+</button>
+<button class="px-4 py-2.5 rounded-xl bg-surface-container-lowest dark:bg-[#162634] text-primary dark:text-[#93e1cf] border border-surface-container dark:border-[#294052] font-bold text-xs sm:text-sm shadow-sm hover:bg-tertiary-fixed dark:hover:bg-[#1f3344] transition-all flex items-center gap-1.5" id="btn-admin-complete" onclick="adminComplete()">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Complete</span>
+</button>
+<button class="px-4 py-2.5 rounded-xl bg-surface-container-high dark:bg-[#1f3344] text-error font-bold text-xs sm:text-sm hover:bg-error-container transition-all flex items-center gap-1.5" id="btn-admin-skip" onclick="adminSkip()">
+<span class="material-symbols-outlined text-[18px]">skip_next</span>
+<span>Skip (No Show)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Waiting Queue List & Payment Verification Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Ordered Waiting Line (2 Cols) -->
+<div class="lg:col-span-2 bg-surface-container-lowest dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl p-4 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold text-on-surface dark:text-white" data-i18n="admin_active_line">Live Waiting Line-Up</h3>
+<span class="text-xs text-primary dark:text-[#93e1cf] font-bold" id="admin-waiting-count-badge">3 In Waiting Hall</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="bg-surface-container-low dark:bg-[#162634] text-on-surface-variant dark:text-slate-400 font-semibold uppercase tracking-wider">
+<th class="py-2.5 px-3 rounded-l-lg">Token</th>
+<th class="py-2.5 px-3">Patient</th>
+<th class="py-2.5 px-3">Wait Duration</th>
+<th class="py-2.5 px-3">Classification</th>
+<th class="py-2.5 px-3 rounded-r-lg">Priority</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container dark:divide-[#294052] text-on-surface dark:text-slate-200" id="admin-queue-tbody">
+<tr>
+<td class="py-3 px-3 font-mono font-bold text-primary dark:text-[#93e1cf]">#02</td>
+<td class="py-3 px-3 font-semibold">Zubair Tariq</td>
+<td class="py-3 px-3">14 mins</td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf]">Walk-In</span></td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-surface-container-high dark:bg-[#1f3344] font-semibold">Routine</span></td>
+</tr>
+<tr class="bg-surface-container-low/50 dark:bg-[#162634]/50">
+<td class="py-3 px-3 font-mono font-bold text-primary dark:text-[#93e1cf]">#03</td>
+<td class="py-3 px-3 font-bold text-primary dark:text-[#93e1cf]">Bilal Ahmed (Simulated)</td>
+<td class="py-3 px-3">8 mins</td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf]">Walk-In</span></td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] font-bold">Confirmed</span></td>
+</tr>
+<tr>
+<td class="py-3 px-3 font-mono font-bold text-primary dark:text-[#93e1cf]">#04</td>
+<td class="py-3 px-3 font-semibold">Fatima Zahra</td>
+<td class="py-3 px-3">3 mins</td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-secondary-fixed dark:bg-[#1f3344] text-secondary dark:text-sky-300">Scheduled</span></td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-surface-container-high dark:bg-[#1f3344] font-semibold">Routine</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Pending Payments Verification Column (1 Col) -->
+<div class="bg-surface-container-lowest dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl p-4 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold text-on-surface dark:text-white" data-i18n="admin_pending_pay">Pending Gateways</h3>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-error-container text-error" id="pending-pay-badge">2 Pending</span>
+</div>
+<div class="space-y-3" id="pending-pay-list">
+<div class="p-3 rounded-lg bg-surface-container-low dark:bg-[#162634] border border-surface-container dark:border-[#294052] flex flex-col gap-1" id="req-card-9901">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs text-on-surface dark:text-white font-bold">REQ-9901</span>
+<span class="text-[10px] text-error font-mono font-bold">03:41 left</span>
+</div>
+<span class="text-xs font-semibold text-on-surface dark:text-slate-200">Tariq Jamil (PKR 1,200)</span>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400">JazzCash #JC-8812 • Dr Amina</span>
+<div class="flex items-center gap-1.5 mt-2">
+<button class="flex-1 py-1 rounded bg-primary-container text-white text-[11px] font-bold hover:bg-primary" onclick="adminVerifyPayment('REQ-9901')">Force Verify</button>
+<button class="px-2.5 py-1 rounded bg-error-container text-error text-[11px] font-bold" onclick="adminRejectPayment('REQ-9901')">Void</button>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low dark:bg-[#162634] border border-surface-container dark:border-[#294052] flex flex-col gap-1" id="req-card-9904">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs text-on-surface dark:text-white font-bold">REQ-9904</span>
+<span class="text-[10px] text-error font-mono font-bold">01:10 left</span>
+</div>
+<span class="text-xs font-semibold text-on-surface dark:text-slate-200">Nadia Hussain (PKR 1,800)</span>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400">EasyPaisa #EP-3104 • Dr Sara</span>
+<div class="flex items-center gap-1.5 mt-2">
+<button class="flex-1 py-1 rounded bg-primary-container text-white text-[11px] font-bold hover:bg-primary" onclick="adminVerifyPayment('REQ-9904')">Force Verify</button>
+<button class="px-2.5 py-1 rounded bg-error-container text-error text-[11px] font-bold" onclick="adminRejectPayment('REQ-9904')">Void</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- VIEW 7: HOSPITAL SETUP & CLINICAL GOVERNANCE              -->
+<!-- ========================================================= -->
+<div class="view-panel hidden flex flex-col gap-6" id="view-setup">
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-surface-container dark:border-[#294052]">
+<div>
+<span class="text-xs uppercase font-bold text-primary dark:text-[#a3f1df] tracking-wider" data-i18n="setup_sub">Clinical Governance</span>
+<h2 class="text-xl sm:text-2xl font-bold text-on-surface dark:text-white" data-i18n="setup_title">Hospital Clinic Configuration</h2>
+<p class="text-xs sm:text-sm text-on-surface-variant dark:text-slate-400">Manage consulting doctors, fee structures (PKR), appointment durations, and queue locks.</p>
+</div>
+<button class="px-4 py-2.5 rounded-xl bg-primary-container text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm hover:bg-primary transition-all" onclick="openAddDoctorForm()">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span data-i18n="btn_add_doctor">Add Specialist Roster</span>
+</button>
+</div>
+<!-- Configuration Policies Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+<div class="p-4 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] flex flex-col justify-between">
+<div>
+<span class="text-xs text-on-surface-variant dark:text-slate-400 block font-medium">Reservation Hold Window</span>
+<span class="text-lg font-bold text-on-surface dark:text-white" id="setup-hold-display">5:00 Minutes</span>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 mt-1">Slots release back to public pool if payment gateway callback is not received.</p>
+</div>
+<div class="flex items-center gap-2 mt-3">
+<button class="px-2.5 py-1 rounded text-xs font-semibold bg-surface-container dark:bg-[#1f3344] hover:bg-primary-container hover:text-white transition-colors" onclick="setHoldWindow(3)">3 Min</button>
+<button class="px-2.5 py-1 rounded text-xs font-semibold bg-primary-container text-white" onclick="setHoldWindow(5)">5 Min</button>
+<button class="px-2.5 py-1 rounded text-xs font-semibold bg-surface-container dark:bg-[#1f3344] hover:bg-primary-container hover:text-white transition-colors" onclick="setHoldWindow(10)">10 Min</button>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] flex flex-col justify-between">
+<div>
+<span class="text-xs text-on-surface-variant dark:text-slate-400 block font-medium">Triage Queue Hard Cap</span>
+<span class="text-lg font-bold text-on-surface dark:text-white">35 Tokens / Specialist</span>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 mt-1">Automatically closes walk-in queues to avoid exceeding doctor shift limits.</p>
+</div>
+<span class="text-xs font-bold text-primary dark:text-[#93e1cf] mt-3">Automatic Protection Active</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] flex flex-col justify-between">
+<div>
+<span class="text-xs text-on-surface-variant dark:text-slate-400 block font-medium">Currency Settlement</span>
+<span class="text-lg font-bold text-on-surface dark:text-white">Pakistani Rupee (PKR)</span>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 mt-1">Direct integration with JazzCash, EasyPaisa, 1LINK Raast, and Cash Desks.</p>
+</div>
+<span class="text-xs text-on-surface-variant dark:text-slate-400 mt-3">State Bank Compliant</span>
+</div>
+</div>
+<!-- Add / Edit Specialist Form Drawer -->
+<div class="hidden bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl p-5 mb-6" id="setup-doctor-form">
+<h3 class="text-sm font-bold text-on-surface dark:text-white mb-3" id="form-doctor-title">Add / Edit Doctor Specialist</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+<div>
+<label class="text-xs font-semibold text-on-surface dark:text-slate-300 block mb-1">Doctor Name</label>
+<input class="w-full bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-lg p-2 text-xs text-on-surface dark:text-white focus:outline-none" id="edit-doc-name" type="text" value="Dr. Zohra Qureshi"/>
+</div>
+<div>
+<label class="text-xs font-semibold text-on-surface dark:text-slate-300 block mb-1">Department</label>
+<input class="w-full bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-lg p-2 text-xs text-on-surface dark:text-white focus:outline-none" id="edit-doc-dept" type="text" value="Dermatology"/>
+</div>
+<div>
+<label class="text-xs font-semibold text-on-surface dark:text-slate-300 block mb-1">Consultation Fee (PKR)</label>
+<input class="w-full bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-lg p-2 text-xs text-on-surface dark:text-white focus:outline-none" id="edit-doc-fee" type="text" value="PKR 1,500"/>
+</div>
+<div>
+<label class="text-xs font-semibold text-on-surface dark:text-slate-300 block mb-1">Room &amp; Slot Duration</label>
+<input class="w-full bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-lg p-2 text-xs text-on-surface dark:text-white focus:outline-none" id="edit-doc-room" type="text" value="Room 106 • 15 mins"/>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container dark:bg-[#1f3344] text-xs font-semibold text-on-surface dark:text-slate-300" onclick="cancelDoctorForm()">Cancel</button>
+<button class="px-5 py-2 rounded-lg bg-primary-container text-white text-xs font-bold hover:bg-primary" onclick="saveDoctorForm()">Save Changes</button>
+</div>
+</div>
+<!-- Doctor Roster Table with Live Open/Closed Toggles -->
+<div class="bg-surface-container-lowest dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl overflow-hidden">
+<div class="p-4 bg-surface-container-low dark:bg-[#162634] flex items-center justify-between border-b border-surface-container dark:border-[#294052]">
+<span class="text-sm font-bold text-on-surface dark:text-white">Active Specialist Roster</span>
+<span class="text-xs text-on-surface-variant dark:text-slate-400">Immediate Real-time Synchronization</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="bg-surface-container-high/40 dark:bg-[#162634] text-on-surface-variant dark:text-slate-400 font-semibold uppercase tracking-wider">
+<th class="py-3 px-4">Doctor</th>
+<th class="py-3 px-4">Specialty</th>
+<th class="py-3 px-4">Fee (PKR)</th>
+<th class="py-3 px-4">Duration</th>
+<th class="py-3 px-4">Walk-In Intake</th>
+<th class="py-3 px-4">Controls</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container dark:divide-[#294052] text-on-surface dark:text-slate-200" id="setup-roster-tbody">
+<!-- Row 1: Dr Amina -->
+<tr>
+<td class="py-3 px-4 font-bold">Dr. Amina Rahman</td>
+<td class="py-3 px-4">General Medicine</td>
+<td class="py-3 px-4 font-mono font-semibold">PKR 1,200</td>
+<td class="py-3 px-4">15 mins</td>
+<td class="py-3 px-4">
+<button class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] flex items-center gap-1.5" onclick="toggleSetupQueue(this, 'Dr. Amina Rahman')">
+<span class="w-2 h-2 rounded-full bg-primary-container dark:bg-emerald-400"></span> OPEN
+                      </button>
+</td>
+<td class="py-3 px-4">
+<button class="text-primary dark:text-[#93e1cf] font-bold hover:underline" onclick="editDoctorRow('Dr. Amina Rahman', 'General Medicine', 'PKR 1,200', 'Room 204 • 15 mins')">Edit</button>
+</td>
+</tr>
+<!-- Row 2: Dr Hamza -->
+<tr>
+<td class="py-3 px-4 font-bold">Dr. Hamza Noor</td>
+<td class="py-3 px-4">Paediatrics</td>
+<td class="py-3 px-4 font-mono font-bold text-primary dark:text-[#93e1cf]">FREE (0 PKR)</td>
+<td class="py-3 px-4">20 mins</td>
+<td class="py-3 px-4">
+<button class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] flex items-center gap-1.5" onclick="toggleSetupQueue(this, 'Dr. Hamza Noor')">
+<span class="w-2 h-2 rounded-full bg-primary-container dark:bg-emerald-400"></span> OPEN
+                      </button>
+</td>
+<td class="py-3 px-4">
+<button class="text-primary dark:text-[#93e1cf] font-bold hover:underline" onclick="editDoctorRow('Dr. Hamza Noor', 'Paediatrics', 'FREE', 'Room 210 • 20 mins')">Edit</button>
+</td>
+</tr>
+<!-- Row 3: Dr Sara -->
+<tr>
+<td class="py-3 px-4 font-bold">Dr. Sara Aziz</td>
+<td class="py-3 px-4">Cardiology</td>
+<td class="py-3 px-4 font-mono font-semibold">PKR 1,800</td>
+<td class="py-3 px-4">30 mins</td>
+<td class="py-3 px-4">
+<button class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-surface-container-high dark:bg-[#1f3344] text-on-surface-variant dark:text-slate-400 flex items-center gap-1.5" onclick="toggleSetupQueue(this, 'Dr. Sara Aziz')">
+<span class="w-2 h-2 rounded-full bg-outline"></span> CLOSED
+                      </button>
+</td>
+<td class="py-3 px-4">
+<button class="text-primary dark:text-[#93e1cf] font-bold hover:underline" onclick="editDoctorRow('Dr. Sara Aziz', 'Cardiology', 'PKR 1,800', 'Lab 101 • 30 mins')">Edit</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- VIEW 8: STYLE GUIDE                                       -->
+<!-- ========================================================= -->
+<div class="view-panel hidden flex flex-col gap-6" id="view-styleguide">
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm">
+<h2 class="text-xl sm:text-2xl font-bold text-on-surface dark:text-white mb-2">QueueLess Design System Specification</h2>
+<p class="text-xs sm:text-sm text-on-surface-variant dark:text-slate-300 mb-6">
+            Clinical tokens, bi-directional font hierarchy, accessibility contrast boundaries, and serene hospital interaction standards.
+          </p>
+<h3 class="text-sm font-bold text-on-surface dark:text-white uppercase tracking-wider mb-3">Color Swatches</h3>
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+<div class="rounded-xl overflow-hidden border border-surface-container dark:border-[#294052]">
+<div class="h-16 bg-primary-container"></div>
+<div class="p-2 text-xs bg-surface-container-lowest dark:bg-[#162634]">
+<span class="font-bold text-on-surface dark:text-white block">#066658</span>
+<span class="text-slate-400 text-[10px]">Primary Container</span>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden border border-surface-container dark:border-[#294052]">
+<div class="h-16 bg-primary"></div>
+<div class="p-2 text-xs bg-surface-container-lowest dark:bg-[#162634]">
+<span class="font-bold text-on-surface dark:text-white block">#004C41</span>
+<span class="text-slate-400 text-[10px]">Deep Clinical Teal</span>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden border border-surface-container dark:border-[#294052]">
+<div class="h-16 bg-[#0c1a24]"></div>
+<div class="p-2 text-xs bg-surface-container-lowest dark:bg-[#162634]">
+<span class="font-bold text-on-surface dark:text-white block">#0C1A24</span>
+<span class="text-slate-400 text-[10px]">Dark Slate Base</span>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden border border-surface-container dark:border-[#294052]">
+<div class="h-16 bg-tertiary-fixed"></div>
+<div class="p-2 text-xs bg-surface-container-lowest dark:bg-[#162634]">
+<span class="font-bold text-on-surface dark:text-white block">#CFE8DF</span>
+<span class="text-slate-400 text-[10px]">Success Green</span>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden border border-surface-container dark:border-[#294052]">
+<div class="h-16 bg-error"></div>
+<div class="p-2 text-xs bg-surface-container-lowest dark:bg-[#162634]">
+<span class="font-bold text-on-surface dark:text-white block">#BA1A1A</span>
+<span class="text-slate-400 text-[10px]">Alert Red</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- ========================================================= -->
+<!-- SHARED MODAL 1: PAYMENT GATEWAY SIMULATOR                 -->
+<!-- ========================================================= -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4" id="payment-modal">
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+<div class="flex items-center justify-between mb-4 pb-3 border-b border-surface-container dark:border-[#294052]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[24px]">account_balance_wallet</span>
+<h3 class="text-base font-bold text-on-surface dark:text-white">QueueLess PayGateway (PKR)</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-low dark:bg-[#0c1a24] flex items-center justify-center text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white" onclick="closePaymentModal()">
+        ✕
+      </button>
+</div>
+<div class="bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-xl p-4 mb-4">
+<div class="flex justify-between items-center text-xs mb-1.5">
+<span class="text-on-surface-variant dark:text-slate-400">Target Specialist:</span>
+<span class="font-bold text-on-surface dark:text-white" id="pay-modal-doctor">Dr. Amina Rahman</span>
+</div>
+<div class="flex justify-between items-center text-xs mb-1.5">
+<span class="text-on-surface-variant dark:text-slate-400">Consultation Fee:</span>
+<span class="font-bold text-primary dark:text-[#93e1cf] text-sm" id="pay-modal-fee">PKR 1,200</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface-variant dark:text-slate-400">Hold Window Remaining:</span>
+<span class="font-mono text-error font-bold" id="pay-modal-hold-timer">04:55</span>
+</div>
+</div>
+<!-- Provider Selection & Reference Input -->
+<div class="mb-5">
+<label class="text-xs font-bold text-on-surface dark:text-slate-200 block mb-2">Select Provider &amp; Reference:</label>
+<div class="grid grid-cols-2 gap-2 mb-2">
+<button class="py-2 px-3 rounded-lg text-xs font-bold bg-primary-container text-white" id="pay-prov-jazz" onclick="selectPayProvider('JazzCash')">JazzCash</button>
+<button class="py-2 px-3 rounded-lg text-xs font-bold bg-surface-container-low dark:bg-[#0c1a24] text-on-surface dark:text-slate-300 border border-surface-container dark:border-[#294052]" id="pay-prov-easy" onclick="selectPayProvider('EasyPaisa')">EasyPaisa</button>
+</div>
+<input class="w-full bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-lg p-2.5 font-mono text-xs text-on-surface dark:text-white focus:outline-none mb-3" id="pay-ref-input" type="text" value="REF-QL8821"/>
+<!-- Test Outcome Buttons -->
+<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1.5 uppercase tracking-wider">Simulate Edge Case Callback:</span>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+<button class="py-1.5 px-2 rounded text-xs font-bold bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] hover:opacity-90" onclick="testPaymentOutcome('success')">1. Success</button>
+<button class="py-1.5 px-2 rounded text-xs font-bold bg-surface-container-high dark:bg-[#1f3344] text-on-surface dark:text-slate-200 hover:opacity-90" onclick="testPaymentOutcome('pending')">2. Pending</button>
+<button class="py-1.5 px-2 rounded text-xs font-bold bg-error-container text-error hover:opacity-90" onclick="testPaymentOutcome('failure')">3. Failure</button>
+<button class="py-1.5 px-2 rounded text-xs font-bold bg-surface-container-high dark:bg-[#1f3344] text-on-surface dark:text-slate-200 hover:opacity-90" onclick="testPaymentOutcome('wrong_ref')">4. Wrong Ref</button>
+<button class="py-1.5 px-2 rounded text-xs font-bold bg-surface-container-high dark:bg-[#1f3344] text-on-surface dark:text-slate-200 hover:opacity-90" onclick="testPaymentOutcome('expired')">5. Expired</button>
+<button class="py-1.5 px-2 rounded text-xs font-bold bg-surface-container-high dark:bg-[#1f3344] text-on-surface dark:text-slate-200 hover:opacity-90" onclick="testPaymentOutcome('duplicate')">6. Duplicate</button>
+</div>
+</div>
+<!-- Feedback Message Banner -->
+<div class="hidden p-3 rounded-xl mb-4 text-xs font-medium leading-relaxed" id="payment-feedback-banner"></div>
+<div class="flex items-center justify-end gap-2">
+<button class="px-4 py-2 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] text-xs font-bold text-on-surface dark:text-slate-300" onclick="closePaymentModal()">Dismiss</button>
+<button class="px-5 py-2 rounded-xl bg-primary-container text-white text-xs font-bold hover:bg-primary" onclick="testPaymentOutcome('success')">Confirm &amp; Proceed</button>
+</div>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- SHARED MODAL 2: HELP & FAQ PANEL (Bilingual & Responsive)  -->
+<!-- ========================================================= -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4" id="help-modal">
+<div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl max-w-xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+<div class="flex items-center justify-between mb-4 pb-3 border-b border-surface-container dark:border-[#294052]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[24px]">live_help</span>
+<h3 class="text-base font-bold text-on-surface dark:text-white" data-i18n="faq_title">QueueLess Help &amp; FAQs</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-low dark:bg-[#0c1a24] flex items-center justify-center text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white" onclick="closeHelpModal()">
+        ✕
+      </button>
+</div>
+<!-- 4 Preset Questions Accordion -->
+<div class="space-y-3 mb-6" id="faq-accordion">
+<!-- Q1 -->
+<div class="border border-surface-container dark:border-[#294052] rounded-xl p-3 bg-surface-container-low dark:bg-[#0c1a24]">
+<button class="w-full flex items-center justify-between text-left text-xs font-bold text-on-surface dark:text-white" onclick="toggleFaq(1)">
+<span data-i18n="faq_q1">1. How do I book an appointment?</span>
+<span class="material-symbols-outlined text-[18px]" id="faq-icon-1">expand_more</span>
+</button>
+<div class="mt-2 text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed border-t border-surface-container dark:border-[#294052] pt-2" id="faq-ans-1">
+<p data-i18n="faq_a1">You can select an available doctor, date, and morning/afternoon slot. Fee-paying specialists require verification via JazzCash or EasyPaisa. Free clinics confirm immediately without requiring payment.</p>
+<button class="mt-2 px-3 py-1 rounded bg-primary-container text-white text-[11px] font-bold" data-i18n="btn_find_doc" onclick="closeHelpModal(); navigateView('book');">Find a doctor →</button>
+</div>
+</div>
+<!-- Q2 -->
+<div class="border border-surface-container dark:border-[#294052] rounded-xl p-3 bg-surface-container-low dark:bg-[#0c1a24]">
+<button class="w-full flex items-center justify-between text-left text-xs font-bold text-on-surface dark:text-white" onclick="toggleFaq(2)">
+<span data-i18n="faq_q2">2. How do I join today's walk-in queue?</span>
+<span class="material-symbols-outlined text-[18px]" id="faq-icon-2">expand_more</span>
+</button>
+<div class="hidden mt-2 text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed border-t border-surface-container dark:border-[#294052] pt-2" id="faq-ans-2">
+<p data-i18n="faq_a2">Navigate to the Walk-in Queue dispenser. Select the doctor accepting live patients. Instant paperless tokens are issued with real-time countdown telemetry.</p>
+<button class="mt-2 px-3 py-1 rounded bg-primary-container text-white text-[11px] font-bold" data-i18n="btn_view_queues" onclick="closeHelpModal(); navigateView('walkin');">View walk-in queues →</button>
+</div>
+</div>
+<!-- Q3 -->
+<div class="border border-surface-container dark:border-[#294052] rounded-xl p-3 bg-surface-container-low dark:bg-[#0c1a24]">
+<button class="w-full flex items-center justify-between text-left text-xs font-bold text-on-surface dark:text-white" onclick="toggleFaq(3)">
+<span data-i18n="faq_q3">3. Where is my active token and wait time?</span>
+<span class="material-symbols-outlined text-[18px]" id="faq-icon-3">expand_more</span>
+</button>
+<div class="hidden mt-2 text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed border-t border-surface-container dark:border-[#294052] pt-2" id="faq-ans-3">
+<p data-i18n="faq_a3">All your live hospital passes are tracked inside My Activity under the 'Live Walk-in Token' tab with real-time 5-stage telemetry.</p>
+<button class="mt-2 px-3 py-1 rounded bg-primary-container text-white text-[11px] font-bold" data-i18n="btn_view_token" onclick="closeHelpModal(); navigateView('activity'); switchActivityTab('walkin');">View my token →</button>
+</div>
+</div>
+<!-- Q4 -->
+<div class="border border-surface-container dark:border-[#294052] rounded-xl p-3 bg-surface-container-low dark:bg-[#0c1a24]">
+<button class="w-full flex items-center justify-between text-left text-xs font-bold text-on-surface dark:text-white" onclick="toggleFaq(4)">
+<span data-i18n="faq_q4">4. What does Payment Pending mean?</span>
+<span class="material-symbols-outlined text-[18px]" id="faq-icon-4">expand_more</span>
+</button>
+<div class="hidden mt-2 text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed border-t border-surface-container dark:border-[#294052] pt-2" id="faq-ans-4">
+<p data-i18n="faq_a4">It means the payment reference was received but the 1LINK or Mobile Clearing switch hasn't posted confirmation yet. The station operator desk can force verify it or it will auto-verify once confirmed.</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end">
+<button class="px-5 py-2 rounded-xl bg-primary-container text-white text-xs font-bold" onclick="closeHelpModal()">Done</button>
+</div>
+</div>
+</div>
+<!-- FLOATING HELP BUTTON (Bottom-Right) -->
+<button class="fixed bottom-6 ltr:right-6 rtl:left-6 z-40 px-4 py-2.5 rounded-full bg-primary-container text-white font-bold text-xs sm:text-sm shadow-xl flex items-center gap-2 hover:bg-primary transition-all" onclick="openHelpModal()">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span id="floating-help-text">Help / مدد</span>
+</button>
+<!-- TOAST ALERT NOTIFICATION -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#173342] text-white px-5 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="portal-toast">
+<span class="material-symbols-outlined text-[18px] text-[#a3f1df]">info</span>
+<span id="toast-message">Notification triggered</span>
+</div>
+<!-- ========================================================= -->
+<!-- JAVASCRIPT LOGIC CONTROLLER                               -->
+<!-- ========================================================= -->
+<script src="js/script.js"></script>
+</body></html>
