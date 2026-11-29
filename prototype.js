@@ -103,6 +103,12 @@
       activeTab.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
     }
 
+    if (viewId !== 'book' && timerInterval !== null) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    if (viewId === 'login') window.scrollTo(0, 0);
+
     if (viewId === 'book') {
       startHoldCountdown();
     }
@@ -428,7 +434,10 @@
   navigateView('login');
 
 function resetDemo() {
-  location.reload();
+  closePaymentModal();
+  closeReservationModal();
+  switchRole('aaliyah');
+  navigateView('login');
 }
 
 const chatDialog = document.getElementById('queue-chat');
