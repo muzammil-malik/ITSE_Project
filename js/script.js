@@ -19,7 +19,7 @@
     health_matrix: { en: "Health Matrix", ur: "ہیلتھ میٹرکس" },
     role_patient: { en: "Patient", ur: "مریض" },
     role_admin: { en: "Admin", ur: "انتظامیہ" },
-    nav_1: { en: "1. Demo Login", ur: "1. لاگ اِن" },
+    nav_1: { en: "1. Login", ur: "1. لاگ اِن" },
     nav_2: { en: "2. Patient Dashboard", ur: "2. ڈیش بورڈ" },
     nav_3: { en: "3. Book Appointment", ur: "3. اپائنٹمنٹ بکنگ" },
     nav_4: { en: "4. Walk-in Queue", ur: "4. واک اِن ٹوکن" },
@@ -29,13 +29,13 @@
     nav_style: { en: "Style Guide", ur: "ڈیزائن گائیڈ" },
     btn_signout: { en: "Sign Out / Exit", ur: "لاگ آؤٹ" },
     btn_exit: { en: "Exit", ur: "باہر نکلیں" },
-    ops_status: { en: "Clinic Ops Online", ur: "کلینک لائیو آن لائن" },
-    ops_location: { en: "St. Jude Medical • Floor 2 OPD", ur: "سینٹ جوڈ ہسپتال • منزل 2" },
-    demo_mode_label: { en: "Demo Mode:", ur: "ڈیمو موڈ:" },
+    ops_status: { en: "SHAFA CLINIC", ur: "شفا کلینک" },
+    ops_location: { en: "SHAFA CLINIC - Floor 2 OPD", ur: "شفا کلینک • منزل 2 او پی ڈی" },
+    demo_mode_label: { en: "", ur: "" },
     matrix_title: { en: "QueueLess Master Matrix", ur: "کیولیس ماسٹر میٹرکس" },
     active_persona_lbl: { en: "Active Persona:", ur: "موجودہ صارف:" },
     viewport_lbl: { en: "Viewport Mode:", ur: "ویو پورٹ:" },
-    tab_1: { en: "1. Demo Login", ur: "1. لاگ اِن" },
+    tab_1: { en: "1. Login", ur: "1. لاگ اِن" },
     tab_2: { en: "2. Patient Dashboard", ur: "2. ڈیش بورڈ" },
     tab_3: { en: "3. Book Appointment", ur: "3. اپائنٹمنٹ بکنگ" },
     tab_4: { en: "4. Walk-in Queue", ur: "4. واک اِن قطار" },
@@ -43,10 +43,10 @@
     tab_6: { en: "6. Admin Queue", ur: "6. ایڈمن قطار" },
     tab_7: { en: "7. Hospital Setup", ur: "7. ہسپتال سیٹ اپ" },
     tab_style: { en: "Style Guide", ur: "اسٹائل گائیڈ" },
-    login_badge: { en: "Pre-Seeded Sandbox Environment", ur: "ڈیمو سینڈ باکس ماحول" },
+    login_badge: { en: "Clinic Portal", ur: "کلینک پورٹل" },
     login_hero_title: { en: "Welcome to QueueLess Pakistan", ur: "کیولیس پاکستان میں خوش آمدید" },
-    login_hero_desc: { en: "Experience our patient-first hospital triage and queue routing engine. Select a persona below to simulate instantaneous biometric check-in, real-time wait telemetry, and operator desk management.", ur: "ہمارے جدید ہسپتال ٹریج اور ٹوکن سسٹم کا تجربہ کریں۔ بائیو میٹرک تصدیق اور لائیو قطار مانیٹرنگ کے لیے نیچے سے مطلوبہ صارف منتخب کریں۔" },
-    sim_goal: { en: "Simulated Goal:", ur: "ڈیمو ہدف:" },
+    login_hero_desc: { en: "Access the patient-first hospital triage and queue routing portal. Select an account below to continue.", ur: "مریضوں کے لیے ہسپتال ٹریج اور قطار کے نظام میں خوش آمدید۔ جاری رکھنے کے لیے نیچے اپنا اکاؤنٹ منتخب کریں۔" },
+    sim_goal: { en: "Account Overview:", ur: "اکاؤنٹ کی تفصیل:" },
     p1_status: { en: "New Patient", ur: "نیا مریض" },
     p1_goal: { en: "Book morning slot with Dr. Amina Rahman (General OPD, PKR 1,200) or review Cardiology.", ur: "ڈاکٹر آمنہ رحمان کے ساتھ صبح کی سلاٹ بک کریں یا کارڈیالوجی کلینک چیک کریں۔" },
     btn_cont_aaliyah: { en: "Continue as Aaliyah", ur: "عالیہ خان کے طور پر لاگ اِن" },
@@ -179,7 +179,7 @@
   // Clean Sign Out
   function signOutClean() {
     navigateView('login');
-    showToast('Signed out successfully. Returned to Demo Login.');
+    showToast('Signed out successfully. Returned to Login.');
   }
 
   // Navigation Controller
@@ -266,7 +266,7 @@
       }
       sAdmin.className = "flex-1 py-1.5 text-center text-xs font-semibold rounded bg-surface-container-lowest dark:bg-[#162634] text-primary dark:text-[#93e1cf] shadow-sm";
       sPatient.className = "flex-1 py-1.5 text-center text-xs font-semibold rounded text-on-surface-variant dark:text-slate-400";
-      headerPersona.innerText = 'Dr. Eleanor Vance (Triage Lead)';
+      headerPersona.innerText = 'Dr. Ayesha Malik (Triage Lead)';
     }
   }
 
@@ -284,7 +284,7 @@
     } else if (persona === 'admin') {
       switchRole('admin');
       navigateView('admin-queue');
-      showToast('Logged in as Dr. Eleanor Vance (Admin Queue)');
+      showToast('Logged in as Dr. Ayesha Malik (Admin Queue)');
     } else {
       navigateView('login');
     }
@@ -349,12 +349,12 @@
       bookingDoctor.name = 'Dr. Amina Rahman';
       bookingDoctor.fee = 'PKR 1,200';
       bookingDoctor.dept = 'general';
-      btnText.innerText = 'Proceed to Payment Simulator';
+      btnText.innerText = 'Proceed to Payment';
     } else {
       bookingDoctor.name = 'Dr. Sara Aziz';
       bookingDoctor.fee = 'PKR 1,800';
       bookingDoctor.dept = 'cardiology';
-      btnText.innerText = 'Proceed to Payment Simulator';
+      btnText.innerText = 'Proceed to Payment';
     }
     document.getElementById('booking-summary-text').innerText = `${bookingDoctor.name} • ${bookingDoctor.slot} ${bookingDoctor.date} • ${bookingDoctor.fee}`;
   }
@@ -390,7 +390,7 @@
       switchActivityTab('appointment');
       showToast('Free Appointment Confirmed! Logged in My Activity.');
     } else {
-      // Paid clinic opens simulator
+      // Paid clinic opens payment flow
       openPaymentModal(bookingDoctor.name, bookingDoctor.fee);
     }
   }
@@ -440,7 +440,7 @@
     openPaymentModal('Dr. Amina Rahman', 'PKR 1,200');
   }
 
-  // Payment Modal & Simulator
+  // Payment Modal & Outcomes
   function openPaymentModal(doc, fee) {
     document.getElementById('pay-modal-doctor').innerText = doc;
     document.getElementById('pay-modal-fee').innerText = fee;
@@ -595,7 +595,7 @@
     if (adminCurrentTokenNumber === 2) {
       nameEl.innerText = 'Zubair Tariq';
     } else if (adminCurrentTokenNumber === 3) {
-      nameEl.innerText = 'Bilal Ahmed (Simulated)';
+      nameEl.innerText = 'Bilal Ahmed';
       advanceBilalQueue();
     } else {
       nameEl.innerText = 'Fatima Zahra';
