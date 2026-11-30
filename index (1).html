@@ -101,7 +101,7 @@ tailwind.config = {
 <nav class="flex flex-col gap-1 px-3 py-2" id="sidebar-nav">
 <a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-primary-container text-white" data-path="login" href="javascript:void(0)" onclick="navigateView('login')">
 <span class="material-symbols-outlined text-[20px]">verified_user</span>
-<span data-i18n="nav_1">1. Demo Login</span>
+<span data-i18n="nav_1">1. Login</span>
 </a>
 <a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] hover:text-on-surface transition-colors" data-path="dashboard" href="javascript:void(0)" onclick="navigateView('dashboard')">
 <span class="material-symbols-outlined text-[20px]">space_dashboard</span>
@@ -141,9 +141,9 @@ tailwind.config = {
 <div class="p-3 m-3 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] flex flex-col gap-1">
 <div class="flex items-center gap-2">
 <span class="w-2.5 h-2.5 rounded-full bg-primary-container dark:bg-emerald-400 animate-pulse"></span>
-<span class="text-xs font-bold text-primary dark:text-[#93e1cf]" data-i18n="ops_status">Clinic Ops Online</span>
+<span class="text-xs font-bold text-primary dark:text-[#93e1cf]" data-i18n="ops_status">SHAFA CLINIC</span>
 </div>
-<span class="text-[11px] text-on-surface-variant dark:text-slate-400" data-i18n="ops_location">St. Jude Medical • Floor 2 OPD</span>
+<span class="text-[11px] text-on-surface-variant dark:text-slate-400" data-i18n="ops_location">SHAFA CLINIC - Floor 2 OPD</span>
 </div>
 </aside>
 <!-- MAIN APP WRAPPER -->
@@ -153,9 +153,9 @@ tailwind.config = {
 <!-- Left Header Info -->
 <div class="flex items-center gap-3">
 <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052]">
-<span class="text-xs text-on-surface-variant dark:text-slate-400" data-i18n="demo_mode_label">Demo Mode:</span>
+
 <button class="text-xs font-semibold text-primary dark:text-[#93e1cf] hover:underline flex items-center gap-0.5" id="header-persona-name" onclick="navigateView('login')" type="button">
-          Dr. Eleanor Vance (Triage Lead)
+          Dr. Ayesha Malik (Triage Lead)
         </button>
 </div>
 <div class="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] text-xs font-semibold">
@@ -230,7 +230,7 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[20px]">help_outline</span>
 </button>
 <!-- Exit / Sign Out Button -->
-<button class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low dark:bg-[#0c1a24] text-error hover:bg-error-container dark:hover:bg-red-950/40 text-xs font-bold border border-surface-container dark:border-[#294052] transition-colors" onclick="signOutClean()" title="Sign Out &amp; Return to Demo Login">
+<button class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low dark:bg-[#0c1a24] text-error hover:bg-error-container dark:hover:bg-red-950/40 text-xs font-bold border border-surface-container dark:border-[#294052] transition-colors" onclick="signOutClean()" title="Sign Out &amp; Return to Login">
 <span class="material-symbols-outlined text-[16px]">logout</span>
 <span data-i18n="btn_exit">Exit</span>
 </button>
@@ -244,7 +244,7 @@ tailwind.config = {
 <div class="flex items-center gap-2">
 <span class="w-2.5 h-2.5 rounded-full bg-primary-container dark:bg-emerald-400 animate-pulse"></span>
 <span class="font-bold text-base text-primary dark:text-[#a3f1df] tracking-tight leading-none" data-i18n="matrix_title">QueueLess Master Matrix</span>
-<span class="text-xs px-2 py-0.5 rounded-full bg-surface-container dark:bg-[#1f3344] text-secondary dark:text-slate-300 font-semibold">v3.4 Clinic Engine</span>
+
 </div>
 <div class="h-5 w-px bg-surface-container dark:bg-[#294052] hidden md:block"></div>
 <!-- Quick Persona Switcher Buttons -->
@@ -277,7 +277,7 @@ tailwind.config = {
 <!-- Main 7 View Horizontal Navigation Tabs -->
 <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar border-b border-surface-container dark:border-[#294052]">
 <button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-primary-container text-white shadow-sm flex items-center gap-1.5" id="nav-login" onclick="navigateView('login')">
-<span class="material-symbols-outlined text-[18px]">verified_user</span> <span data-i18n="tab_1">1. Demo Login</span>
+<span class="material-symbols-outlined text-[18px]">verified_user</span> <span data-i18n="tab_1">1. Login</span>
 </button>
 <button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-surface-container-lowest dark:bg-[#162634] text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] flex items-center gap-1.5" id="nav-dashboard" onclick="navigateView('dashboard')">
 <span class="material-symbols-outlined text-[18px]">dashboard</span> <span data-i18n="tab_2">2. Patient Dashboard</span>
@@ -304,19 +304,19 @@ tailwind.config = {
 <!-- VIEWPORT FRAME CONTAINER -->
 <div class="w-full transition-all duration-300 mx-auto" id="viewport-container">
 <!-- ========================================================= -->
-<!-- VIEW 1: DEMO LOGIN & PERSONA SELECTION                    -->
+<!-- VIEW 1: LOGIN & PERSONA SELECTION                         -->
 <!-- ========================================================= -->
 <div class="view-panel flex flex-col gap-6" id="view-login">
 <div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
 <div class="absolute -right-8 -top-8 w-56 h-56 rounded-full bg-primary-fixed dark:bg-[#066658] opacity-30 dark:opacity-20 blur-3xl pointer-events-none"></div>
 <div class="relative z-10 max-w-3xl">
-<span class="text-xs uppercase tracking-wider text-primary dark:text-[#a3f1df] font-bold px-3 py-1 rounded-full bg-tertiary-fixed dark:bg-[#103831] inline-block mb-3" data-i18n="login_badge">Pre-Seeded Sandbox Environment</span>
+<span class="text-xs uppercase tracking-wider text-primary dark:text-[#a3f1df] font-bold px-3 py-1 rounded-full bg-tertiary-fixed dark:bg-[#103831] inline-block mb-3" data-i18n="login_badge">Clinic Portal</span>
 <h1 class="text-2xl sm:text-3xl font-extrabold text-on-surface dark:text-white tracking-tight mb-2" data-i18n="login_hero_title">Welcome to QueueLess Pakistan</h1>
 <p class="text-sm sm:text-base text-on-surface-variant dark:text-slate-300 leading-relaxed mb-6" data-i18n="login_hero_desc">
-              Experience our patient-first hospital triage and queue routing engine. Select a persona below to simulate instantaneous biometric check-in, real-time wait telemetry, and operator desk management.
+              Access the patient-first hospital triage and queue routing portal. Select an account below to continue.
             </p>
 <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-on-surface-variant dark:text-slate-300 font-medium">
-<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[18px]">verified</span> St. Jude Lahore Campus</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[18px]">verified</span> SHAFA CLINIC</span>
 <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[18px]">currency_exchange</span> PKR Currencies</span>
 <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[18px]">sync</span> 1-Click Zero State</span>
 </div>
@@ -334,7 +334,7 @@ tailwind.config = {
 <h3 class="text-lg font-bold text-on-surface dark:text-white">Aaliyah Khan</h3>
 <p class="text-xs text-on-surface-variant dark:text-slate-400 mb-4">CNIC: 42101-9872110-2 • +92 300 8172901</p>
 <div class="bg-surface-container-low dark:bg-[#0c1a24] rounded-xl p-3 mb-6 border border-surface-container dark:border-[#294052]">
-<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1 uppercase tracking-wider" data-i18n="sim_goal">Simulated Goal:</span>
+<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1 uppercase tracking-wider" data-i18n="sim_goal">Account Overview:</span>
 <p class="text-xs text-on-surface dark:text-slate-200" data-i18n="p1_goal">Book morning slot with Dr. Amina Rahman (General OPD, PKR 1,200) or review Cardiology.</p>
 </div>
 </div>
@@ -353,7 +353,7 @@ tailwind.config = {
 <h3 class="text-lg font-bold text-on-surface dark:text-white">Bilal Ahmed</h3>
 <p class="text-xs text-on-surface-variant dark:text-slate-400 mb-4">CNIC: 35202-4412093-7 • Token #03</p>
 <div class="bg-surface-container-low dark:bg-[#0c1a24] rounded-xl p-3 mb-6 border border-surface-container dark:border-[#294052]">
-<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1 uppercase tracking-wider" data-i18n="sim_goal">Simulated Goal:</span>
+<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1 uppercase tracking-wider" data-i18n="sim_goal">Account Overview:</span>
 <p class="text-xs text-on-surface dark:text-slate-200" data-i18n="p2_goal">Has active Walk-In Token #03 for Dr. Hamza Noor (Free Paediatrics). 2 patients ahead.</p>
 </div>
 </div>
@@ -366,13 +366,13 @@ tailwind.config = {
 <div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl p-6 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-primary transition-all group">
 <div>
 <div class="flex items-center justify-between mb-4">
-<span class="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center font-bold text-lg">EV</span>
+<span class="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center font-bold text-lg">AM</span>
 <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-fixed dark:bg-[#066658] text-on-primary-fixed-variant dark:text-[#a3f1df]" data-i18n="p3_status">Chief Triage Lead</span>
 </div>
-<h3 class="text-lg font-bold text-on-surface dark:text-white">Dr. Eleanor Vance</h3>
+<h3 class="text-lg font-bold text-on-surface dark:text-white">Dr. Ayesha Malik</h3>
 <p class="text-xs text-on-surface-variant dark:text-slate-400 mb-4">Station 04 • Clinical Ops Manager</p>
 <div class="bg-surface-container-low dark:bg-[#0c1a24] rounded-xl p-3 mb-6 border border-surface-container dark:border-[#294052]">
-<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1 uppercase tracking-wider" data-i18n="sim_goal">Simulated Goal:</span>
+<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1 uppercase tracking-wider" data-i18n="sim_goal">Account Overview:</span>
 <p class="text-xs text-on-surface dark:text-slate-200" data-i18n="p3_goal">Call Next, Skip/Complete tokens, manage department capacity, toggle live queues.</p>
 </div>
 </div>
@@ -398,7 +398,7 @@ tailwind.config = {
 <h2 class="text-xl font-bold text-on-surface dark:text-white" id="dash-greeting">Welcome, Aaliyah Khan</h2>
 <span class="px-2 py-0.5 rounded-full bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] text-xs font-semibold" data-i18n="self_checkin">Self Check-in</span>
 </div>
-<p class="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5" id="dash-sub">St. Jude Lahore Central • MRN: #SJ-90412 • Priority Standard</p>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5" id="dash-sub">SHAFA CLINIC • MRN: #SJ-90412 • Priority Standard</p>
 </div>
 </div>
 <div class="flex items-center gap-2">
@@ -668,7 +668,7 @@ tailwind.config = {
 </div>
 <button class="px-6 py-2.5 rounded-xl bg-primary-container text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:bg-primary transition-all" id="btn-proceed-booking" onclick="handleBookingAction()">
 <span class="material-symbols-outlined text-[18px]">lock</span>
-<span id="booking-action-btn-text">Proceed to Payment Simulator</span>
+<span id="booking-action-btn-text">Proceed to Payment</span>
 </button>
 </div>
 </div>
@@ -688,7 +688,7 @@ tailwind.config = {
             </span>
 </div>
 <p class="text-xs sm:text-sm text-on-surface-variant dark:text-slate-300 mb-6 leading-relaxed">
-            For same-day acute clinic visits. Free clinics generate instantaneous paperless tokens; fee-paying clinics generate tokens strictly upon simulated wallet payment verification.
+            For same-day acute clinic visits. Free clinics generate instantaneous paperless tokens; fee-paying clinics generate tokens after wallet payment verification.
           </p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <!-- Free Clinic Card (Dr Hamza Noor) -->
@@ -856,11 +856,11 @@ tailwind.config = {
 </div>
 </div>
 </div>
-<!-- Queue Telemetry Advancement Simulation Bar -->
+<!-- Queue Telemetry Advancement Controls -->
 <div class="flex flex-wrap items-center justify-between p-4 rounded-xl bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] gap-3">
-<span class="text-xs text-on-surface dark:text-slate-300 font-medium">Test queue movement (advance from 2 ahead → 1 ahead → 0 ahead / Now Calling):</span>
+<span class="text-xs text-on-surface dark:text-slate-300 font-medium">Queue movement (advance from 2 ahead → 1 ahead → 0 ahead / Now Calling):</span>
 <button class="px-4 py-2 rounded-xl bg-primary-container text-white text-xs font-bold hover:bg-primary transition-all" onclick="advanceBilalQueue()">
-                Advance Live Queue Simulation
+                Advance Live Queue
               </button>
 </div>
 </div>
@@ -895,7 +895,7 @@ tailwind.config = {
 <div>
 <div class="flex items-center gap-2 mb-1">
 <span class="px-2 py-0.5 rounded-full bg-primary text-white text-[11px] font-bold">Triage Terminal 04</span>
-<span class="text-xs text-on-surface-variant dark:text-slate-400 font-medium">Station Lead: Dr. Eleanor Vance</span>
+<span class="text-xs text-on-surface-variant dark:text-slate-400 font-medium">Station Lead: Dr. Ayesha Malik</span>
 </div>
 <h2 class="text-xl sm:text-2xl font-bold text-on-surface dark:text-white" data-i18n="admin_title">Live Queue Control Console</h2>
 </div>
@@ -966,7 +966,7 @@ tailwind.config = {
 </tr>
 <tr class="bg-surface-container-low/50 dark:bg-[#162634]/50">
 <td class="py-3 px-3 font-mono font-bold text-primary dark:text-[#93e1cf]">#03</td>
-<td class="py-3 px-3 font-bold text-primary dark:text-[#93e1cf]">Bilal Ahmed (Simulated)</td>
+<td class="py-3 px-3 font-bold text-primary dark:text-[#93e1cf]">Bilal Ahmed</td>
 <td class="py-3 px-3">8 mins</td>
 <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf]">Walk-In</span></td>
 <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] font-bold">Confirmed</span></td>
@@ -1214,7 +1214,7 @@ tailwind.config = {
 </main>
 </div>
 <!-- ========================================================= -->
-<!-- SHARED MODAL 1: PAYMENT GATEWAY SIMULATOR                 -->
+<!-- SHARED MODAL 1: PAYMENT GATEWAY                           -->
 <!-- ========================================================= -->
 <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4" id="payment-modal">
 <div class="bg-surface-container-lowest dark:bg-[#162634] border border-surface-container dark:border-[#294052] rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
@@ -1249,8 +1249,8 @@ tailwind.config = {
 <button class="py-2 px-3 rounded-lg text-xs font-bold bg-surface-container-low dark:bg-[#0c1a24] text-on-surface dark:text-slate-300 border border-surface-container dark:border-[#294052]" id="pay-prov-easy" onclick="selectPayProvider('EasyPaisa')">EasyPaisa</button>
 </div>
 <input class="w-full bg-surface-container-low dark:bg-[#0c1a24] border border-surface-container dark:border-[#294052] rounded-lg p-2.5 font-mono text-xs text-on-surface dark:text-white focus:outline-none mb-3" id="pay-ref-input" type="text" value="REF-QL8821"/>
-<!-- Test Outcome Buttons -->
-<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1.5 uppercase tracking-wider">Simulate Edge Case Callback:</span>
+<!-- Payment Outcome Options -->
+<span class="text-[11px] font-bold text-on-surface-variant dark:text-slate-400 block mb-1.5 uppercase tracking-wider">Payment Outcome:</span>
 <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
 <button class="py-1.5 px-2 rounded text-xs font-bold bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] hover:opacity-90" onclick="testPaymentOutcome('success')">1. Success</button>
 <button class="py-1.5 px-2 rounded text-xs font-bold bg-surface-container-high dark:bg-[#1f3344] text-on-surface dark:text-slate-200 hover:opacity-90" onclick="testPaymentOutcome('pending')">2. Pending</button>
