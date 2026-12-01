@@ -101,7 +101,7 @@ tailwind.config = {
 <nav class="flex flex-col gap-1 px-3 py-2" id="sidebar-nav">
 <a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-primary-container text-white" data-path="login" href="javascript:void(0)" onclick="navigateView('login')">
 <span class="material-symbols-outlined text-[20px]">verified_user</span>
-<span data-i18n="nav_1">1. Login</span>
+<span data-i18n="nav_1">1. Demo Login</span>
 </a>
 <a class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] hover:text-on-surface transition-colors" data-path="dashboard" href="javascript:void(0)" onclick="navigateView('dashboard')">
 <span class="material-symbols-outlined text-[20px]">space_dashboard</span>
@@ -160,7 +160,7 @@ tailwind.config = {
 </div>
 <div class="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf] text-xs font-semibold">
 <span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
-<span id="header-live-queue-tag">Live Queue: 18 Waiting</span>
+<span id="header-live-queue-tag">Live Queue: 3 Waiting</span>
 </div>
 </div>
 <!-- Right Header Controls: Language + Dark Mode + Notification + Help + Exit -->
@@ -277,7 +277,7 @@ tailwind.config = {
 <!-- Main 7 View Horizontal Navigation Tabs -->
 <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar border-b border-surface-container dark:border-[#294052]">
 <button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-primary-container text-white shadow-sm flex items-center gap-1.5" id="nav-login" onclick="navigateView('login')">
-<span class="material-symbols-outlined text-[18px]">verified_user</span> <span data-i18n="tab_1">1. Login</span>
+<span class="material-symbols-outlined text-[18px]">verified_user</span> <span data-i18n="tab_1">1. Demo Login</span>
 </button>
 <button class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-surface-container-lowest dark:bg-[#162634] text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1f3344] flex items-center gap-1.5" id="nav-dashboard" onclick="navigateView('dashboard')">
 <span class="material-symbols-outlined text-[18px]">dashboard</span> <span data-i18n="tab_2">2. Patient Dashboard</span>
@@ -313,7 +313,7 @@ tailwind.config = {
 <span class="text-xs uppercase tracking-wider text-primary dark:text-[#a3f1df] font-bold px-3 py-1 rounded-full bg-tertiary-fixed dark:bg-[#103831] inline-block mb-3" data-i18n="login_badge">Clinic Portal</span>
 <h1 class="text-2xl sm:text-3xl font-extrabold text-on-surface dark:text-white tracking-tight mb-2" data-i18n="login_hero_title">Welcome to QueueLess Pakistan</h1>
 <p class="text-sm sm:text-base text-on-surface-variant dark:text-slate-300 leading-relaxed mb-6" data-i18n="login_hero_desc">
-              Access the patient-first hospital triage and queue routing portal. Select an account below to continue.
+              Access the patient-first hospital triage and queue routing portal. Choose a demo account below to sign in. No password is required for this demo.
             </p>
 <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-on-surface-variant dark:text-slate-300 font-medium">
 <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary dark:text-[#93e1cf] text-[18px]">verified</span> SHAFA CLINIC</span>
@@ -918,7 +918,7 @@ tailwind.config = {
 <span class="text-3xl sm:text-4xl font-black text-primary dark:text-[#a3f1df]" id="admin-current-token">Token #01</span>
 <span class="text-lg sm:text-xl font-bold text-on-surface dark:text-white" id="admin-current-name">Kashif Mehmood</span>
 </div>
-<p class="text-xs text-on-surface-variant dark:text-slate-400">Consultation running: <span class="font-mono font-bold text-primary dark:text-[#93e1cf]" id="admin-consult-clock">06:22 mins</span> • Room 210</p>
+<p class="text-xs text-on-surface-variant dark:text-slate-400">Consultation running: <span class="font-mono font-bold text-primary dark:text-[#93e1cf]" id="admin-consult-clock">In progress</span> • <span id="admin-room">Room 210</span></p>
 </div>
 <!-- Action Buttons: Call Next, Complete, Skip -->
 <div class="flex flex-wrap items-center gap-2">

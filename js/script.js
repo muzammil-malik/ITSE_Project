@@ -21,7 +21,7 @@
     health_matrix: { en: "Health Matrix", ur: "ہیلتھ میٹرکس" },
     role_patient: { en: "Patient", ur: "مریض" },
     role_admin: { en: "Admin", ur: "انتظامیہ" },
-    nav_1: { en: "1. Demo Access", ur: "1. ڈیمو رسائی" },
+    nav_1: { en: "1. Demo Login", ur: "1. ڈیمو لاگ اِن" },
     nav_2: { en: "2. Patient Dashboard", ur: "2. ڈیش بورڈ" },
     nav_3: { en: "3. Book Appointment", ur: "3. اپائنٹمنٹ بکنگ" },
     nav_4: { en: "4. Walk-in Queue", ur: "4. واک اِن ٹوکن" },
@@ -37,7 +37,7 @@
     matrix_title: { en: "QueueLess Master Matrix", ur: "کیولیس ماسٹر میٹرکس" },
     active_persona_lbl: { en: "Active Persona:", ur: "موجودہ صارف:" },
     viewport_lbl: { en: "Viewport Mode:", ur: "ویو پورٹ:" },
-    tab_1: { en: "1. Demo Access", ur: "1. ڈیمو رسائی" },
+    tab_1: { en: "1. Demo Login", ur: "1. ڈیمو لاگ اِن" },
     tab_2: { en: "2. Patient Dashboard", ur: "2. ڈیش بورڈ" },
     tab_3: { en: "3. Book Appointment", ur: "3. اپائنٹمنٹ بکنگ" },
     tab_4: { en: "4. Walk-in Queue", ur: "4. واک اِن قطار" },
@@ -47,7 +47,7 @@
     tab_style: { en: "Style Guide", ur: "اسٹائل گائیڈ" },
     login_badge: { en: "Clinic Portal", ur: "کلینک پورٹل" },
     login_hero_title: { en: "Welcome to QueueLess Pakistan", ur: "کیولیس پاکستان میں خوش آمدید" },
-    login_hero_desc: { en: "Access the patient-first hospital triage and queue routing portal. Select an account below to continue.", ur: "مریضوں کے لیے ہسپتال ٹریج اور قطار کے نظام میں خوش آمدید۔ جاری رکھنے کے لیے نیچے اپنا اکاؤنٹ منتخب کریں۔" },
+    login_hero_desc: { en: "Access the patient-first hospital triage and queue routing portal. Choose a demo account below to sign in. No password is required for this demo.", ur: "مریضوں کے لیے ہسپتال ٹریج اور قطار کے نظام میں خوش آمدید۔ جاری رکھنے کے لیے نیچے اپنا اکاؤنٹ منتخب کریں۔" },
     sim_goal: { en: "Account Overview:", ur: "اکاؤنٹ کی تفصیل:" },
     p1_status: { en: "New Patient", ur: "نیا مریض" },
     p1_goal: { en: "Book morning slot with Dr. Amina Rahman (General OPD, PKR 1,200) or review Cardiology.", ur: "ڈاکٹر آمنہ رحمان کے ساتھ صبح کی سلاٹ بک کریں یا کارڈیالوجی کلینک چیک کریں۔" },
@@ -870,7 +870,7 @@
       clock.parentNode.append(room);
     }
     document.querySelectorAll('[data-i18n="nav_1"], [data-i18n="tab_1"]').forEach(label => {
-      label.textContent = '1. Demo Access';
+      label.textContent = '1. Demo Login';
     });
     initializeAdminDesks();
     navigateView('login');
