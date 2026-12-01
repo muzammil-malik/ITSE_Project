@@ -16,7 +16,7 @@ function run(source) {
   const row=(id,name)=>({cells:[{textContent:id},{textContent:name}]});
   get('admin-queue-tbody').rows=[row('#02','Zubair'),row('#03','Bilal'),row('#04','Fatima')];
   const api=new Function('document','localStorage','setInterval','clearInterval','setTimeout',source+
-    '\nreturn {adminCallNext,adminComplete,switchAdminDoctorQueue};')(doc,storage,()=>1,()=>{},()=>{});
+    '\nreturn {adminCallNext,adminComplete,switchAdminDoctorQueue,openPaymentModal,testPaymentOutcome,confirmAppointment,isSlotBooked,bookingDateKey, checkout:()=>activeCheckout};')(doc,storage,()=>1,()=>{},()=>{});
   init();
   assert(get('header-live-queue-tag').innerText==='Live Queue: 3 Waiting','header initialized');
   api.adminCallNext();
@@ -28,7 +28,20 @@ function run(source) {
   api.adminCallNext();api.adminCallNext();api.adminCallNext();
   assert(get('header-live-queue-tag').innerText==='Live Queue: 0 Waiting'&&get('admin-current-token').innerText==='Token #04','empty no fake token');
   api.adminComplete();assert(get('admin-current-token').innerText==='No active token','last consultation completes');
-  return 6;
+  const make=slot=>({name:'Dr. Amina Rahman',date:'Tomorrow',dateKey:api.bookingDateKey('Tomorrow'),slot,fee:'PKR 1,200'});
+  const ledger=get('appointments-ledger-container');
+  assert(api.isSlotBooked(make('10:00 AM')),'seeded slot unavailable');
+  const a=make('11:30 AM');
+  api.openPaymentModal(a.name,a.fee,a);api.testPaymentOutcome('expired');api.testPaymentOutcome('success');
+  assert(ledger.children.length===0,'simulated expiry blocks success');
+  api.openPaymentModal(a.name,a.fee,a);api.checkout().expiresAt=Date.now()-1;api.testPaymentOutcome('success');
+  assert(ledger.children.length===0,'clock expiry blocks success');
+  api.openPaymentModal(a.name,a.fee,a);api.testPaymentOutcome('failure');api.testPaymentOutcome('success');
+  assert(ledger.children.length===0,'failed checkout blocks success');
+  api.openPaymentModal(a.name,a.fee,a);api.testPaymentOutcome('pending');api.testPaymentOutcome('success');api.testPaymentOutcome('success');
+  assert(ledger.children.length===1 && db.size===1,'pending succeeds once and persists');
+  assert(!api.confirmAppointment(a)&&ledger.children.length===1,'duplicate appointment rejected');
+  return 12;
 }
 const count = run(readFileSync(join(__dirname, '../js/script.js'), 'utf8'));
 console.log(count + ' white-box assertions passed (mock DOM and storage).');

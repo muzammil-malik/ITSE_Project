@@ -10,16 +10,18 @@
   let bookingDoctor = { name: 'Dr. Amina Rahman', fee: 'PKR 1,200', dept: 'general', slot: '10:00 AM', date: 'Tomorrow' };
   let bilalQueueAhead = 2;
   const adminDesks = new Map();
-  let reservationCountdown = 300;
+  let activeCheckout = null;
+  const bookingStorageKey = 'queueless.confirmedAppointments.v1';
+  let confirmedAppointments = [];
+  let seededAppointment;
   let timerInterval = null;
-  let isWalkinPaymentFlow = false;
 
   // Urdu Translations Dictionary
   const translations = {
     health_matrix: { en: "Health Matrix", ur: "ہیلتھ میٹرکس" },
     role_patient: { en: "Patient", ur: "مریض" },
     role_admin: { en: "Admin", ur: "انتظامیہ" },
-    nav_1: { en: "1. Login", ur: "1. لاگ اِن" },
+    nav_1: { en: "1. Demo Access", ur: "1. ڈیمو رسائی" },
     nav_2: { en: "2. Patient Dashboard", ur: "2. ڈیش بورڈ" },
     nav_3: { en: "3. Book Appointment", ur: "3. اپائنٹمنٹ بکنگ" },
     nav_4: { en: "4. Walk-in Queue", ur: "4. واک اِن ٹوکن" },
@@ -35,7 +37,7 @@
     matrix_title: { en: "QueueLess Master Matrix", ur: "کیولیس ماسٹر میٹرکس" },
     active_persona_lbl: { en: "Active Persona:", ur: "موجودہ صارف:" },
     viewport_lbl: { en: "Viewport Mode:", ur: "ویو پورٹ:" },
-    tab_1: { en: "1. Login", ur: "1. لاگ اِن" },
+    tab_1: { en: "1. Demo Access", ur: "1. ڈیمو رسائی" },
     tab_2: { en: "2. Patient Dashboard", ur: "2. ڈیش بورڈ" },
     tab_3: { en: "3. Book Appointment", ur: "3. اپائنٹمنٹ بکنگ" },
     tab_4: { en: "4. Walk-in Queue", ur: "4. واک اِن قطار" },
@@ -179,7 +181,7 @@
   // Clean Sign Out
   function signOutClean() {
     navigateView('login');
-    showToast('Signed out successfully. Returned to Login.');
+    showToast('Returned to demo account selection.');
   }
 
   // Navigation Controller
@@ -217,9 +219,7 @@
       activeSide.classList.add('bg-primary-container', 'text-white');
     }
 
-    if (viewId === 'book') {
-      startHoldCountdown();
-    }
+    if (viewId === 'book') refreshBookingSlots();
   }
 
   // Role Switching
@@ -357,6 +357,34 @@
       btnText.innerText = 'Proceed to Payment';
     }
     document.getElementById('booking-summary-text').innerText = `${bookingDoctor.name} • ${bookingDoctor.slot} ${bookingDoctor.date} • ${bookingDoctor.fee}`;
+    refreshBookingSlots();
+  }
+
+  function bookingDateKey(label) {
+    const date = new Date();
+    const weekday = { Thursday: 4, Friday: 5 }[label];
+    const days = weekday === undefined ? 1 : (weekday - date.getDay() + 7) % 7 || 7;
+    date.setDate(date.getDate() + days);
+    return [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-');
+  }
+
+  function isSlotBooked({ name, dateKey, slot }) {
+    return [seededAppointment, ...confirmedAppointments].some(record =>
+      record && record.name === name && record.dateKey === dateKey && record.slot === slot
+    );
+  }
+
+  function refreshBookingSlots() {
+    const dateKey = bookingDateKey(bookingDoctor.date);
+    document.querySelectorAll('.slot-btn').forEach(button => {
+      const slot = button.firstElementChild.textContent.trim();
+      button.disabled = isSlotBooked({ name: bookingDoctor.name, dateKey, slot });
+      button.lastElementChild.textContent = button.disabled ? 'Booked' : 'Available';
+      button.classList.toggle('opacity-50', button.disabled);
+      button.classList.toggle('cursor-not-allowed', button.disabled);
+      button.classList.toggle('ring-2', !button.disabled && slot === bookingDoctor.slot);
+      button.classList.toggle('ring-primary-container', !button.disabled && slot === bookingDoctor.slot);
+    });
   }
 
   function setDateTab(btn, date) {
@@ -368,31 +396,55 @@
     btn.classList.add('bg-primary-container', 'text-white');
     bookingDoctor.date = date;
     document.getElementById('booking-summary-text').innerText = `${bookingDoctor.name} • ${bookingDoctor.slot} ${date} • ${bookingDoctor.fee}`;
+    refreshBookingSlots();
     showToast(`Showing slots for ${date}`);
   }
 
   function selectSlot(btn, time) {
+    if (btn.disabled) return;
     document.querySelectorAll('.slot-btn').forEach(b => {
       b.classList.remove('ring-2', 'ring-primary-container', 'border-primary');
     });
     btn.classList.add('ring-2', 'ring-primary-container', 'border-primary');
     bookingDoctor.slot = time;
     document.getElementById('booking-summary-text').innerText = `${bookingDoctor.name} • ${time} ${bookingDoctor.date} • ${bookingDoctor.fee}`;
-    showToast(`Slot held: ${time}. 5-minute checkout active.`);
+    showToast(`Selected ${time}. Your hold starts at checkout.`);
   }
 
   function handleBookingAction() {
-    isWalkinPaymentFlow = false;
+    const appointment = { ...bookingDoctor, dateKey: bookingDateKey(bookingDoctor.date) };
+    if (isSlotBooked(appointment)) {
+      refreshBookingSlots();
+      showToast('This slot is already booked. Choose another time.');
+      return;
+    }
     if (bookingDoctor.fee === 'FREE') {
       // Free clinic confirms immediately
-      addConfirmedAppointment(bookingDoctor.name, bookingDoctor.date, bookingDoctor.slot, 'FREE');
+      if (!confirmAppointment(appointment)) return;
       navigateView('activity');
       switchActivityTab('appointment');
       showToast('Free Appointment Confirmed! Logged in My Activity.');
     } else {
       // Paid clinic opens payment flow
-      openPaymentModal(bookingDoctor.name, bookingDoctor.fee);
+      openPaymentModal(appointment.name, appointment.fee, appointment);
     }
+  }
+
+  function confirmAppointment(appointment) {
+    if (isSlotBooked(appointment)) {
+      showToast('This slot is already booked. Choose another time.');
+      return false;
+    }
+
+    confirmedAppointments.push(appointment);
+    try {
+      localStorage.setItem(bookingStorageKey, JSON.stringify(confirmedAppointments));
+    } catch {
+      // The booking still works in this session if storage is unavailable.
+    }
+    addConfirmedAppointment(appointment.name, appointment.date, appointment.slot, appointment.fee);
+    refreshBookingSlots();
+    return true;
   }
 
   function addConfirmedAppointment(doc, date, slot, fee) {
@@ -405,13 +457,15 @@
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-tertiary-fixed dark:bg-[#103831] text-primary dark:text-[#93e1cf]">Confirmed</span>
           <span class="font-mono text-xs font-bold text-on-surface dark:text-white">APT-${Math.floor(1000 + Math.random() * 9000)}</span>
         </div>
-        <h3 class="text-base font-bold text-on-surface dark:text-white">${doc}</h3>
-        <p class="text-xs text-on-surface-variant dark:text-slate-400">${date}, ${slot} • Status: Confirmed (${fee})</p>
+        <h3 class="text-base font-bold text-on-surface dark:text-white"></h3>
+        <p class="text-xs text-on-surface-variant dark:text-slate-400"></p>
       </div>
       <div class="flex items-center gap-2">
         <span class="px-3 py-1 rounded-lg bg-surface-container-low dark:bg-[#162634] text-xs font-semibold text-primary dark:text-[#93e1cf]">Scheduled Future Visit</span>
       </div>
     `;
+    newCard.querySelector('h3').textContent = doc;
+    newCard.querySelector('p').textContent = `${date}, ${slot} • Status: Confirmed (${fee})`;
     container.prepend(newCard);
     document.getElementById('act-appts-count').innerText = container.children.length;
   }
@@ -436,12 +490,13 @@
   }
 
   function startPaidWalkinFlow() {
-    isWalkinPaymentFlow = true;
     openPaymentModal('Dr. Amina Rahman', 'PKR 1,200');
   }
 
   // Payment Modal & Outcomes
-  function openPaymentModal(doc, fee) {
+  function openPaymentModal(doc, fee, appointment = null) {
+    activeCheckout = { appointment, fee, expiresAt: Date.now() + 300000, status: 'open' };
+    startHoldCountdown();
     document.getElementById('pay-modal-doctor').innerText = doc;
     document.getElementById('pay-modal-fee').innerText = fee;
     const banner = document.getElementById('payment-feedback-banner');
@@ -451,6 +506,8 @@
   }
 
   function closePaymentModal() {
+    activeCheckout = null;
+    clearInterval(timerInterval);
     document.getElementById('payment-modal').classList.remove('flex');
     document.getElementById('payment-modal').classList.add('hidden');
   }
@@ -471,15 +528,26 @@
   }
 
   function testPaymentOutcome(type) {
+    const checkout = activeCheckout;
+    if (!checkout || checkout.status === 'confirmed') return;
+    if (checkout.status === 'expired' || Date.now() >= checkout.expiresAt) type = 'expired';
+    if (checkout.status === 'failed' && type === 'success') {
+      showToast('This checkout failed. Close it and start a new one.');
+      return;
+    }
     const banner = document.getElementById('payment-feedback-banner');
     banner.classList.remove('hidden', 'bg-tertiary-fixed', 'dark:bg-[#103831]', 'text-primary', 'dark:text-[#93e1cf]', 'bg-error-container', 'text-error', 'bg-surface-container-high', 'dark:bg-[#1f3344]', 'text-on-surface');
 
     if (type === 'success') {
+      if (checkout.appointment && !confirmAppointment(checkout.appointment)) return;
+      checkout.status = 'confirmed';
+      clearInterval(timerInterval);
       banner.classList.add('bg-tertiary-fixed', 'dark:bg-[#103831]', 'text-primary', 'dark:text-[#93e1cf]');
-      banner.innerHTML = '<strong>Payment Confirmed (200 OK):</strong> PKR ' + (isWalkinPaymentFlow ? '1,200' : bookingDoctor.fee) + ' settled. Record confirmed and verified.';
+      banner.innerHTML = '<strong>Payment Confirmed (200 OK):</strong> ' + (checkout.appointment ? checkout.fee : 'PKR 1,200') + ' settled. Record confirmed and verified.';
       setTimeout(() => {
+        if (activeCheckout !== checkout) return;
         closePaymentModal();
-        if (isWalkinPaymentFlow) {
+        if (!checkout.appointment) {
           document.getElementById('act-token-number').innerText = 'Token #A-06';
           document.getElementById('act-token-doc').innerText = 'Dr. Amina Rahman • Room 204';
           document.getElementById('act-patients-ahead').innerText = '5 Patients';
@@ -488,7 +556,6 @@
           switchActivityTab('walkin');
           showToast('Paid Walk-in Token #A-06 Issued!');
         } else {
-          addConfirmedAppointment(bookingDoctor.name, bookingDoctor.date, bookingDoctor.slot, bookingDoctor.fee);
           navigateView('activity');
           switchActivityTab('appointment');
           showToast('Appointment Confirmed & Logged in My Activity');
@@ -498,12 +565,18 @@
       banner.classList.add('bg-surface-container-high', 'dark:bg-[#1f3344]', 'text-on-surface', 'dark:text-slate-200');
       banner.innerHTML = '<strong>Gateway Pending:</strong> Slot hold kept active. Status marked as "Pending Verification" until clearing callback arrives.';
     } else if (type === 'failure') {
+      checkout.status = 'failed';
+      clearInterval(timerInterval);
       banner.classList.add('bg-error-container', 'text-error');
       banner.innerHTML = '<strong>Transaction Denied (502 Insufficient Balance):</strong> Mobile wallet declined the charge. Held slot has been released back to public availability.';
     } else if (type === 'wrong_ref') {
       banner.classList.add('bg-error-container', 'text-error');
       banner.innerHTML = '<strong>Reference Mismatch:</strong> Reference not recognized by 1LINK gateway. Held slot awaits valid transaction ID.';
     } else if (type === 'expired') {
+      checkout.status = 'expired';
+      clearInterval(timerInterval);
+      document.getElementById('reservation-timer').innerText = '00:00';
+      document.getElementById('pay-modal-hold-timer').innerText = '00:00';
       banner.classList.add('bg-surface-container-high', 'dark:bg-[#1f3344]', 'text-on-surface');
       banner.innerHTML = '<strong>Hold Window Expired:</strong> 5-minute reservation timer elapsed. Slot released back to public pool.';
     } else if (type === 'duplicate') {
@@ -514,23 +587,20 @@
 
   function startHoldCountdown() {
     clearInterval(timerInterval);
-    reservationCountdown = 300;
-    const timerElem = document.getElementById('reservation-timer');
+    const timer = document.getElementById('reservation-timer');
     const modalTimer = document.getElementById('pay-modal-hold-timer');
-    timerInterval = setInterval(() => {
-      reservationCountdown--;
-      if (reservationCountdown <= 0) {
-        clearInterval(timerInterval);
-        timerElem.innerText = '00:00';
-        if (modalTimer) modalTimer.innerText = '00:00';
-        showToast('Hold reservation expired. Slot released back to public pool.');
+    function updateTimer() {
+      const remaining = Math.max(0, Math.ceil((activeCheckout.expiresAt - Date.now()) / 1000));
+      if (remaining === 0) {
+        testPaymentOutcome('expired');
         return;
       }
-      const mins = String(Math.floor(reservationCountdown / 60)).padStart(2, '0');
-      const secs = String(reservationCountdown % 60).padStart(2, '0');
-      timerElem.innerText = `${mins}:${secs}`;
-      if (modalTimer) modalTimer.innerText = `${mins}:${secs}`;
-    }, 1000);
+      const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const secs = String(remaining % 60).padStart(2, '0');
+      timer.innerText = modalTimer.innerText = `${mins}:${secs}`;
+    }
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 1000);
   }
 
   // Activity View Controller
@@ -781,6 +851,17 @@
 
   // Initialize
   document.addEventListener('DOMContentLoaded', () => {
+    seededAppointment = { name: 'Dr. Amina Rahman', dateKey: bookingDateKey('Tomorrow'), slot: '10:00 AM' };
+    try {
+      const saved = JSON.parse(localStorage.getItem(bookingStorageKey) ?? '[]');
+      if (Array.isArray(saved)) {
+        confirmedAppointments = saved.filter(record => record &&
+          ['name', 'dateKey', 'slot', 'date', 'fee'].every(field => typeof record[field] === 'string'));
+      }
+    } catch {
+      // Start with the seeded demo data if browser storage is unavailable.
+    }
+    confirmedAppointments.forEach(record => addConfirmedAppointment(record.name, record.date, record.slot, record.fee));
     if (!document.getElementById('admin-room')) {
       const clock = document.getElementById('admin-consult-clock');
       const room = document.createElement('span');
@@ -788,6 +869,9 @@
       clock.nextSibling.textContent = ' • ';
       clock.parentNode.append(room);
     }
+    document.querySelectorAll('[data-i18n="nav_1"], [data-i18n="tab_1"]').forEach(label => {
+      label.textContent = '1. Demo Access';
+    });
     initializeAdminDesks();
     navigateView('login');
   });
