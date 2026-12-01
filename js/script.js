@@ -9,7 +9,7 @@
   // Booking & Queue Telemetry
   let bookingDoctor = { name: 'Dr. Amina Rahman', fee: 'PKR 1,200', dept: 'general', slot: '10:00 AM', date: 'Tomorrow' };
   let bilalQueueAhead = 2;
-  let adminCurrentTokenNumber = 1;
+  const adminDesks = new Map();
   let reservationCountdown = 300;
   let timerInterval = null;
   let isWalkinPaymentFlow = false;
@@ -585,43 +585,66 @@
     }
   }
 
-  // Admin Queue Actions
+  // Each doctor keeps a separate waiting list and active consultation.
+  function initializeAdminDesks() {
+    const rows = [...document.getElementById('admin-queue-tbody').rows];
+    adminDesks.set('hamza', { room: '210', current: ['#01', 'Kashif Mehmood'], rows });
+    adminDesks.set('amina', { room: '204', current: null, rows: [] });
+    adminDesks.set('sara', { room: 'Lab 101', current: null, rows: [] });
+    renderAdminDesk();
+  }
+
+  function renderAdminDesk() {
+    const desk = adminDesks.get(document.getElementById('admin-doc-select').value);
+    document.getElementById('admin-queue-tbody').replaceChildren(...desk.rows);
+    document.getElementById('admin-current-token').innerText = desk.current ? `Token ${desk.current[0]}` : 'No active token';
+    document.getElementById('admin-current-name').innerText = desk.current?.[1] ?? '';
+    document.getElementById('admin-consult-clock').innerText = desk.current ? 'In progress' : 'None';
+    document.getElementById('admin-room').innerText = /^\d/.test(desk.room) ? `Room ${desk.room}` : desk.room;
+    document.getElementById('admin-waiting-count-badge').innerText = `${desk.rows.length} In Waiting Hall`;
+    const totalWaiting = [...adminDesks.values()].reduce((total, item) => total + item.rows.length, 0);
+    document.getElementById('header-live-queue-tag').innerText = `Live Queue: ${totalWaiting} Waiting`;
+    document.getElementById('btn-admin-complete').disabled = !desk.current;
+    document.getElementById('btn-admin-skip').disabled = !desk.current;
+  }
+
   function adminCallNext() {
-    adminCurrentTokenNumber++;
-    const tokenStr = `Token #${String(adminCurrentTokenNumber).padStart(2, '0')}`;
-    document.getElementById('admin-current-token').innerText = tokenStr;
-    const nameEl = document.getElementById('admin-current-name');
-
-    if (adminCurrentTokenNumber === 2) {
-      nameEl.innerText = 'Zubair Tariq';
-    } else if (adminCurrentTokenNumber === 3) {
-      nameEl.innerText = 'Bilal Ahmed';
-      advanceBilalQueue();
-    } else {
-      nameEl.innerText = 'Fatima Zahra';
+    const key = document.getElementById('admin-doc-select').value;
+    const desk = adminDesks.get(key);
+    if (desk.rows.length === 0) {
+      showToast('No patients are waiting at this desk.');
+      return;
     }
 
-    const tbody = document.getElementById('admin-queue-tbody');
-    if (tbody.children.length > 0) {
-      tbody.removeChild(tbody.children[0]);
-    }
-    document.getElementById('admin-waiting-count-badge').innerText = `${tbody.children.length} In Waiting Hall`;
-    showToast(`Operator Alert: Broadcasted call for ${tokenStr}`);
+    const next = desk.rows.shift();
+    desk.current = [next.cells[0].textContent.trim(), next.cells[1].textContent.trim()];
+    if (key === 'hamza' && ['#02', '#03'].includes(desk.current[0])) advanceBilalQueue();
+    renderAdminDesk();
+    showToast(`Operator Alert: Broadcasted call for Token ${desk.current[0]}`);
+  }
+
+  function finishAdminConsultation(outcome) {
+    const desk = adminDesks.get(document.getElementById('admin-doc-select').value);
+    if (!desk.current) return;
+    const token = desk.current[0];
+    desk.current = null;
+    if (desk.rows.length > 0) adminCallNext();
+    else renderAdminDesk();
+    showToast(`Token ${token} ${outcome}.`);
   }
 
   function adminComplete() {
-    showToast(`Token #${String(adminCurrentTokenNumber).padStart(2, '0')} consultation complete and prescription archived.`);
-    adminCallNext();
+    finishAdminConsultation('consultation complete and prescription archived');
   }
 
   function adminSkip() {
-    showToast(`Token #${String(adminCurrentTokenNumber).padStart(2, '0')} marked Absent/No-Show.`);
-    adminCallNext();
+    finishAdminConsultation('marked Absent/No-Show');
   }
 
   function switchAdminDoctorQueue() {
-    const sel = document.getElementById('admin-doc-select');
-    showToast(`Switched Live Console to ${sel.options[sel.selectedIndex].text}`);
+    const select = document.getElementById('admin-doc-select');
+    renderAdminDesk();
+    showToast(`Switched Live Console to ${select.options[select.selectedIndex].text}`);
   }
 
   function adminVerifyPayment(id) {
@@ -758,5 +781,13 @@
 
   // Initialize
   document.addEventListener('DOMContentLoaded', () => {
+    if (!document.getElementById('admin-room')) {
+      const clock = document.getElementById('admin-consult-clock');
+      const room = document.createElement('span');
+      room.id = 'admin-room';
+      clock.nextSibling.textContent = ' • ';
+      clock.parentNode.append(room);
+    }
+    initializeAdminDesks();
     navigateView('login');
   });
